@@ -87,6 +87,17 @@
                      "logBytes":  37710031,
                      "lootEntries":  0,
                      "path":  "data/inbox/CurrySupersaiyan/1c016f0a66f2f8b0/WoWCombatLog.txt"
+                 },
+                 {
+                     "account":  "CurrySupersaiyan",
+                     "fingerprint":  "66e52dfc027f00bc",
+                     "encounters":  [
+                                        "Doctor Theolen Krastinov"
+                                    ],
+                     "uploadedAt":  "2026-12-20T01:34:03",
+                     "logBytes":  38321909,
+                     "lootEntries":  0,
+                     "path":  "data/inbox/CurrySupersaiyan/66e52dfc027f00bc/WoWCombatLog.txt"
                  }
              ]
 }
