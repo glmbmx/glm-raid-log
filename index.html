@@ -14,7 +14,11 @@ td,th{border-bottom:1px solid #333;padding:6px 8px;text-align:left}
 .bar{height:14px;background:#2a2a35;border-radius:4px;overflow:hidden;flex:1}.bar i{display:block;height:100%;background:linear-gradient(90deg,#e0a458,#c96f2e)}
 .row{display:flex;gap:10px;align-items:center;padding:3px 0;font-size:14px}.row .nm{width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .vl{width:150px;text-align:right;color:#ccc}
 button{background:#2a2a35;color:#eee;border:1px solid #555;border-radius:6px;padding:6px 12px;cursor:pointer;margin-top:8px}
-input{background:#1c1c22;color:#eee;border:1px solid #444;border-radius:6px;padding:7px 10px;width:280px}
+input{background:#1c1c22;color:#eee;border:1px solid #444;border-radius:6px;padding:7px 10px;width:280px;max-width:100%;box-sizing:border-box}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch} .tblwrap table{min-width:640px}
+.chart{width:100%;height:auto;display:block;background:#14141a;border:1px solid #2c2c36;border-radius:8px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;margin:6px 0}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+@media(max-width:640px){body{padding:12px}h1{font-size:19px}.card{padding:12px}.row{flex-wrap:wrap;gap:4px 8px}.row .nm{width:auto;flex:1}.row .vl{width:auto}.row .bar{flex-basis:100%;order:3}button{width:100%;padding:10px}}
 </style>
 </head>
 <body>
@@ -63,12 +67,12 @@ async function showRun(btn,path){
       return null;
     };
     const encs=[]; let cur=null;
-    const blank=()=>({dmg:{},heal:{},taken:{},deaths:{},interrupts:{},dispels:{},abilities:{},deathLog:[],players:new Set()});
+    const blank=()=>({dmg:{},heal:{},taken:{},deaths:{},interrupts:{},dispels:{},abilities:{},deathLog:[],players:new Set(),timeline:{},startSec:0});
     let all=blank();
     const add=(o,k,v)=>{ if(k) o[k]=(o[k]||0)+v; };
     for(const {raw,sp,f} of parsed){
       const ev=f[0];
-      if(ev==="ENCOUNTER_START"){ cur={name:f[2],start:raw.slice(0,sp),...blank()}; encs.push(cur); continue; }
+      if(ev==="ENCOUNTER_START"){ cur={name:f[2],start:raw.slice(0,sp),...blank()}; {const m=raw.match(/(\d+):(\d+):([\d.]+)/); cur.startSec=m?+m[1]*3600+ +m[2]*60+ +m[3]:0;}; encs.push(cur); continue; }
       if(ev==="ENCOUNTER_END"){ if(cur){cur.end=raw.slice(0,sp); cur.success=f[5];} cur=null; continue; }
       if(ev==="COMBATANT_INFO") continue;
       const targets=cur?[all,cur]:[all];
@@ -78,10 +82,12 @@ async function showRun(btn,path){
       if(ev==="SPELL_DAMAGE"||ev==="SPELL_PERIODIC_DAMAGE"||ev==="RANGE_DAMAGE"){
         const amt=+f[31]||0;
         for(const t of targets){ add(t.dmg,srcPlayer,amt); add(t.taken,dstPlayer,amt);
-          if(srcPlayer){ t.abilities[srcPlayer]=t.abilities[srcPlayer]||{}; add(t.abilities[srcPlayer],f[10]||ev,amt);} } }
+          if(srcPlayer){ t.abilities[srcPlayer]=t.abilities[srcPlayer]||{}; add(t.abilities[srcPlayer],f[10]||ev,amt);} }
+        if(cur&&srcPlayer){const m=raw.match(/(\d+):(\d+):([\d.]+)/);const sec=m?+m[1]*3600+ +m[2]*60+ +m[3]-cur.startSec:0;const b=Math.floor(sec/5)*5;add(cur.timeline,b,amt);} }
       else if(ev==="SWING_DAMAGE"){ const amt=+f[28]||0;
         for(const t of targets){ add(t.dmg,srcPlayer,amt); add(t.taken,dstPlayer,amt);
-          if(srcPlayer){ t.abilities[srcPlayer]=t.abilities[srcPlayer]||{}; add(t.abilities[srcPlayer],"Melee",amt);} } }
+          if(srcPlayer){ t.abilities[srcPlayer]=t.abilities[srcPlayer]||{}; add(t.abilities[srcPlayer],"Melee",amt);} }
+        if(cur&&srcPlayer){const m=raw.match(/(\d+):(\d+):([\d.]+)/);const sec=m?+m[1]*3600+ +m[2]*60+ +m[3]-cur.startSec:0;const b=Math.floor(sec/5)*5;add(cur.timeline,b,amt);} }
       else if(ev==="SPELL_HEAL"||ev==="SPELL_PERIODIC_HEAL"){
         const eff=Math.max(0,(+f[31]||0)-(+f[33]||0)); // amount - overhealing
         for(const t of targets) add(t.heal,srcPlayer,eff); }
@@ -96,13 +102,34 @@ async function showRun(btn,path){
       const max=list[0][1], total=list.reduce((a,[,v])=>a+v,0)||1;
       return `<h3>${title}</h3>`+list.map(([k,v])=>`<div class="row"><span class="nm">${esc(k)}</span><span class="bar"><i style="width:${Math.max(2,v/max*100)}%"></i></span><span class="vl">${fmt(v)} (${(v/total*100).toFixed(1)}%)${secs?` · ${fmt(v/secs)} ${unit}`:""}</span></div>`).join(""); };
     const ptable=(e,secs)=>{ const names=[...e.players].sort((a,b)=>(e.dmg[b]||0)-(e.dmg[a]||0));
-      return `<table><tr><th>玩家</th><th>Damage</th><th>DPS</th><th>Healing</th><th>HPS</th><th>食傷</th><th>死</th><th>斷法</th><th>驅散</th><th>主要技能</th></tr>`
+      return `<div class="tblwrap"><table><tr><th>玩家</th><th>Damage</th><th>DPS</th><th>Healing</th><th>HPS</th><th>食傷</th><th>死</th><th>斷法</th><th>驅散</th><th>主要技能</th></tr>`
       +names.map(n=>{const ab=Object.entries(e.abilities[n]||{}).sort((a,b)=>b[1]-a[1]).slice(0,3)
           .map(([a,v])=>esc(a)+" "+fmt(v)).join(" · ");
-        return `<tr><td>${esc(n)}</td><td>${fmt(e.dmg[n]||0)}</td><td>${fmt((e.dmg[n]||0)/secs)}</td><td>${fmt(e.heal[n]||0)}</td><td>${fmt((e.heal[n]||0)/secs)}</td><td>${fmt(e.taken[n]||0)}</td><td>${e.deaths[n]||0}</td><td>${e.interrupts[n]||0}</td><td>${e.dispels[n]||0}</td><td>${ab}</td></tr>`;}).join("")+"</table>"
+        return `<tr><td>${esc(n)}</td><td>${fmt(e.dmg[n]||0)}</td><td>${fmt((e.dmg[n]||0)/secs)}</td><td>${fmt(e.heal[n]||0)}</td><td>${fmt((e.heal[n]||0)/secs)}</td><td>${fmt(e.taken[n]||0)}</td><td>${e.deaths[n]||0}</td><td>${e.interrupts[n]||0}</td><td>${e.dispels[n]||0}</td><td>${ab}</td></tr>`;}).join("")+"</table></div>"
       +(e.deathLog.length?`<p class="muted">死亡時間：${esc(e.deathLog.join(" · "))}</p>`:'<p class="muted">0 死亡</p>'); };
+
+    const COLORS=["#e0a458","#5aa9e6","#7fc97f","#e66a6a","#b48ce0","#e6d35a","#5ad0c8","#e08ab4"];
+    const lineChart=e=>{ const pts=Object.entries(e.timeline).map(([k,v])=>[+k,v/5]).sort((a,b)=>a[0]-b[0]);
+      if(pts.length<2) return "";
+      const W=720,H=180,P=34,maxY=Math.max(...pts.map(p=>p[1]))*1.15,maxX=Math.max(...pts.map(p=>p[0]),5);
+      const xy=pts.map(([x,y])=>[P+x/maxX*(W-P-8),H-24-y/maxY*(H-44)]);
+      const line=xy.map(p=>p.map(n=>n.toFixed(1)).join(",")).join(" ");
+      const area=`${P},${H-24} `+line+` ${xy[xy.length-1][0].toFixed(1)},${H-24}`;
+      return `<h3>全團 DPS 走勢（每 5 秒）</h3><svg class="chart" viewBox="0 0 ${W} ${H}" role="img">
+        <polygon points="${area}" fill="rgba(224,164,88,.18)"/>
+        <polyline points="${line}" fill="none" stroke="#e0a458" stroke-width="2.5"/>
+        ${xy.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.5" fill="#e0a458"/>`).join("")}
+        <text x="4" y="16" fill="#999" font-size="12">${fmt(maxY/1.15)} dps</text>
+        <text x="${W-52}" y="${H-6}" fill="#999" font-size="12">${Math.round(maxX)}s</text></svg>`; };
+    const donut=e=>{ const list=top(e.dmg,6).filter(([,v])=>v>0); const total=Object.values(e.dmg).reduce((a,v)=>a+v,0)||1;
+      let acc=0; const R=70,C=2*Math.PI*R;
+      const segs=list.map(([k,v],i)=>{ const frac=v/total, off=acc; acc+=frac;
+        return `<circle cx="90" cy="90" r="${R}" fill="none" stroke="${COLORS[i%8]}" stroke-width="26"
+          stroke-dasharray="${(frac*C).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-off*C).toFixed(1)}" transform="rotate(-90 90 90)"/>`;}).join("");
+      const legend=list.map(([k,v],i)=>`<span><span class="dot" style="background:${COLORS[i%8]}"></span>${esc(k)} ${(v/total*100).toFixed(1)}%</span>`).join("");
+      return `<h3>Damage 佔比</h3><svg class="chart" viewBox="0 0 180 180" style="max-width:220px;margin:auto">${segs}</svg><div class="legend">${legend}</div>`; };
     let html=encs.map(e=>{const d=dur(e);return `<div class="card"><b>${esc(e.name)}</b> <span class="muted">${Math.floor(d/60)}:${String(Math.round(d%60)).padStart(2,"0")} ${e.success==="1"?"· KILL":""}</span>`
-      +ptable(e,d)+bars("Damage / DPS",e.dmg,d,"dps")+bars("Healing（有效）/ HPS",e.heal,d,"hps")+"</div>";}).join("");
+      +lineChart(e)+donut(e)+ptable(e,d)+bars("Damage / DPS",e.dmg,d,"dps")+bars("Healing（有效）/ HPS",e.heal,d,"hps")+"</div>";}).join("");
     html+=`<div class="card"><b>全場總計（只計玩家，寵物／圖騰歸主人）</b>`+bars("Damage",all.dmg,0,"")+bars("Healing（有效）",all.heal,0,"")+bars("Damage Taken",all.taken,0,"")+bars("Deaths",all.deaths,0,"")+bars("Interrupts",all.interrupts,0,"")+bars("Dispels",all.dispels,0,"")+"</div>";
     box.innerHTML=html||'<p class="muted">解析唔到 encounter。</p>';
   }catch(e){ box.innerHTML='<p class="muted">讀唔到 log（'+esc(e.message)+'）。</p>'; }
