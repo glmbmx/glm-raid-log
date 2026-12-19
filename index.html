@@ -49,11 +49,11 @@ async function showRun(btn,path){
       if(ev==="ENCOUNTER_START"){ cur={name:f[2],start:raw.slice(0,sp),...blank()}; encs.push(cur); continue; }
       if(ev==="ENCOUNTER_END"){ if(cur){cur.end=raw.slice(0,sp); cur.success=f[5];} cur=null; continue; }
       const targets=cur?[all,cur]:[all];
-      const src=(f[2]||"").replace(/-[^-]+-PvP-US$/,""), dst=(f[6]||"").replace(/-[^-]+-PvP-US$/,"");
+      const src=(f[2]||"").replace(/-PvP-US$/,""), dst=(f[6]||"").replace(/-PvP-US$/,"");
       if(ev==="SPELL_DAMAGE"||ev==="SPELL_PERIODIC_DAMAGE"||ev==="RANGE_DAMAGE"){
-        const amt=+f[12]||0; for(const t of targets){ add(t.dmg,src,amt); add(t.taken,dst,amt);} }
-      else if(ev==="SWING_DAMAGE"){ const amt=+f[9]||0; for(const t of targets){ add(t.dmg,src,amt); add(t.taken,dst,amt);} }
-      else if(ev==="SPELL_HEAL"||ev==="SPELL_PERIODIC_HEAL"){ const amt=+f[12]||0; for(const t of targets) add(t.heal,src,amt); }
+        const amt=+f[31]||0; for(const t of targets){ add(t.dmg,src,amt); add(t.taken,dst,amt);} }
+      else if(ev==="SWING_DAMAGE"){ const amt=+f[28]||0; for(const t of targets){ add(t.dmg,src,amt); add(t.taken,dst,amt);} }
+      else if(ev==="SPELL_HEAL"||ev==="SPELL_PERIODIC_HEAL"){ const amt=+f[31]||0; for(const t of targets) add(t.heal,src,amt); }
       else if(ev==="UNIT_DIED"){ for(const t of targets) add(t.deaths,dst,1); }
       else if(ev==="SPELL_INTERRUPT"){ for(const t of targets) add(t.interrupts,src,1); }
     }
