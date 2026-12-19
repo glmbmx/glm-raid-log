@@ -2,6 +2,6 @@
 ## Title: GLM Log Button
 ## Notes: One-click combat log toggle for GLM dungeon/raid analysis. Left-click toggle, right-click auto mode, /glmlog for commands.
 ## Author: GLM
-## Version: 1.2.1
+## Version: 1.2.2
 ## SavedVariables: GLMLogButtonDB
 GLMLogButton.lua

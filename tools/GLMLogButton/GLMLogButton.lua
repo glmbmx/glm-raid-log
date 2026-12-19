@@ -115,14 +115,15 @@ end
 -- companion script as a backup route.
 -- Each entry: time|zone|player|itemID|itemName|quality
 local function RecordLoot(msg)
-    if not DB or not DB.lootOn or not InInstance() then return end
+    if not DB or not DB.lootOn then return end
+    DB.lastLootMsg = msg
     local itemLink = msg:match("(|c%x+|Hitem:.-|h%[.-%]|h|r)")
     if not itemLink then return end
     local itemID = tonumber(itemLink:match("Hitem:(%d+)"))
     local itemName = itemLink:match("%[(.-)%]")
     local _, _, quality = GetItemInfo(itemID or 0)
     if quality and quality < 3 then return end -- rare and above only
-    local player = msg:match("^([^%s]+) receives loot:") or msg:match("^([^%s]+) receive loot:")
+    local player = msg:match("^([^%s]+) receives") or msg:match("^([^%s]+) receive")
     if msg:match("^You receive") then player = UnitName("player") end
     if not player then return end
     DB.loot = DB.loot or {}
