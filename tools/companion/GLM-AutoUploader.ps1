@@ -39,7 +39,7 @@ function Get-RunFingerprint($path) {
         ForEach-Object { if ($_.Line -match '"([^"]+)"') { $matches[1] } } |
         Select-Object -Unique
     $firstStamp = if ($head[0] -match '^(\d+/\d+)') { $matches[1] } else { "unknown" }
-    $raw = "$firstStamp|" + ($encounters -join ",")
+    $raw = "$($head[0])|" + ($encounters -join ",")
     $sha = [System.Security.Cryptography.SHA256]::Create()
     $hash = [BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($raw))) -replace "-",""
     return @{ id = $hash.Substring(0,16).ToLower(); encounters = @($encounters); firstStamp = $firstStamp }
@@ -58,16 +58,32 @@ while ($true) {
     if ($size -le 0 -or $size -eq $lastUploadedSize -or -not $stableSince) { continue }
     if (((Get-Date) - $stableSince).TotalSeconds -lt $cfg.stableSeconds) { continue }
 
-    $fp = Get-RunFingerprint $logFile
+    # WoW appends to the same log file across sessions: upload only the
+    # new segment since the last uploaded byte offset, never the whole file.
+    $statePath = Join-Path $PSScriptRoot "glm-uploader.state.json"
+    $state = @{}
+    if (Test-Path $statePath) { try { (Get-Content $statePath -Raw | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $state[$_.Name] = $_.Value } } catch {} }
+    $offset = 0
+    if ($state.ContainsKey($logItem.Name)) { $offset = [long]$state[$logItem.Name] }
+    if ($offset -gt $size) { $offset = 0 }
+    if ($size - $offset -lt 10240) { $lastUploadedSize = $size; continue }
+    $segmentPath = Join-Path $env:TEMP "glm-segment.txt"
+    $fs = [IO.File]::Open($logFile, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite)
+    try { $fs.Seek($offset, [IO.SeekOrigin]::Begin) | Out-Null
+          $out = [IO.File]::Create($segmentPath); $fs.CopyTo($out); $out.Close() } finally { $fs.Close() }
+    if (-not (Select-String -Path $segmentPath -Pattern "ENCOUNTER_START" -Quiet)) {
+        $state[$logItem.Name] = $size; $state | ConvertTo-Json | Set-Content $statePath -Encoding UTF8
+        $lastUploadedSize = $size; continue }
+    $fp = Get-RunFingerprint $segmentPath
     $destDir = Join-Path $cfg.repoPath "data\inbox\$($cfg.accountName)\$($fp.id)"
     $existingMeta = Join-Path $destDir "run.json"
     if (Test-Path $existingMeta) {
-        try { $old = Get-Content $existingMeta -Raw | ConvertFrom-Json
-              if ($old.logBytes -eq $size) { $lastUploadedSize = $size
-                  Write-Host "Run $($fp.id) already uploaded, skipping."; continue } } catch {}
+        $state[$logItem.Name] = $size; $state | ConvertTo-Json | Set-Content $statePath -Encoding UTF8
+        $lastUploadedSize = $size
+        Write-Host "Run $($fp.id) already uploaded, skipping."; continue
     }
     New-Item -ItemType Directory -Path $destDir -Force | Out-Null
-    Copy-Item $logFile (Join-Path $destDir "WoWCombatLog.txt") -Force
+    Copy-Item $segmentPath (Join-Path $destDir "WoWCombatLog.txt") -Force
 
     $lootCount = 0
     if ($cfg.savedVariablesPath -and (Test-Path $cfg.savedVariablesPath)) {
@@ -114,6 +130,7 @@ while ($true) {
     git push --quiet
     $pushOk = ($LASTEXITCODE -eq 0)
     Pop-Location
+    $state[$logItem.Name] = $size; $state | ConvertTo-Json | Set-Content $statePath -Encoding UTF8
     $lastUploadedSize = $size
     Write-Host "Run $($fp.id) uploaded by $($cfg.accountName) (push ok: $pushOk, loot entries: $lootCount)"
 
