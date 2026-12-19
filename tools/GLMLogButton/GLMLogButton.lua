@@ -39,8 +39,10 @@ button:SetBackdropColor(0, 0, 0, 0.65)
 button:SetBackdropBorderColor(1, 1, 1, 0.5)
 local label = button:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
 label:SetPoint("CENTER")
+local justDragged = false
 button:SetScript("OnDragStart", function(self)
-    if IsShiftKeyDown() then self:StartMoving() end
+    justDragged = true
+    self:StartMoving()
 end)
 button:SetScript("OnDragStop", function(self)
     self:StopMovingOrSizing()
@@ -82,7 +84,7 @@ local function StopLogging()
 end
 
 button:SetScript("OnClick", function(self, mouseButton)
-    if IsShiftKeyDown() then return end -- shift-drag moves the button
+    if justDragged then justDragged = false; return end -- a drag is not a click
     if mouseButton == "RightButton" then
         DB.auto = not DB.auto
         Print("Auto mode " .. (DB.auto and "ON: logging starts in dungeons/raids." or "OFF."))
@@ -96,7 +98,7 @@ button:SetScript("OnEnter", function(self)
     GameTooltip:SetText("GLM Log Button")
     GameTooltip:AddLine("Left-click: start/stop combat log", 1, 1, 1)
     GameTooltip:AddLine("Right-click: auto mode on/off", 1, 1, 1)
-    GameTooltip:AddLine("Shift-drag: move button", 1, 1, 1)
+    GameTooltip:AddLine("Drag: move button", 1, 1, 1)
     GameTooltip:Show()
 end)
 button:SetScript("OnLeave", function() GameTooltip:Hide() end)
