@@ -131,6 +131,17 @@
                      "logBytes":  40156310,
                      "lootEntries":  0,
                      "path":  "data/inbox/CurrySupersaiyan/56adcaa37b03aab0/WoWCombatLog.txt"
+                 },
+                 {
+                     "account":  "CurrySupersaiyan",
+                     "fingerprint":  "3f75c49a9e3806e5",
+                     "encounters":  [
+                                        "The Ravenian"
+                                    ],
+                     "uploadedAt":  "2026-12-20T01:44:19",
+                     "logBytes":  40978960,
+                     "lootEntries":  0,
+                     "path":  "data/inbox/CurrySupersaiyan/3f75c49a9e3806e5/WoWCombatLog.txt"
                  }
              ]
 }
