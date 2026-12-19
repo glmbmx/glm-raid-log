@@ -65,12 +65,26 @@ async function showRun(btn,path){
 }
 
 async function main(){
-  const tree = await getJSON(`https://api.github.com/repos/${REPO}/git/trees/main?recursive=1`);
-  const paths = tree.tree.map(t => t.path);
-  const runFiles = paths.filter(p => /^data\/inbox\/[^/]+\/[^/]+\/run\.json$/.test(p));
-  const lootFiles = paths.filter(p => /^data\/inbox\/[^/]+\/[^/]+\/loot\.csv$/.test(p));
+  // Manifest first (same-origin, no GitHub API rate limit); API as fallback
+  let manifest=null;
+  try{ manifest=await getJSON("data/manifest.json?t="+Date.now()); }catch(e){}
+  let runFiles=[], lootFiles=[];
+  if(manifest && manifest.runs){
+    for(const r of manifest.runs){ r._path=r.path; }
+    window.__manifestRuns=manifest.runs; window.__manifestLoot=manifest.loot||[];
+  } else {
+    const tree = await getJSON(`https://api.github.com/repos/${REPO}/git/trees/main?recursive=1`);
+    const paths = tree.tree.map(t => t.path);
+    runFiles = paths.filter(p => /^data\/inbox\/[^/]+\/[^/]+\/run\.json$/.test(p));
+    lootFiles = paths.filter(p => /^data\/inbox\/[^/]+\/[^/]+\/loot\.csv$/.test(p));
+  }
   // Runs: dedupe by fingerprint, merge contributors
   const runs = new Map();
+  for (const meta of (window.__manifestRuns||[])){
+    const fp=meta.fingerprint;
+    if(!runs.has(fp)) runs.set(fp,{...meta,contributors:new Set()});
+    runs.get(fp).contributors.add(meta.account);
+  }
   for (const p of runFiles){
     try{
       const meta = await getJSON(`https://raw.githubusercontent.com/${REPO}/main/${p}`);
@@ -88,7 +102,7 @@ async function main(){
      <button onclick="showRun(this,'${esc(r._path||"")}')">睇表現分析</button><div class="analysis"></div></div>`
   ).join("") : '<p class="muted">未有 run upload。開 companion 打一場就會自動出現。</p>';
   // Loot: union + dedupe
-  const seen = new Set(); const rows = [];
+  const seen = new Set(); const rows = [...(window.__manifestLoot||[])];
   for (const p of lootFiles){
     try{
       const text = await (await fetch(`https://raw.githubusercontent.com/${REPO}/main/${p}`)).text();

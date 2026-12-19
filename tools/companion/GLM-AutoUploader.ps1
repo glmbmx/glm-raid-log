@@ -89,9 +89,17 @@ while ($true) {
     } | ConvertTo-Json
     $meta | Set-Content (Join-Path $destDir "run.json") -Encoding UTF8
 
+    # Maintain data/manifest.json so the site needs no GitHub API call
+    $manifestPath = Join-Path $cfg.repoPath "data\manifest.json"
+    $manifest = @{ runs=@(); loot=@() }
+    if (Test-Path $manifestPath) { try { $manifest = Get-Content $manifestPath -Raw | ConvertFrom-Json } catch {} }
+    $runs = @($manifest.runs | Where-Object { $_.fingerprint -ne $fp.id -or $_.account -ne $cfg.accountName })
+    $runs += [pscustomobject]@{ account=$cfg.accountName; fingerprint=$fp.id; encounters=$fp.encounters; uploadedAt=(Get-Date).ToString("yyyy-MM-ddTHH:mm:ss"); logBytes=$size; lootEntries=$lootCount; path="data/inbox/$($cfg.accountName)/$($fp.id)/WoWCombatLog.txt" }
+    @{ runs=$runs; loot=@($manifest.loot) } | ConvertTo-Json -Depth 5 | Set-Content $manifestPath -Encoding UTF8
+
     Push-Location $cfg.repoPath
     git pull --rebase --quiet
-    git add "data/inbox/$($cfg.accountName)/$($fp.id)"
+    git add "data/inbox/$($cfg.accountName)/$($fp.id)" "data/manifest.json"
     git commit --quiet -m "run $($fp.id) by $($cfg.accountName)"
     git push --quiet
     $pushOk = ($LASTEXITCODE -eq 0)
