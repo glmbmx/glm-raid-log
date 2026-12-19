@@ -109,6 +109,17 @@
                      "logBytes":  39163317,
                      "lootEntries":  0,
                      "path":  "data/inbox/CurrySupersaiyan/6efd2f3439017824/WoWCombatLog.txt"
+                 },
+                 {
+                     "account":  "CurrySupersaiyan",
+                     "fingerprint":  "9f747ae0df0b9fef",
+                     "encounters":  [
+                                        "Lady Illucia Barov"
+                                    ],
+                     "uploadedAt":  "2026-12-20T01:39:37",
+                     "logBytes":  39675611,
+                     "lootEntries":  0,
+                     "path":  "data/inbox/CurrySupersaiyan/9f747ae0df0b9fef/WoWCombatLog.txt"
                  }
              ]
 }
