@@ -26,6 +26,44 @@ input{background:#1c1c22;color:#eee;border:1px solid #444;border-radius:6px;padd
 const REPO = "glmbmx/glm-raid-log";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function getJSON(url){ const r = await fetch(url); if(!r.ok) throw new Error(r.status); return r.json(); }
+
+function splitCSV(line){ const out=[]; let cur="",q=false;
+  for(let i=0;i<line.length;i++){ const c=line[i];
+    if(q){ if(c=='"'){ if(line[i+1]=='"'){cur+='"';i++;} else q=false; } else cur+=c; }
+    else if(c=='"') q=true; else if(c==','){ out.push(cur); cur=""; } else cur+=c; }
+  out.push(cur); return out; }
+async function showRun(btn,path){
+  const box=btn.nextElementSibling; box.innerHTML='<p class="muted">解析緊 log…</p>';
+  try{
+    const text=await (await fetch(`https://raw.githubusercontent.com/${REPO}/main/${path}`)).text();
+    const encs=[]; let cur=null;
+    const blank=()=>({dmg:{},heal:{},taken:{},deaths:{},interrupts:{}});
+    let all=blank();
+    const add=(o,k,v)=>{ if(k) o[k]=(o[k]||0)+v; };
+    for(const raw of text.split(/\r?\n/)){
+      const sp=raw.indexOf("  "); if(sp<0) continue;
+      const f=splitCSV(raw.slice(sp+2)); const ev=f[0];
+      if(ev==="ENCOUNTER_START"){ cur={name:f[2],start:raw.slice(0,sp),...blank()}; encs.push(cur); continue; }
+      if(ev==="ENCOUNTER_END"){ if(cur){cur.end=raw.slice(0,sp); cur.success=f[5];} cur=null; continue; }
+      const targets=cur?[all,cur]:[all];
+      const src=(f[2]||"").replace(/-[^-]+-PvP-US$/,""), dst=(f[6]||"").replace(/-[^-]+-PvP-US$/,"");
+      if(ev==="SPELL_DAMAGE"||ev==="SPELL_PERIODIC_DAMAGE"||ev==="RANGE_DAMAGE"){
+        const amt=+f[12]||0; for(const t of targets){ add(t.dmg,src,amt); add(t.taken,dst,amt);} }
+      else if(ev==="SWING_DAMAGE"){ const amt=+f[9]||0; for(const t of targets){ add(t.dmg,src,amt); add(t.taken,dst,amt);} }
+      else if(ev==="SPELL_HEAL"||ev==="SPELL_PERIODIC_HEAL"){ const amt=+f[12]||0; for(const t of targets) add(t.heal,src,amt); }
+      else if(ev==="UNIT_DIED"){ for(const t of targets) add(t.deaths,dst,1); }
+      else if(ev==="SPELL_INTERRUPT"){ for(const t of targets) add(t.interrupts,src,1); }
+    }
+    const top=(o,n=12)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,n);
+    const fmt=n=>Math.round(n).toLocaleString();
+    const table=(title,o)=>`<h3>${title}</h3><table>`+top(o).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${fmt(v)}</td></tr>`).join("")+"</table>";
+    let html=encs.map(e=>`<div class="card"><b>${esc(e.name)}</b> <span class="muted">${esc(e.start)} → ${esc(e.end||"")} ${e.success==="1"?"KILL":""}</span>`
+      +table("Damage",e.dmg)+table("Healing",e.heal)+table("Deaths",e.deaths)+table("Interrupts",e.interrupts)+"</div>").join("");
+    html+=`<div class="card"><b>全場總計</b>`+table("Damage",all.dmg)+table("Healing",all.heal)+table("Damage Taken",all.taken)+table("Deaths",all.deaths)+table("Interrupts",all.interrupts)+"</div>";
+    box.innerHTML=html||'<p class="muted">解析唔到 encounter。</p>';
+  }catch(e){ box.innerHTML='<p class="muted">讀唔到 log（'+esc(e.message)+'）。</p>'; }
+}
+
 async function main(){
   const tree = await getJSON(`https://api.github.com/repos/${REPO}/git/trees/main?recursive=1`);
   const paths = tree.tree.map(t => t.path);
@@ -37,7 +75,7 @@ async function main(){
     try{
       const meta = await getJSON(`https://raw.githubusercontent.com/${REPO}/main/${p}`);
       const fp = meta.fingerprint || p;
-      if(!runs.has(fp)) runs.set(fp, {...meta, contributors:new Set()});
+      if(!runs.has(fp)) runs.set(fp, {...meta, contributors:new Set(), _path:p.replace(/run\.json$/,'WoWCombatLog.txt')});
       const run = runs.get(fp);
       run.contributors.add(meta.account);
       if((meta.logBytes||0) > (run.logBytes||0)) Object.assign(run, meta, {contributors:run.contributors});
@@ -46,7 +84,8 @@ async function main(){
   const runList = [...runs.values()].sort((a,b)=>String(b.uploadedAt).localeCompare(String(a.uploadedAt)));
   document.getElementById("runs").innerHTML = runList.length ? runList.map(r =>
     `<div class="card"><b>${esc((r.encounters||[]).join(", ") || "Dungeon run")}</b>
-     <div class="muted">${esc(r.uploadedAt||"")} · 上傳者：${esc([...r.contributors].join(", "))} · loot ${r.lootEntries||0} 件 · run ${esc(r.fingerprint||"")}</div></div>`
+     <div class="muted">${esc(r.uploadedAt||"")} · 上傳者：${esc([...r.contributors].join(", "))} · loot ${r.lootEntries||0} 件 · run ${esc(r.fingerprint||"")}</div>
+     <button onclick="showRun(this,'${esc(r._path||"")}')">睇表現分析</button><div class="analysis"></div></div>`
   ).join("") : '<p class="muted">未有 run upload。開 companion 打一場就會自動出現。</p>';
   // Loot: union + dedupe
   const seen = new Set(); const rows = [];
