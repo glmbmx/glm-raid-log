@@ -98,6 +98,17 @@
                      "logBytes":  38321909,
                      "lootEntries":  0,
                      "path":  "data/inbox/CurrySupersaiyan/66e52dfc027f00bc/WoWCombatLog.txt"
+                 },
+                 {
+                     "account":  "CurrySupersaiyan",
+                     "fingerprint":  "6efd2f3439017824",
+                     "encounters":  [
+                                        "Instructor Malicia"
+                                    ],
+                     "uploadedAt":  "2026-12-20T01:37:14",
+                     "logBytes":  39163317,
+                     "lootEntries":  0,
+                     "path":  "data/inbox/CurrySupersaiyan/6efd2f3439017824/WoWCombatLog.txt"
                  }
              ]
 }
