@@ -54,6 +54,17 @@
                      "logBytes":  33960721,
                      "lootEntries":  0,
                      "path":  "data/inbox/CurrySupersaiyan/42b5c634d7582d39/WoWCombatLog.txt"
+                 },
+                 {
+                     "account":  "CurrySupersaiyan",
+                     "fingerprint":  "f2b228ca35415cd7",
+                     "encounters":  [
+                                        "Rattlegore"
+                                    ],
+                     "uploadedAt":  "2026-12-20T01:18:16",
+                     "logBytes":  34940506,
+                     "lootEntries":  0,
+                     "path":  "data/inbox/CurrySupersaiyan/f2b228ca35415cd7/WoWCombatLog.txt"
                  }
              ]
 }
