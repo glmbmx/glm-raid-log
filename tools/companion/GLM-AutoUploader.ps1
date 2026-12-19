@@ -45,9 +45,40 @@ function Get-RunFingerprint($path) {
     return @{ id = $hash.Substring(0,16).ToLower(); encounters = @($encounters); firstStamp = $firstStamp }
 }
 
+
+$lastLootCheck = $null
+function Sync-Loot {
+    if (-not $cfg.savedVariablesPath -or -not (Test-Path $cfg.savedVariablesPath)) { return }
+    $mtime = (Get-Item $cfg.savedVariablesPath).LastWriteTime
+    if ($script:lastLootCheck -and $mtime -le $script:lastLootCheck) { return }
+    $script:lastLootCheck = $mtime
+    $content = Get-Content $cfg.savedVariablesPath -Raw
+    $entries = [regex]::Matches($content, '"(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\|[^"]+)"') |
+        ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique
+    if (-not $entries) { return }
+    $manifestPath = Join-Path $cfg.repoPath "data\manifest.json"
+    $manifest = @{ runs=@(); loot=@() }
+    if (Test-Path $manifestPath) { try { $manifest = Get-Content $manifestPath -Raw | ConvertFrom-Json } catch {} }
+    $lootRows = @($manifest.loot)
+    $before = $lootRows.Count
+    foreach ($e in $entries) { $p = $e -split "\|"
+        $lootRows += [pscustomobject]@{dt=$p[0];zone=$p[1];player=$p[2];id=$p[3];name=$p[4];q=$p[5]} }
+    $lootRows = @($lootRows | Sort-Object dt,player,id -Unique)
+    if ($lootRows.Count -le $before) { return }
+    @{ runs=@($manifest.runs); loot=$lootRows } | ConvertTo-Json -Depth 5 | Set-Content $manifestPath -Encoding UTF8
+    Push-Location $cfg.repoPath
+    git pull --rebase --quiet
+    git add "data/manifest.json"
+    git commit --quiet -m "loot sync by $($cfg.accountName)"
+    git push --quiet
+    Pop-Location
+    Write-Host "Loot synced: $($lootRows.Count) entries total."
+}
+
 $lastSize = -1; $stableSince = $null; $lastUploadedSize = -1
 while ($true) {
     Start-Sleep -Seconds 2
+    Sync-Loot
     # WoW Forever writes timestamped logs: WoWCombatLog-MMDDYY_HHMMSS.txt
     $logItem = Get-ChildItem $cfg.wowLogsFolder -Filter "WoWCombatLog*.txt" -ErrorAction SilentlyContinue |
         Sort-Object LastWriteTime -Descending | Select-Object -First 1
