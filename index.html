@@ -42,9 +42,13 @@ function splitCSV(line){ const out=[]; let cur="",q=false;
 async function showRun(btn,path){
   const box=btn.nextElementSibling; box.innerHTML='<p class="muted">解析緊 log…</p>';
   try{
-    let text=await (await fetch(`https://raw.githubusercontent.com/${REPO}/main/${path}?t=${Date.now()}`)).text();
-    if(path.endsWith(".gz.b64")){ const bin=Uint8Array.from(atob(text.trim()),c=>c.charCodeAt(0));
-      text=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))).text(); }
+    let text="";
+    for(const onePath of path.split("|")){
+      let part=await (await fetch(`https://raw.githubusercontent.com/${REPO}/main/${onePath}?t=${Date.now()}`)).text();
+      if(onePath.endsWith(".gz.b64")){ const bin=Uint8Array.from(atob(part.trim()),c=>c.charCodeAt(0));
+        part=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))).text(); }
+      text+=part+"\n";
+    }
     const lines=text.split(/\r?\n/);
     const clean=n=>(n||"").replace(/-PvP-US$/,"");
     const valid=n=>n&&n!=="0"&&n!=="nil";
@@ -199,11 +203,23 @@ async function main(){
       if((meta.logBytes||0) > (run.logBytes||0)) Object.assign(run, meta, {contributors:run.contributors});
     }catch(e){}
   }
-  const runList = [...runs.values()].sort((a,b)=>String(b.uploadedAt).localeCompare(String(a.uploadedAt)));
-  document.getElementById("runs").innerHTML = runList.length ? runList.map(r =>
-    `<div class="card"><b>${esc((r.encounters||[]).join(", ") || "Dungeon run")}</b>
-     <div class="muted">${esc(r.uploadedAt||"")} · 上傳者：${esc([...r.contributors].join(", "))} · loot ${r.lootEntries||0} 件 · run ${esc(r.fingerprint||"")}</div>
-     <button onclick="showRun(this,'${esc(r._path||"")}')">睇表現分析</button><div class="analysis"></div></div>`
+  const runList = [...runs.values()].sort((a,b)=>String(a.uploadedAt).localeCompare(String(b.uploadedAt)));
+  // Group consecutive boss uploads (gap < 90 min) into one instance session
+  const sessions=[];
+  for(const r of runList){
+    const last=sessions[sessions.length-1];
+    const gap=last?(new Date(r.uploadedAt)-new Date(last.endAt))/60000:9999;
+    if(last&&gap<90){ last.runs.push(r); last.endAt=r.uploadedAt;
+      last.encounters.push(...(r.encounters||[])); last.loot+=(r.lootEntries||0);
+      for(const c of r.contributors) last.contributors.add(c);
+    } else sessions.push({runs:[r],startAt:r.uploadedAt,endAt:r.uploadedAt,
+      encounters:[...(r.encounters||[])],loot:r.lootEntries||0,contributors:new Set(r.contributors)});
+  }
+  sessions.reverse();
+  document.getElementById("runs").innerHTML = sessions.length ? sessions.map(sess =>
+    `<div class="card"><b>${esc(sess.encounters.join(" · ") || "Dungeon run")}</b>
+     <div class="muted">${esc(String(sess.startAt||"").replace("T"," "))} · ${sess.encounters.length} 個 boss · 上傳者：${esc([...sess.contributors].join(", "))} · loot ${sess.loot} 件</div>
+     <button onclick="showRun(this,'${esc(sess.runs.map(r=>r._path||"").join("|"))}')">睇成場分析</button><div class="analysis"></div></div>`
   ).join("") : '<p class="muted">未有 run upload。開 companion 打一場就會自動出現。</p>';
   // Loot: union + dedupe
   const seen = new Set(); const rows = [...(window.__manifestLoot||[])];
