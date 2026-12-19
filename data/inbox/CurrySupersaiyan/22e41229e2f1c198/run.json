@@ -1,6 +1,6 @@
 ﻿{
     "account":  "CurrySupersaiyan",
-    "uploadedAt":  "2026-12-19T16:16:49",
+    "uploadedAt":  "2026-12-19T16:21:49",
     "encounters":  [
                        "Blackmaw Behemoth",
                        "Varrox Bleakhoof",
@@ -13,7 +13,7 @@
                        "Vitrix",
                        "Nanaya"
                    ],
-    "logBytes":  15319664,
+    "logBytes":  15319862,
     "fingerprint":  "22e41229e2f1c198",
     "lootEntries":  0
 }
