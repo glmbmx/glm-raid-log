@@ -1,35 +1,48 @@
-{
- "runs": [
-  {
-   "account": "CurrySupersaiyan",
-   "fingerprint": "6754a9f9fa15c41b",
-   "encounters": [
-    "Blackmaw Behemoth",
-    "Varrox Bleakhoof"
-   ],
-   "uploadedAt": "2026-12-19T15:04:00",
-   "logBytes": 2908601,
-   "lootEntries": 0,
-   "path": "data/inbox/CurrySupersaiyan/6754a9f9fa15c41b/WoWCombatLog.txt"
-  },
-  {
-   "account": "CurrySupersaiyan",
-   "fingerprint": "9bcce30eccfa587c",
-   "encounters": [
-    "Cinder",
-    "Snowtalon",
-    "Venomridge",
-    "Bolt",
-    "Thunderhoof",
-    "Ravasaur Hunters",
-    "Vitrix",
-    "Nanaya"
-   ],
-   "uploadedAt": "2026-12-19T18:28:50",
-   "logBytes": 7725560,
-   "lootEntries": 0,
-   "path": "data/inbox/CurrySupersaiyan/9bcce30eccfa587c/WoWCombatLog.txt.gz.b64"
-  }
- ],
- "loot": []
+﻿{
+    "loot":  [
+
+             ],
+    "runs":  [
+                 {
+                     "account":  "CurrySupersaiyan",
+                     "fingerprint":  "6754a9f9fa15c41b",
+                     "encounters":  [
+                                        "Blackmaw Behemoth",
+                                        "Varrox Bleakhoof"
+                                    ],
+                     "uploadedAt":  "2026-12-19T15:04:00",
+                     "logBytes":  2908601,
+                     "lootEntries":  0,
+                     "path":  "data/inbox/CurrySupersaiyan/6754a9f9fa15c41b/WoWCombatLog.txt"
+                 },
+                 {
+                     "account":  "CurrySupersaiyan",
+                     "fingerprint":  "9bcce30eccfa587c",
+                     "encounters":  [
+                                        "Cinder",
+                                        "Snowtalon",
+                                        "Venomridge",
+                                        "Bolt",
+                                        "Thunderhoof",
+                                        "Ravasaur Hunters",
+                                        "Vitrix",
+                                        "Nanaya"
+                                    ],
+                     "uploadedAt":  "2026-12-19T18:28:50",
+                     "logBytes":  7725560,
+                     "lootEntries":  0,
+                     "path":  "data/inbox/CurrySupersaiyan/9bcce30eccfa587c/WoWCombatLog.txt.gz.b64"
+                 },
+                 {
+                     "account":  "CurrySupersaiyan",
+                     "fingerprint":  "736f9acb0465085c",
+                     "encounters":  [
+                                        "Kirtonos"
+                                    ],
+                     "uploadedAt":  "2026-12-20T00:58:18",
+                     "logBytes":  30480006,
+                     "lootEntries":  0,
+                     "path":  "data/inbox/CurrySupersaiyan/736f9acb0465085c/WoWCombatLog.txt"
+                 }
+             ]
 }
