@@ -65,6 +65,17 @@
                      "logBytes":  34940506,
                      "lootEntries":  0,
                      "path":  "data/inbox/CurrySupersaiyan/f2b228ca35415cd7/WoWCombatLog.txt"
+                 },
+                 {
+                     "account":  "CurrySupersaiyan",
+                     "fingerprint":  "69c13aeccf07c8bb",
+                     "encounters":  [
+                                        "Ras Frostwhisperer"
+                                    ],
+                     "uploadedAt":  "2026-12-20T01:24:45",
+                     "logBytes":  36409225,
+                     "lootEntries":  0,
+                     "path":  "data/inbox/CurrySupersaiyan/69c13aeccf07c8bb/WoWCombatLog.txt"
                  }
              ]
 }
