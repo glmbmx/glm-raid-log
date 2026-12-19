@@ -94,8 +94,12 @@ while ($true) {
     $manifest = @{ runs=@(); loot=@() }
     if (Test-Path $manifestPath) { try { $manifest = Get-Content $manifestPath -Raw | ConvertFrom-Json } catch {} }
     $runs = @($manifest.runs | Where-Object { $_.fingerprint -ne $fp.id -or $_.account -ne $cfg.accountName })
+    $lootRows = @($manifest.loot)
+    if ($entries) { foreach ($e in $entries) { $p=$e -split "\|"
+        $lootRows += [pscustomobject]@{dt=$p[0];zone=$p[1];player=$p[2];id=$p[3];name=$p[4];q=$p[5]} } }
+    $lootRows = @($lootRows | Sort-Object dt,player,id -Unique)
     $runs += [pscustomobject]@{ account=$cfg.accountName; fingerprint=$fp.id; encounters=$fp.encounters; uploadedAt=(Get-Date).ToString("yyyy-MM-ddTHH:mm:ss"); logBytes=$size; lootEntries=$lootCount; path="data/inbox/$($cfg.accountName)/$($fp.id)/WoWCombatLog.txt" }
-    @{ runs=$runs; loot=@($manifest.loot) } | ConvertTo-Json -Depth 5 | Set-Content $manifestPath -Encoding UTF8
+    @{ runs=$runs; loot=$lootRows } | ConvertTo-Json -Depth 5 | Set-Content $manifestPath -Encoding UTF8
 
     Push-Location $cfg.repoPath
     git pull --rebase --quiet
