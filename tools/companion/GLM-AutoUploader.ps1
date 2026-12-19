@@ -27,8 +27,7 @@ if (-not (Test-Path $ConfigPath)) {
     exit 1
 }
 $cfg = Get-Content $ConfigPath -Raw | ConvertFrom-Json
-$logFile = Join-Path $cfg.wowLogsFolder "WoWCombatLog.txt"
-Write-Host "GLM Auto-Uploader running as $($cfg.accountName). Watching $logFile"
+Write-Host "GLM Auto-Uploader running as $($cfg.accountName). Watching $($cfg.wowLogsFolder) for WoWCombatLog*.txt"
 Write-Host "Press Ctrl+C to stop."
 
 function Get-RunFingerprint($path) {
@@ -49,8 +48,12 @@ function Get-RunFingerprint($path) {
 $lastSize = -1; $stableSince = $null; $lastUploadedSize = -1
 while ($true) {
     Start-Sleep -Seconds 2
-    if (-not (Test-Path $logFile)) { continue }
-    $size = (Get-Item $logFile).Length
+    # WoW Forever writes timestamped logs: WoWCombatLog-MMDDYY_HHMMSS.txt
+    $logItem = Get-ChildItem $cfg.wowLogsFolder -Filter "WoWCombatLog*.txt" -ErrorAction SilentlyContinue |
+        Sort-Object LastWriteTime -Descending | Select-Object -First 1
+    if (-not $logItem) { continue }
+    $logFile = $logItem.FullName
+    $size = $logItem.Length
     if ($size -ne $lastSize) { $lastSize = $size; $stableSince = Get-Date; continue }
     if ($size -le 0 -or $size -eq $lastUploadedSize -or -not $stableSince) { continue }
     if (((Get-Date) - $stableSince).TotalSeconds -lt $cfg.stableSeconds) { continue }
