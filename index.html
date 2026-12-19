@@ -67,9 +67,9 @@ async function showRun(btn,path){
       return null;
     };
     const encs=[]; let cur=null;
-    const blank=()=>({dmg:{},heal:{},taken:{},deaths:{},interrupts:{},dispels:{},abilities:{},deathLog:[],players:new Set(),timeline:{},startSec:0});
+    const blank=()=>({dmg:{},heal:{},taken:{},deaths:{},interrupts:{},dispels:{},abilities:{},deathLog:[],players:new Set(),timeline:{},startSec:0,ptimeline:{},bossHp:[],recent:{},recaps:[]});
     let all=blank();
-    const add=(o,k,v)=>{ if(k) o[k]=(o[k]||0)+v; };
+    const add=(o,k,v)=>{ if(k) o[k]=(o[k]||0)+v; }; const fmt0=n=>Math.round(n).toLocaleString();
     for(const {raw,sp,f} of parsed){
       const ev=f[0];
       if(ev==="ENCOUNTER_START"){ cur={name:f[2],start:raw.slice(0,sp),...blank()}; {const m=raw.match(/(\d+):(\d+):([\d.]+)/); cur.startSec=m?+m[1]*3600+ +m[2]*60+ +m[3]:0;}; encs.push(cur); continue; }
@@ -78,20 +78,30 @@ async function showRun(btn,path){
       const targets=cur?[all,cur]:[all];
       const srcPlayer=credit(f[1],f[2],ev==="SWING_DAMAGE"?f[10]:f[13]);
       const dstPlayer=((f[5]||"").startsWith("Player-")&&valid(f[6]))?clean(f[6]):null;
+      const tsec=(()=>{const m=raw.match(/(\d+):(\d+):([\d.]+)/);return m?+m[1]*3600+ +m[2]*60+ +m[3]:0;})();
       for(const t of targets){ if(srcPlayer)t.players.add(srcPlayer); if(dstPlayer)t.players.add(dstPlayer); }
       if(ev==="SPELL_DAMAGE"||ev==="SPELL_PERIODIC_DAMAGE"||ev==="RANGE_DAMAGE"){
         const amt=+f[31]||0;
         for(const t of targets){ add(t.dmg,srcPlayer,amt); add(t.taken,dstPlayer,amt);
           if(srcPlayer){ t.abilities[srcPlayer]=t.abilities[srcPlayer]||{}; add(t.abilities[srcPlayer],f[10]||ev,amt);} }
-        if(cur&&srcPlayer){const m=raw.match(/(\d+):(\d+):([\d.]+)/);const sec=m?+m[1]*3600+ +m[2]*60+ +m[3]-cur.startSec:0;const b=Math.floor(sec/5)*5;add(cur.timeline,b,amt);} }
+        if(cur&&srcPlayer){const b=Math.floor((tsec-cur.startSec)/5)*5;add(cur.timeline,b,amt);
+          cur.ptimeline[srcPlayer]=cur.ptimeline[srcPlayer]||{};add(cur.ptimeline[srcPlayer],b,amt);}
+        if(cur&&dstPlayer&&amt>0){(cur.recent[dstPlayer]=cur.recent[dstPlayer]||[]).push({t:tsec,txt:"-"+fmt0(amt)+" "+(f[10]||ev)+" from "+(clean(f[2])||"?")});}
+        if(cur&&clean(f[6])===cur.name&&+f[15]>0)cur.bossHp.push([tsec-cur.startSec,(+f[14])/(+f[15])*100]); }
       else if(ev==="SWING_DAMAGE"){ const amt=+f[28]||0;
         for(const t of targets){ add(t.dmg,srcPlayer,amt); add(t.taken,dstPlayer,amt);
           if(srcPlayer){ t.abilities[srcPlayer]=t.abilities[srcPlayer]||{}; add(t.abilities[srcPlayer],"Melee",amt);} }
-        if(cur&&srcPlayer){const m=raw.match(/(\d+):(\d+):([\d.]+)/);const sec=m?+m[1]*3600+ +m[2]*60+ +m[3]-cur.startSec:0;const b=Math.floor(sec/5)*5;add(cur.timeline,b,amt);} }
+        if(cur&&srcPlayer){const b=Math.floor((tsec-cur.startSec)/5)*5;add(cur.timeline,b,amt);
+          cur.ptimeline[srcPlayer]=cur.ptimeline[srcPlayer]||{};add(cur.ptimeline[srcPlayer],b,amt);}
+        if(cur&&dstPlayer&&amt>0){(cur.recent[dstPlayer]=cur.recent[dstPlayer]||[]).push({t:tsec,txt:"-"+fmt0(amt)+" Melee from "+(clean(f[2])||"?")});}
+        if(cur&&clean(f[6])===cur.name&&+f[12]>0)cur.bossHp.push([tsec-cur.startSec,(+f[11])/(+f[12])*100]); }
       else if(ev==="SPELL_HEAL"||ev==="SPELL_PERIODIC_HEAL"){
         const eff=Math.max(0,(+f[31]||0)-(+f[33]||0)); // amount - overhealing
-        for(const t of targets) add(t.heal,srcPlayer,eff); }
-      else if(ev==="UNIT_DIED"&&dstPlayer){ for(const t of targets){ add(t.deaths,dstPlayer,1); t.deathLog.push(raw.slice(11,19)+" "+dstPlayer); } }
+        for(const t of targets) add(t.heal,srcPlayer,eff);
+        if(cur&&dstPlayer&&eff>0){(cur.recent[dstPlayer]=cur.recent[dstPlayer]||[]).push({t:tsec,txt:"+"+fmt0(eff)+" "+(f[10]||ev)+" from "+(srcPlayer||"?")});} }
+      else if(ev==="UNIT_DIED"&&dstPlayer){ for(const t of targets){ add(t.deaths,dstPlayer,1); t.deathLog.push(raw.slice(11,19)+" "+dstPlayer); }
+        if(cur){const evts=(cur.recent[dstPlayer]||[]).filter(x=>tsec-x.t<=10);
+          cur.recaps.push({who:dstPlayer,at:raw.slice(11,19),evts:evts.map(x=>((x.t-tsec).toFixed(1))+"s "+x.txt)});} }
       else if(ev==="SPELL_INTERRUPT"){ for(const t of targets) add(t.interrupts,srcPlayer,1); }
       else if(ev==="SPELL_DISPEL"){ for(const t of targets) add(t.dispels,srcPlayer,1); }
     }
@@ -128,8 +138,29 @@ async function showRun(btn,path){
           stroke-dasharray="${(frac*C).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-off*C).toFixed(1)}" transform="rotate(-90 90 90)"/>`;}).join("");
       const legend=list.map(([k,v],i)=>`<span><span class="dot" style="background:${COLORS[i%8]}"></span>${esc(k)} ${(v/total*100).toFixed(1)}%</span>`).join("");
       return `<h3>Damage 佔比</h3><svg class="chart" viewBox="0 0 180 180" style="max-width:220px;margin:auto">${segs}</svg><div class="legend">${legend}</div>`; };
+
+    const multiLine=e=>{ const names=top(e.dmg,6).map(([k])=>k).filter(n=>e.ptimeline[n]);
+      if(!names.length) return "";
+      const W=720,H=200,P=34; let maxY=1,maxX=5;
+      const series=names.map(n=>Object.entries(e.ptimeline[n]).map(([k,v])=>[+k,v/5]).sort((a,b)=>a[0]-b[0]));
+      for(const pts of series)for(const [x,y] of pts){maxY=Math.max(maxY,y);maxX=Math.max(maxX,x);}
+      maxY*=1.15;
+      const lines=series.map((pts,i)=>`<polyline points="${pts.map(([x,y])=>`${(P+x/maxX*(W-P-8)).toFixed(1)},${(H-24-y/maxY*(H-44)).toFixed(1)}`).join(" ")}" fill="none" stroke="${COLORS[i%8]}" stroke-width="2"/>`).join("");
+      const legend=names.map((n,i)=>`<span><span class="dot" style="background:${COLORS[i%8]}"></span>${esc(n)}</span>`).join("");
+      return `<h3>逐人 DPS 曲線（頭六名）</h3><svg class="chart" viewBox="0 0 ${W} ${H}">${lines}
+        <text x="4" y="16" fill="#999" font-size="12">${fmt(maxY/1.15)} dps</text></svg><div class="legend">${legend}</div>`; };
+    const bossLine=e=>{ if(e.bossHp.length<2) return "";
+      const W=720,H=140,P=34,maxX=Math.max(...e.bossHp.map(p=>p[0]),5);
+      const pts=e.bossHp.filter((_,i)=>i%Math.max(1,Math.floor(e.bossHp.length/200))===0);
+      const line=pts.map(([x,y])=>`${(P+x/maxX*(W-P-8)).toFixed(1)},${(H-24-Math.max(0,Math.min(100,y))/100*(H-44)).toFixed(1)}`).join(" ");
+      return `<h3>Boss 血量走勢</h3><svg class="chart" viewBox="0 0 ${W} ${H}">
+        <polyline points="${line}" fill="none" stroke="#e66a6a" stroke-width="2.5"/>
+        <text x="4" y="16" fill="#999" font-size="12">100%</text>
+        <text x="${W-52}" y="${H-6}" fill="#999" font-size="12">${Math.round(maxX)}s</text></svg>`; };
+    const recapHtml=e=>e.recaps.length?`<h3>死亡回放（死前 10 秒）</h3>`+e.recaps.map(r=>
+      `<div class="card"><b>${esc(r.who)}</b> <span class="muted">${esc(r.at)} 死亡</span><div class="muted">${r.evts.map(esc).join("<br>")||"冇記錄到傷害／治療"}</div></div>`).join(""):"";
     let html=encs.map(e=>{const d=dur(e);return `<div class="card"><b>${esc(e.name)}</b> <span class="muted">${Math.floor(d/60)}:${String(Math.round(d%60)).padStart(2,"0")} ${e.success==="1"?"· KILL":""}</span>`
-      +lineChart(e)+donut(e)+ptable(e,d)+bars("Damage / DPS",e.dmg,d,"dps")+bars("Healing（有效）/ HPS",e.heal,d,"hps")+"</div>";}).join("");
+      +lineChart(e)+multiLine(e)+bossLine(e)+donut(e)+ptable(e,d)+recapHtml(e)+bars("Damage / DPS",e.dmg,d,"dps")+bars("Healing（有效）/ HPS",e.heal,d,"hps")+"</div>";}).join("");
     html+=`<div class="card"><b>全場總計（只計玩家，寵物／圖騰歸主人）</b>`+bars("Damage",all.dmg,0,"")+bars("Healing（有效）",all.heal,0,"")+bars("Damage Taken",all.taken,0,"")+bars("Deaths",all.deaths,0,"")+bars("Interrupts",all.interrupts,0,"")+bars("Dispels",all.dispels,0,"")+"</div>";
     box.innerHTML=html||'<p class="muted">解析唔到 encounter。</p>';
   }catch(e){ box.innerHTML='<p class="muted">讀唔到 log（'+esc(e.message)+'）。</p>'; }
