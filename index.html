@@ -11,6 +11,9 @@ h1{font-size:22px} h2{font-size:17px;margin-top:32px}
 .muted{color:#999;font-size:13px}
 table{border-collapse:collapse;width:100%;font-size:14px}
 td,th{border-bottom:1px solid #333;padding:6px 8px;text-align:left}
+.bar{height:14px;background:#2a2a35;border-radius:4px;overflow:hidden;flex:1}.bar i{display:block;height:100%;background:linear-gradient(90deg,#e0a458,#c96f2e)}
+.row{display:flex;gap:10px;align-items:center;padding:3px 0;font-size:14px}.row .nm{width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .vl{width:150px;text-align:right;color:#ccc}
+button{background:#2a2a35;color:#eee;border:1px solid #555;border-radius:6px;padding:6px 12px;cursor:pointer;margin-top:8px}
 input{background:#1c1c22;color:#eee;border:1px solid #444;border-radius:6px;padding:7px 10px;width:280px}
 </style>
 </head>
@@ -54,12 +57,15 @@ async function showRun(btn,path){
       else if(ev==="UNIT_DIED"){ for(const t of targets) add(t.deaths,dst,1); }
       else if(ev==="SPELL_INTERRUPT"){ for(const t of targets) add(t.interrupts,src,1); }
     }
-    const top=(o,n=12)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,n);
+    const top=(o,n=15)=>Object.entries(o).filter(([k])=>!k.includes("Behemoth")&&!k.includes("Bleakhoof")).sort((a,b)=>b[1]-a[1]).slice(0,n);
     const fmt=n=>Math.round(n).toLocaleString();
-    const table=(title,o)=>`<h3>${title}</h3><table>`+top(o).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${fmt(v)}</td></tr>`).join("")+"</table>";
-    let html=encs.map(e=>`<div class="card"><b>${esc(e.name)}</b> <span class="muted">${esc(e.start)} → ${esc(e.end||"")} ${e.success==="1"?"KILL":""}</span>`
-      +table("Damage",e.dmg)+table("Healing",e.heal)+table("Deaths",e.deaths)+table("Interrupts",e.interrupts)+"</div>").join("");
-    html+=`<div class="card"><b>全場總計</b>`+table("Damage",all.dmg)+table("Healing",all.heal)+table("Damage Taken",all.taken)+table("Deaths",all.deaths)+table("Interrupts",all.interrupts)+"</div>";
+    const dur=e=>{ const t=x=>{const m=x&&x.match(/(\d+):(\d+):([\d.]+)/);return m?+m[1]*3600+ +m[2]*60+ +m[3]:0;}; return Math.max(1,t(e.end)-t(e.start)); };
+    const bars=(title,o,secs,unit)=>{ const list=top(o); const max=list.length?list[0][1]:1;
+      return `<h3>${title}</h3>`+list.map(([k,v])=>`<div class="row"><span class="nm">${esc(k)}</span><span class="bar"><i style="width:${Math.max(2,v/max*100)}%"></i></span><span class="vl">${fmt(v)}${secs?` · ${fmt(v/secs)} ${unit}`:""}</span></div>`).join(""); };
+    let html=encs.map(e=>{const d=dur(e);return `<div class="card"><b>${esc(e.name)}</b> <span class="muted">${Math.floor(d/60)}:${String(Math.round(d%60)).padStart(2,"0")} ${e.success==="1"?"· KILL":""}</span>`
+      +bars("Damage / DPS",e.dmg,d,"dps")+bars("Healing / HPS",e.heal,d,"hps")
+      +bars("Deaths",e.deaths,0,"")+bars("Interrupts",e.interrupts,0,"")+"</div>";}).join("");
+    html+=`<div class="card"><b>全場總計</b>`+bars("Damage",all.dmg,0,"")+bars("Healing",all.heal,0,"")+bars("Damage Taken",all.taken,0,"")+bars("Deaths",all.deaths,0,"")+bars("Interrupts",all.interrupts,0,"")+"</div>";
     box.innerHTML=html||'<p class="muted">解析唔到 encounter。</p>';
   }catch(e){ box.innerHTML='<p class="muted">讀唔到 log（'+esc(e.message)+'）。</p>'; }
 }
