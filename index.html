@@ -42,7 +42,9 @@ function splitCSV(line){ const out=[]; let cur="",q=false;
 async function showRun(btn,path){
   const box=btn.nextElementSibling; box.innerHTML='<p class="muted">解析緊 log…</p>';
   try{
-    const text=await (await fetch(`https://raw.githubusercontent.com/${REPO}/main/${path}?t=${Date.now()}`)).text();
+    let text=await (await fetch(`https://raw.githubusercontent.com/${REPO}/main/${path}?t=${Date.now()}`)).text();
+    if(path.endsWith(".gz.b64")){ const bin=Uint8Array.from(atob(text.trim()),c=>c.charCodeAt(0));
+      text=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))).text(); }
     const lines=text.split(/\r?\n/);
     const clean=n=>(n||"").replace(/-PvP-US$/,"");
     const valid=n=>n&&n!=="0"&&n!=="nil";

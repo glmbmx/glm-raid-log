@@ -1,39 +1,35 @@
-﻿{
-    "loot":  [
-
-             ],
-    "runs":  [
-                 {
-                     "account":  "CurrySupersaiyan",
-                     "fingerprint":  "6754a9f9fa15c41b",
-                     "encounters":  [
-                                        "Blackmaw Behemoth",
-                                        "Varrox Bleakhoof"
-                                    ],
-                     "uploadedAt":  "2026-12-19T15:04:00",
-                     "logBytes":  2908601,
-                     "lootEntries":  0,
-                     "path":  "data/inbox/CurrySupersaiyan/6754a9f9fa15c41b/WoWCombatLog.txt"
-                 },
-                 {
-                     "account":  "CurrySupersaiyan",
-                     "fingerprint":  "22e41229e2f1c198",
-                     "encounters":  [
-                                        "Blackmaw Behemoth",
-                                        "Varrox Bleakhoof",
-                                        "Cinder",
-                                        "Snowtalon",
-                                        "Venomridge",
-                                        "Bolt",
-                                        "Thunderhoof",
-                                        "Ravasaur Hunters",
-                                        "Vitrix",
-                                        "Nanaya"
-                                    ],
-                     "uploadedAt":  "2026-12-19T18:28:50",
-                     "logBytes":  27524483,
-                     "lootEntries":  0,
-                     "path":  "data/inbox/CurrySupersaiyan/22e41229e2f1c198/WoWCombatLog.txt"
-                 }
-             ]
+{
+ "runs": [
+  {
+   "account": "CurrySupersaiyan",
+   "fingerprint": "6754a9f9fa15c41b",
+   "encounters": [
+    "Blackmaw Behemoth",
+    "Varrox Bleakhoof"
+   ],
+   "uploadedAt": "2026-12-19T15:04:00",
+   "logBytes": 2908601,
+   "lootEntries": 0,
+   "path": "data/inbox/CurrySupersaiyan/6754a9f9fa15c41b/WoWCombatLog.txt"
+  },
+  {
+   "account": "CurrySupersaiyan",
+   "fingerprint": "9bcce30eccfa587c",
+   "encounters": [
+    "Cinder",
+    "Snowtalon",
+    "Venomridge",
+    "Bolt",
+    "Thunderhoof",
+    "Ravasaur Hunters",
+    "Vitrix",
+    "Nanaya"
+   ],
+   "uploadedAt": "2026-12-19T18:28:50",
+   "logBytes": 7725560,
+   "lootEntries": 0,
+   "path": "data/inbox/CurrySupersaiyan/9bcce30eccfa587c/WoWCombatLog.txt.gz.b64"
+  }
+ ],
+ "loot": []
 }
