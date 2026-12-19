@@ -40,7 +40,7 @@ async function showRun(btn,path){
   try{
     const text=await (await fetch(`https://raw.githubusercontent.com/${REPO}/main/${path}`)).text();
     const encs=[]; let cur=null;
-    const blank=()=>({dmg:{},heal:{},taken:{},deaths:{},interrupts:{}});
+    const blank=()=>({dmg:{},heal:{},taken:{},deaths:{},interrupts:{},dispels:{},abilities:{},deathLog:[],players:new Set()});
     let all=blank();
     const add=(o,k,v)=>{ if(k) o[k]=(o[k]||0)+v; };
     for(const raw of text.split(/\r?\n/)){
@@ -50,21 +50,29 @@ async function showRun(btn,path){
       if(ev==="ENCOUNTER_END"){ if(cur){cur.end=raw.slice(0,sp); cur.success=f[5];} cur=null; continue; }
       const targets=cur?[all,cur]:[all];
       const src=(f[2]||"").replace(/-PvP-US$/,""), dst=(f[6]||"").replace(/-PvP-US$/,"");
+      if((f[1]||"").startsWith("Player-")) for(const t of targets) t.players.add(src);
+      if((f[5]||"").startsWith("Player-")) for(const t of targets) t.players.add(dst);
       if(ev==="SPELL_DAMAGE"||ev==="SPELL_PERIODIC_DAMAGE"||ev==="RANGE_DAMAGE"){
-        const amt=+f[31]||0; for(const t of targets){ add(t.dmg,src,amt); add(t.taken,dst,amt);} }
+        const amt=+f[31]||0; for(const t of targets){ add(t.dmg,src,amt); add(t.taken,dst,amt);
+          if((f[1]||"").startsWith("Player-")){ t.abilities[src]=t.abilities[src]||{}; add(t.abilities[src],f[10]||ev,amt);} } }
       else if(ev==="SWING_DAMAGE"){ const amt=+f[28]||0; for(const t of targets){ add(t.dmg,src,amt); add(t.taken,dst,amt);} }
       else if(ev==="SPELL_HEAL"||ev==="SPELL_PERIODIC_HEAL"){ const amt=+f[31]||0; for(const t of targets) add(t.heal,src,amt); }
-      else if(ev==="UNIT_DIED"){ for(const t of targets) add(t.deaths,dst,1); }
+      else if(ev==="UNIT_DIED"){ for(const t of targets){ add(t.deaths,dst,1); if((f[5]||"").startsWith("Player-")) t.deathLog.push(raw.slice(11,19)+" "+dst); } }
       else if(ev==="SPELL_INTERRUPT"){ for(const t of targets) add(t.interrupts,src,1); }
+      else if(ev==="SPELL_DISPEL"){ for(const t of targets) add(t.dispels,src,1); }
     }
     const top=(o,n=15)=>Object.entries(o).filter(([k])=>!k.includes("Behemoth")&&!k.includes("Bleakhoof")).sort((a,b)=>b[1]-a[1]).slice(0,n);
     const fmt=n=>Math.round(n).toLocaleString();
     const dur=e=>{ const t=x=>{const m=x&&x.match(/(\d+):(\d+):([\d.]+)/);return m?+m[1]*3600+ +m[2]*60+ +m[3]:0;}; return Math.max(1,t(e.end)-t(e.start)); };
     const bars=(title,o,secs,unit)=>{ const list=top(o); const max=list.length?list[0][1]:1;
       return `<h3>${title}</h3>`+list.map(([k,v])=>`<div class="row"><span class="nm">${esc(k)}</span><span class="bar"><i style="width:${Math.max(2,v/max*100)}%"></i></span><span class="vl">${fmt(v)}${secs?` · ${fmt(v/secs)} ${unit}`:""}</span></div>`).join(""); };
+    const ptable=(e,secs)=>{ const names=[...e.players].sort((a,b)=>(e.dmg[b]||0)-(e.dmg[a]||0));
+      return `<table><tr><th>玩家</th><th>DPS</th><th>HPS</th><th>食傷</th><th>死</th><th>斷法</th><th>驅散</th><th>主要技能</th></tr>`
+      +names.map(n=>{const ab=Object.entries(e.abilities[n]||{}).sort((a,b)=>b[1]-a[1])[0];
+        return `<tr><td>${esc(n)}</td><td>${fmt((e.dmg[n]||0)/secs)}</td><td>${fmt((e.heal[n]||0)/secs)}</td><td>${fmt(e.taken[n]||0)}</td><td>${e.deaths[n]||0}</td><td>${e.interrupts[n]||0}</td><td>${e.dispels[n]||0}</td><td>${ab?esc(ab[0])+" "+fmt(ab[1]):""}</td></tr>`;}).join("")+"</table>"
+      +(e.deathLog.length?`<p class="muted">死亡時間：${esc(e.deathLog.join(" · "))}</p>`:'<p class="muted">0 死亡</p>'); };
     let html=encs.map(e=>{const d=dur(e);return `<div class="card"><b>${esc(e.name)}</b> <span class="muted">${Math.floor(d/60)}:${String(Math.round(d%60)).padStart(2,"0")} ${e.success==="1"?"· KILL":""}</span>`
-      +bars("Damage / DPS",e.dmg,d,"dps")+bars("Healing / HPS",e.heal,d,"hps")
-      +bars("Deaths",e.deaths,0,"")+bars("Interrupts",e.interrupts,0,"")+"</div>";}).join("");
+      +ptable(e,d)+bars("Damage / DPS",e.dmg,d,"dps")+"</div>";}).join("");
     html+=`<div class="card"><b>全場總計</b>`+bars("Damage",all.dmg,0,"")+bars("Healing",all.heal,0,"")+bars("Damage Taken",all.taken,0,"")+bars("Deaths",all.deaths,0,"")+bars("Interrupts",all.interrupts,0,"")+"</div>";
     box.innerHTML=html||'<p class="muted">解析唔到 encounter。</p>';
   }catch(e){ box.innerHTML='<p class="muted">讀唔到 log（'+esc(e.message)+'）。</p>'; }
