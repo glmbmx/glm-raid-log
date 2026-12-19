@@ -211,14 +211,14 @@ async function main(){
     const gap=last?(new Date(r.uploadedAt)-new Date(last.endAt))/60000:9999;
     if(last&&gap<90){ last.runs.push(r); last.endAt=r.uploadedAt;
       last.encounters.push(...(r.encounters||[])); last.loot+=(r.lootEntries||0);
-      for(const c of r.contributors) last.contributors.add(c);
+      for(const c of r.contributors) last.contributors.add(c); for(const m of (r.members||[])) last.members.add(m); if(r.zone) last.zone=r.zone;
     } else sessions.push({runs:[r],startAt:r.uploadedAt,endAt:r.uploadedAt,
-      encounters:[...(r.encounters||[])],loot:r.lootEntries||0,contributors:new Set(r.contributors)});
+      encounters:[...(r.encounters||[])],loot:r.lootEntries||0,contributors:new Set(r.contributors),zone:r.zone||'',members:new Set(r.members||[])});
   }
   sessions.reverse();
   document.getElementById("runs").innerHTML = sessions.length ? sessions.map(sess =>
-    `<div class="card"><b>${esc(sess.encounters.join(" · ") || "Dungeon run")}</b>
-     <div class="muted">${esc(String(sess.startAt||"").replace("T"," "))} · ${sess.encounters.length} 個 boss · 上傳者：${esc([...sess.contributors].join(", "))} · loot ${sess.loot} 件</div>
+    `<div class="card"><b>${esc(sess.zone||sess.encounters[0]||"Dungeon run")}</b> <span class="muted">${esc(sess.encounters.join(" · "))}</span>
+     <div class="muted">${esc(String(sess.startAt||"").replace("T"," "))} · ${sess.encounters.length} 個 boss · 上傳者：${esc([...sess.contributors].join(", "))} · loot ${sess.loot} 件${sess.members.size?`<br>隊員：${esc([...sess.members].join(", "))}`:""}</div>
      <button onclick="showRun(this,'${esc(sess.runs.map(r=>r._path||"").join("|"))}')">睇成場分析</button><div class="analysis"></div></div>`
   ).join("") : '<p class="muted">未有 run upload。開 companion 打一場就會自動出現。</p>';
   // Loot: union + dedupe

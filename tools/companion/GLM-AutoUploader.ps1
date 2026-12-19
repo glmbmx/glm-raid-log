@@ -105,6 +105,16 @@ while ($true) {
     if (-not (Select-String -Path $segmentPath -Pattern "ENCOUNTER_START" -Quiet)) {
         $state[$logItem.Name] = $size; $state | ConvertTo-Json | Set-Content $statePath -Encoding UTF8
         $lastUploadedSize = $size; continue }
+    $zoneName = ""
+    $zoneLine = Select-String -Path $segmentPath -Pattern 'ZONE_CHANGE,\d+,"([^"]+)",1' | Select-Object -Last 1
+    if ($zoneLine -and $zoneLine.Line -match 'ZONE_CHANGE,\d+,"([^"]+)",1') { $zoneName = $matches[1] }
+    $memberGuids = Select-String -Path $segmentPath -Pattern 'COMBATANT_INFO,(Player-[^,]+)' |
+        ForEach-Object { if ($_.Line -match 'COMBATANT_INFO,(Player-[^,]+)') { $matches[1] } } | Sort-Object -Unique
+    $members = @()
+    foreach ($g in $memberGuids) {
+        $hit = Select-String -Path $segmentPath -Pattern ([regex]::Escape($g) + ',"([^"]+)-PvP-US"') | Select-Object -First 1
+        if ($hit -and $hit.Line -match ([regex]::Escape($g) + ',"([^"]+)-PvP-US"')) { $members += $matches[1] }
+    }
     $fp = Get-RunFingerprint $segmentPath
     $destDir = Join-Path $cfg.repoPath "data\inbox\$($cfg.accountName)\$($fp.id)"
     $existingMeta = Join-Path $destDir "run.json"
@@ -151,7 +161,7 @@ while ($true) {
     if ($entries) { foreach ($e in $entries) { $p=$e -split "\|"
         $lootRows += [pscustomobject]@{dt=$p[0];zone=$p[1];player=$p[2];id=$p[3];name=$p[4];q=$p[5]} } }
     $lootRows = @($lootRows | Sort-Object dt,player,id -Unique)
-    $runs += [pscustomobject]@{ account=$cfg.accountName; fingerprint=$fp.id; encounters=$fp.encounters; uploadedAt=(Get-Date).ToString("yyyy-MM-ddTHH:mm:ss"); logBytes=$size; lootEntries=$lootCount; path="data/inbox/$($cfg.accountName)/$($fp.id)/WoWCombatLog.txt" }
+    $runs += [pscustomobject]@{ account=$cfg.accountName; fingerprint=$fp.id; encounters=$fp.encounters; uploadedAt=(Get-Date).ToString("yyyy-MM-ddTHH:mm:ss"); logBytes=$size; lootEntries=$lootCount; zone=$zoneName; members=$members; path="data/inbox/$($cfg.accountName)/$($fp.id)/WoWCombatLog.txt" }
     @{ runs=$runs; loot=$lootRows } | ConvertTo-Json -Depth 5 | Set-Content $manifestPath -Encoding UTF8
 
     Push-Location $cfg.repoPath
