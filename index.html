@@ -209,7 +209,7 @@ async function main(){
   for(const r of runList){
     const last=sessions[sessions.length-1];
     const gap=last?(new Date(r.uploadedAt)-new Date(last.endAt))/60000:9999;
-    if(last&&gap<90){ last.runs.push(r); last.endAt=r.uploadedAt;
+    if(last&&gap<90&&(!r.zone||!last.zone||r.zone===last.zone)){ last.runs.push(r); last.endAt=r.uploadedAt;
       last.encounters.push(...(r.encounters||[])); last.loot+=(r.lootEntries||0);
       for(const c of r.contributors) last.contributors.add(c); for(const m of (r.members||[])) last.members.add(m); if(r.zone) last.zone=r.zone;
     } else sessions.push({runs:[r],startAt:r.uploadedAt,endAt:r.uploadedAt,
