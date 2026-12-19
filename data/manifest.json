@@ -120,6 +120,17 @@
                      "logBytes":  39675611,
                      "lootEntries":  0,
                      "path":  "data/inbox/CurrySupersaiyan/9f747ae0df0b9fef/WoWCombatLog.txt"
+                 },
+                 {
+                     "account":  "CurrySupersaiyan",
+                     "fingerprint":  "56adcaa37b03aab0",
+                     "encounters":  [
+                                        "Lord Alexei Barov"
+                                    ],
+                     "uploadedAt":  "2026-12-20T01:41:31",
+                     "logBytes":  40156310,
+                     "lootEntries":  0,
+                     "path":  "data/inbox/CurrySupersaiyan/56adcaa37b03aab0/WoWCombatLog.txt"
                  }
              ]
 }
