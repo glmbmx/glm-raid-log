@@ -60,6 +60,12 @@ while ($true) {
 
     $fp = Get-RunFingerprint $logFile
     $destDir = Join-Path $cfg.repoPath "data\inbox\$($cfg.accountName)\$($fp.id)"
+    $existingMeta = Join-Path $destDir "run.json"
+    if (Test-Path $existingMeta) {
+        try { $old = Get-Content $existingMeta -Raw | ConvertFrom-Json
+              if ($old.logBytes -eq $size) { $lastUploadedSize = $size
+                  Write-Host "Run $($fp.id) already uploaded, skipping."; continue } } catch {}
+    }
     New-Item -ItemType Directory -Path $destDir -Force | Out-Null
     Copy-Item $logFile (Join-Path $destDir "WoWCombatLog.txt") -Force
 
