@@ -43,6 +43,17 @@
                      "logBytes":  30480006,
                      "lootEntries":  0,
                      "path":  "data/inbox/CurrySupersaiyan/736f9acb0465085c/WoWCombatLog.txt"
+                 },
+                 {
+                     "account":  "CurrySupersaiyan",
+                     "fingerprint":  "42b5c634d7582d39",
+                     "encounters":  [
+                                        "Jandice Barov"
+                                    ],
+                     "uploadedAt":  "2026-12-20T01:13:19",
+                     "logBytes":  33960721,
+                     "lootEntries":  0,
+                     "path":  "data/inbox/CurrySupersaiyan/42b5c634d7582d39/WoWCombatLog.txt"
                  }
              ]
 }
