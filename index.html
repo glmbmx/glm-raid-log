@@ -38,42 +38,72 @@ function splitCSV(line){ const out=[]; let cur="",q=false;
 async function showRun(btn,path){
   const box=btn.nextElementSibling; box.innerHTML='<p class="muted">解析緊 log…</p>';
   try{
-    const text=await (await fetch(`https://raw.githubusercontent.com/${REPO}/main/${path}`)).text();
+    const text=await (await fetch(`https://raw.githubusercontent.com/${REPO}/main/${path}?t=${Date.now()}`)).text();
+    const lines=text.split(/\r?\n/);
+    const clean=n=>(n||"").replace(/-PvP-US$/,"");
+    const valid=n=>n&&n!=="0"&&n!=="nil";
+    // Pass 1: GUID -> player name, and summoned pet/totem GUID -> owner player name
+    const guidName={}, ownerOf={};
+    const parsed=[];
+    for(const raw of lines){
+      const sp=raw.indexOf("  "); if(sp<0) continue;
+      const f=splitCSV(raw.slice(sp+2)); parsed.push({raw,sp,f});
+      if((f[1]||"").startsWith("Player-")&&valid(f[2])) guidName[f[1]]=clean(f[2]);
+      if((f[5]||"").startsWith("Player-")&&valid(f[6])) guidName[f[5]]=clean(f[6]);
+    }
+    for(const {f} of parsed){
+      if(f[0]==="SPELL_SUMMON"&&(f[1]||"").startsWith("Player-")&&guidName[f[1]]) ownerOf[f[5]]=guidName[f[1]];
+    }
+    // Who gets credit: the player themselves, or the owner of a pet/totem.
+    // Advanced-log ownerGUID sits at f[13] for spell events, f[10] for swing.
+    const credit=(guid,name,ownerGuid)=>{
+      if((guid||"").startsWith("Player-")&&valid(name)) return clean(name);
+      if(ownerGuid&&guidName[ownerGuid]) return guidName[ownerGuid];
+      if(ownerOf[guid]) return ownerOf[guid];
+      return null;
+    };
     const encs=[]; let cur=null;
     const blank=()=>({dmg:{},heal:{},taken:{},deaths:{},interrupts:{},dispels:{},abilities:{},deathLog:[],players:new Set()});
     let all=blank();
     const add=(o,k,v)=>{ if(k) o[k]=(o[k]||0)+v; };
-    for(const raw of text.split(/\r?\n/)){
-      const sp=raw.indexOf("  "); if(sp<0) continue;
-      const f=splitCSV(raw.slice(sp+2)); const ev=f[0];
+    for(const {raw,sp,f} of parsed){
+      const ev=f[0];
       if(ev==="ENCOUNTER_START"){ cur={name:f[2],start:raw.slice(0,sp),...blank()}; encs.push(cur); continue; }
       if(ev==="ENCOUNTER_END"){ if(cur){cur.end=raw.slice(0,sp); cur.success=f[5];} cur=null; continue; }
+      if(ev==="COMBATANT_INFO") continue;
       const targets=cur?[all,cur]:[all];
-      const src=(f[2]||"").replace(/-PvP-US$/,""), dst=(f[6]||"").replace(/-PvP-US$/,"");
-      if((f[1]||"").startsWith("Player-")) for(const t of targets) t.players.add(src);
-      if((f[5]||"").startsWith("Player-")) for(const t of targets) t.players.add(dst);
+      const srcPlayer=credit(f[1],f[2],ev==="SWING_DAMAGE"?f[10]:f[13]);
+      const dstPlayer=((f[5]||"").startsWith("Player-")&&valid(f[6]))?clean(f[6]):null;
+      for(const t of targets){ if(srcPlayer)t.players.add(srcPlayer); if(dstPlayer)t.players.add(dstPlayer); }
       if(ev==="SPELL_DAMAGE"||ev==="SPELL_PERIODIC_DAMAGE"||ev==="RANGE_DAMAGE"){
-        const amt=+f[31]||0; for(const t of targets){ add(t.dmg,src,amt); add(t.taken,dst,amt);
-          if((f[1]||"").startsWith("Player-")){ t.abilities[src]=t.abilities[src]||{}; add(t.abilities[src],f[10]||ev,amt);} } }
-      else if(ev==="SWING_DAMAGE"){ const amt=+f[28]||0; for(const t of targets){ add(t.dmg,src,amt); add(t.taken,dst,amt);} }
-      else if(ev==="SPELL_HEAL"||ev==="SPELL_PERIODIC_HEAL"){ const amt=+f[31]||0; for(const t of targets) add(t.heal,src,amt); }
-      else if(ev==="UNIT_DIED"){ for(const t of targets){ add(t.deaths,dst,1); if((f[5]||"").startsWith("Player-")) t.deathLog.push(raw.slice(11,19)+" "+dst); } }
-      else if(ev==="SPELL_INTERRUPT"){ for(const t of targets) add(t.interrupts,src,1); }
-      else if(ev==="SPELL_DISPEL"){ for(const t of targets) add(t.dispels,src,1); }
+        const amt=+f[31]||0;
+        for(const t of targets){ add(t.dmg,srcPlayer,amt); add(t.taken,dstPlayer,amt);
+          if(srcPlayer){ t.abilities[srcPlayer]=t.abilities[srcPlayer]||{}; add(t.abilities[srcPlayer],f[10]||ev,amt);} } }
+      else if(ev==="SWING_DAMAGE"){ const amt=+f[28]||0;
+        for(const t of targets){ add(t.dmg,srcPlayer,amt); add(t.taken,dstPlayer,amt);
+          if(srcPlayer){ t.abilities[srcPlayer]=t.abilities[srcPlayer]||{}; add(t.abilities[srcPlayer],"Melee",amt);} } }
+      else if(ev==="SPELL_HEAL"||ev==="SPELL_PERIODIC_HEAL"){
+        const eff=Math.max(0,(+f[31]||0)-(+f[33]||0)); // amount - overhealing
+        for(const t of targets) add(t.heal,srcPlayer,eff); }
+      else if(ev==="UNIT_DIED"&&dstPlayer){ for(const t of targets){ add(t.deaths,dstPlayer,1); t.deathLog.push(raw.slice(11,19)+" "+dstPlayer); } }
+      else if(ev==="SPELL_INTERRUPT"){ for(const t of targets) add(t.interrupts,srcPlayer,1); }
+      else if(ev==="SPELL_DISPEL"){ for(const t of targets) add(t.dispels,srcPlayer,1); }
     }
-    const top=(o,n=15)=>Object.entries(o).filter(([k])=>!k.includes("Behemoth")&&!k.includes("Bleakhoof")).sort((a,b)=>b[1]-a[1]).slice(0,n);
+    const top=(o,n=15)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,n);
     const fmt=n=>Math.round(n).toLocaleString();
     const dur=e=>{ const t=x=>{const m=x&&x.match(/(\d+):(\d+):([\d.]+)/);return m?+m[1]*3600+ +m[2]*60+ +m[3]:0;}; return Math.max(1,t(e.end)-t(e.start)); };
-    const bars=(title,o,secs,unit)=>{ const list=top(o); const max=list.length?list[0][1]:1;
-      return `<h3>${title}</h3>`+list.map(([k,v])=>`<div class="row"><span class="nm">${esc(k)}</span><span class="bar"><i style="width:${Math.max(2,v/max*100)}%"></i></span><span class="vl">${fmt(v)}${secs?` · ${fmt(v/secs)} ${unit}`:""}</span></div>`).join(""); };
+    const bars=(title,o,secs,unit)=>{ const list=top(o).filter(([,v])=>v>0); if(!list.length) return "";
+      const max=list[0][1], total=list.reduce((a,[,v])=>a+v,0)||1;
+      return `<h3>${title}</h3>`+list.map(([k,v])=>`<div class="row"><span class="nm">${esc(k)}</span><span class="bar"><i style="width:${Math.max(2,v/max*100)}%"></i></span><span class="vl">${fmt(v)} (${(v/total*100).toFixed(1)}%)${secs?` · ${fmt(v/secs)} ${unit}`:""}</span></div>`).join(""); };
     const ptable=(e,secs)=>{ const names=[...e.players].sort((a,b)=>(e.dmg[b]||0)-(e.dmg[a]||0));
-      return `<table><tr><th>玩家</th><th>DPS</th><th>HPS</th><th>食傷</th><th>死</th><th>斷法</th><th>驅散</th><th>主要技能</th></tr>`
-      +names.map(n=>{const ab=Object.entries(e.abilities[n]||{}).sort((a,b)=>b[1]-a[1])[0];
-        return `<tr><td>${esc(n)}</td><td>${fmt((e.dmg[n]||0)/secs)}</td><td>${fmt((e.heal[n]||0)/secs)}</td><td>${fmt(e.taken[n]||0)}</td><td>${e.deaths[n]||0}</td><td>${e.interrupts[n]||0}</td><td>${e.dispels[n]||0}</td><td>${ab?esc(ab[0])+" "+fmt(ab[1]):""}</td></tr>`;}).join("")+"</table>"
+      return `<table><tr><th>玩家</th><th>Damage</th><th>DPS</th><th>Healing</th><th>HPS</th><th>食傷</th><th>死</th><th>斷法</th><th>驅散</th><th>主要技能</th></tr>`
+      +names.map(n=>{const ab=Object.entries(e.abilities[n]||{}).sort((a,b)=>b[1]-a[1]).slice(0,3)
+          .map(([a,v])=>esc(a)+" "+fmt(v)).join(" · ");
+        return `<tr><td>${esc(n)}</td><td>${fmt(e.dmg[n]||0)}</td><td>${fmt((e.dmg[n]||0)/secs)}</td><td>${fmt(e.heal[n]||0)}</td><td>${fmt((e.heal[n]||0)/secs)}</td><td>${fmt(e.taken[n]||0)}</td><td>${e.deaths[n]||0}</td><td>${e.interrupts[n]||0}</td><td>${e.dispels[n]||0}</td><td>${ab}</td></tr>`;}).join("")+"</table>"
       +(e.deathLog.length?`<p class="muted">死亡時間：${esc(e.deathLog.join(" · "))}</p>`:'<p class="muted">0 死亡</p>'); };
     let html=encs.map(e=>{const d=dur(e);return `<div class="card"><b>${esc(e.name)}</b> <span class="muted">${Math.floor(d/60)}:${String(Math.round(d%60)).padStart(2,"0")} ${e.success==="1"?"· KILL":""}</span>`
-      +ptable(e,d)+bars("Damage / DPS",e.dmg,d,"dps")+"</div>";}).join("");
-    html+=`<div class="card"><b>全場總計</b>`+bars("Damage",all.dmg,0,"")+bars("Healing",all.heal,0,"")+bars("Damage Taken",all.taken,0,"")+bars("Deaths",all.deaths,0,"")+bars("Interrupts",all.interrupts,0,"")+"</div>";
+      +ptable(e,d)+bars("Damage / DPS",e.dmg,d,"dps")+bars("Healing（有效）/ HPS",e.heal,d,"hps")+"</div>";}).join("");
+    html+=`<div class="card"><b>全場總計（只計玩家，寵物／圖騰歸主人）</b>`+bars("Damage",all.dmg,0,"")+bars("Healing（有效）",all.heal,0,"")+bars("Damage Taken",all.taken,0,"")+bars("Deaths",all.deaths,0,"")+bars("Interrupts",all.interrupts,0,"")+bars("Dispels",all.dispels,0,"")+"</div>";
     box.innerHTML=html||'<p class="muted">解析唔到 encounter。</p>';
   }catch(e){ box.innerHTML='<p class="muted">讀唔到 log（'+esc(e.message)+'）。</p>'; }
 }
