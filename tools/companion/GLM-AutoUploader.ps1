@@ -67,7 +67,7 @@ function Sync-Loot {
     if ($lootRows.Count -le $before) { return }
     @{ runs=@($manifest.runs); loot=$lootRows } | ConvertTo-Json -Depth 5 | Set-Content $manifestPath -Encoding UTF8
     Push-Location $cfg.repoPath
-    git pull --rebase --quiet
+    git pull --rebase -X theirs --quiet
     git add "data/manifest.json"
     git commit --quiet -m "loot sync by $($cfg.accountName)"
     git push --quiet
@@ -155,7 +155,7 @@ while ($true) {
     @{ runs=$runs; loot=$lootRows } | ConvertTo-Json -Depth 5 | Set-Content $manifestPath -Encoding UTF8
 
     Push-Location $cfg.repoPath
-    git pull --rebase --quiet
+    git pull --rebase -X theirs --quiet
     git add "data/inbox/$($cfg.accountName)/$($fp.id)" "data/manifest.json"
     git commit --quiet -m "run $($fp.id) by $($cfg.accountName)"
     git push --quiet
