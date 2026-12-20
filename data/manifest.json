@@ -406,6 +406,25 @@
                                      "Skydawnstar-Gonson"
                                  ],
                      "path":  "data/inbox/CurrySupersaiyan/8c3c131337eee916/WoWCombatLog.txt"
+                 },
+                 {
+                     "account":  "CurrySupersaiyan",
+                     "fingerprint":  "68486f69a064cd63",
+                     "encounters":  [
+                                        "Prince Tortheldrin"
+                                    ],
+                     "uploadedAt":  "2026-12-21T00:26:43",
+                     "logBytes":  134561927,
+                     "lootEntries":  0,
+                     "zone":  "",
+                     "members":  [
+                                     "Hellos-Udd",
+                                     "Curry-Supersaiyan",
+                                     "Smjwater-Sliverskin",
+                                     "Meme-Mormor",
+                                     "Skydawnstar-Gonson"
+                                 ],
+                     "path":  "data/inbox/CurrySupersaiyan/68486f69a064cd63/WoWCombatLog.txt"
                  }
              ]
 }
