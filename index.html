@@ -81,10 +81,11 @@ canvas#replay{width:100%;height:auto;display:block;border-radius:10px;background
 </div>
 <script>
 const REPO="glmbmx/glm-raid-log";
+window.onerror=(m)=>{const el=document.getElementById("sessionList");if(el)el.innerHTML='<p class="muted">JS error: '+m+"</p>";};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>Math.round(n||0).toLocaleString();
 const COLORS=["#e0a458","#5aa9e6","#7fc97f","#e66a6a","#b48ce0","#e6d35a","#5ad0c8","#e08ab4","#a8c256","#e08a5a"];
-async function getJSON(url){const r=await fetch(url);if(!r.ok)throw new Error(r.status);return JSON.parse((await r.text()).replace(/^\uFEFF/,""));}
+async function getJSON(url){const ctl=new AbortController();setTimeout(()=>ctl.abort(),8000);const r=await fetch(url,{signal:ctl.signal});if(!r.ok)throw new Error(r.status);return JSON.parse((await r.text()).replace(/^\uFEFF/,""));}
 function splitCSV(line){const out=[];let cur="",q=false;
   for(let i=0;i<line.length;i++){const c=line[i];
     if(q){if(c=='"'){if(line[i+1]=='"'){cur+='"';i++;}else q=false;}else cur+=c;}
@@ -482,7 +483,7 @@ async function openSession(idx){
 /* ---------- Main: manifest + grouping + loot ---------- */
 async function main(){
   let manifest=null;
-  try{manifest=await getJSON("data/manifest.json?t="+Date.now());}catch(e){}
+  try{manifest=await getJSON(location.pathname.replace(/[^/]*$/,"")+"data/manifest.json?t="+Date.now());}catch(e){}
   let runFiles=[],lootFiles=[],manifestRuns=[],manifestLoot=[];
   if(manifest&&manifest.runs){
     for(const r of manifest.runs)r._path=r.path;
