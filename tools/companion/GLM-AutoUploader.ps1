@@ -47,6 +47,56 @@ function Get-RunFingerprint($path) {
 }
 
 
+function Split-Segment($path) {
+    # Split a log segment into one block per contiguous instance visit.
+    # Boundaries: ZONE_CHANGE into a different instance, ZONE_CHANGE out
+    # to a non-instance zone, or ENCOUNTER_START whose instance id differs
+    # from the current block. Same-instance zone changes (portals, corpse
+    # runs inside) do not split.
+    $lines = [IO.File]::ReadAllLines($path)
+    $blocks = @(); $start = 0; $curId = $null; $curZone = ""; $curEnc = 0
+    for ($i = 0; $i -lt $lines.Count; $i++) {
+        $line = $lines[$i]
+        if ($line -match 'ZONE_CHANGE,(\d+),"([^"]+)",(\d+)') {
+            $zid = [int]$matches[1]; $zname = $matches[2]; $isInst = ($matches[3] -eq "1")
+            if ($isInst -and $zid -ne 0) {
+                if ($null -ne $curId -and $zid -ne $curId -and $curEnc -gt 0) {
+                    $blocks += @{ start=$start; end=$i-1; id=$curId; zone=$curZone }
+                    $start = $i; $curEnc = 0
+                }
+                if ($null -eq $curId -or $zid -ne $curId) { $curId = $zid; $curZone = $zname }
+            } elseif ($null -ne $curId -and $curEnc -gt 0) {
+                $blocks += @{ start=$start; end=$i-1; id=$curId; zone=$curZone }
+                $start = $i; $curId = $null; $curZone = ""; $curEnc = 0
+            }
+        } elseif ($line -match 'ENCOUNTER_START,\d+,"([^"]+)",\d+,\d+,(\d+)') {
+            $eid = [int]$matches[2]
+            if ($null -ne $curId -and $eid -ne $curId -and $curEnc -gt 0) {
+                $blocks += @{ start=$start; end=$i-1; id=$curId; zone=$curZone }
+                $start = $i; $curEnc = 0; $curId = $eid; $curZone = ""
+            }
+            if ($null -eq $curId) { $curId = $eid }
+            $curEnc++
+        }
+    }
+    if ($lines.Count -gt 0) { $blocks += @{ start=$start; end=$lines.Count-1; id=$curId; zone=$curZone } }
+    $known = @{ 229="Blackrock Spire"; 289="Scholomance"; 329="Stratholme"; 429="Dire Maul" }
+    $out = @()
+    foreach ($b in $blocks) {
+        if ($b.end -lt $b.start) { continue }
+        $sub = $lines[$b.start..$b.end]
+        $text = ($sub -join "`n") + "`n"
+        if ($text.Length -lt 10240) { continue }
+        if ($text -notmatch 'ENCOUNTER_START') { continue }
+        $zone = $b.zone
+        if ($b.id -and $known.ContainsKey([int]$b.id)) { $zone = $known[[int]$b.id] }
+        if ([int]$b.id -eq 229 -and $text -match 'Lord Valthalak|Warchief Rend Blackhand') { $zone = "Upper Blackrock Spire" }
+        $out += @{ text=$text; zone=$zone; id=$b.id }
+    }
+    return $out
+}
+
+
 $lastLootCheck = $null
 function Sync-Loot {
     if (-not $cfg.savedVariablesPath -or -not (Test-Path $cfg.savedVariablesPath)) { return }
@@ -110,83 +160,74 @@ while ($true) {
     if (-not (Select-String -Path $segmentPath -Pattern "ENCOUNTER_START" -Quiet)) {
         $state[$logItem.Name] = $size; $state | ConvertTo-Json | Set-Content $statePath -Encoding UTF8
         $lastUploadedSize = $size; continue }
-    $zoneName = ""
-    $zoneLine = Select-String -Path $segmentPath -Pattern 'ZONE_CHANGE,\d+,"([^"]+)",1' | Select-Object -Last 1
-    if ($zoneLine -and $zoneLine.Line -match 'ZONE_CHANGE,\d+,"([^"]+)",1') { $zoneName = $matches[1] }
-    $memberGuids = Select-String -Path $segmentPath -Pattern 'COMBATANT_INFO,(Player-[^,]+)' |
-        ForEach-Object { if ($_.Line -match 'COMBATANT_INFO,(Player-[^,]+)') { $matches[1] } } | Sort-Object -Unique
-    $members = @()
-    foreach ($g in $memberGuids) {
-        $hit = Select-String -Path $segmentPath -Pattern ([regex]::Escape($g) + ',"([^"]+)-PvP-US"') | Select-Object -First 1
-        if ($hit -and $hit.Line -match ([regex]::Escape($g) + ',"([^"]+)-PvP-US"')) { $members += $matches[1] }
-    }
-    $fp = Get-RunFingerprint $segmentPath
-    $destDir = Join-Path $cfg.repoPath "data\inbox\$($cfg.accountName)\$($fp.id)"
-    $existingMeta = Join-Path $destDir "run.json"
-    if (Test-Path $existingMeta) {
+    $blocks = @(Split-Segment $segmentPath)
+    if ($blocks.Count -eq 0) {
         $state[$logItem.Name] = $size; $state | ConvertTo-Json | Set-Content $statePath -Encoding UTF8
-        $lastUploadedSize = $size
-        Write-Host "Run $($fp.id) already uploaded, skipping."; continue
-    }
-    New-Item -ItemType Directory -Path $destDir -Force | Out-Null
-    $rawBytes = [IO.File]::ReadAllBytes($segmentPath)
-    $ms = New-Object IO.MemoryStream
-    $gz = New-Object IO.Compression.GzipStream($ms,[IO.Compression.CompressionMode]::Compress)
-    $gz.Write($rawBytes,0,$rawBytes.Length); $gz.Close()
-    Write-NoBom (Join-Path $destDir "WoWCombatLog.txt.gz.b64") ([Convert]::ToBase64String($ms.ToArray()))
-
-    $lootCount = 0
+        $lastUploadedSize = $size; continue }
+    # Loot entries (shared across sub-runs; manifest dedupes)
+    $entries = $null; $lootCount = 0
     if ($cfg.savedVariablesPath -and (Test-Path $cfg.savedVariablesPath)) {
         $content = Get-Content $cfg.savedVariablesPath -Raw
         $entries = [regex]::Matches($content, '"(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\|[^"]+)"') |
             ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique
-        if ($entries) {
-            $rows = @("datetime,zone,player,item_id,item_name,quality")
-            foreach ($e in $entries) {
-                $p = $e -split "\|"
-                $rows += ('"{0}","{1}","{2}",{3},"{4}",{5}' -f $p[0],$p[1],$p[2],$p[3],$p[4],$p[5])
-            }
-            $rows | Set-Content (Join-Path $destDir "loot.csv") -Encoding UTF8
-            $lootCount = $entries.Count
-        }
+        if ($entries) { $lootCount = @($entries).Count }
     }
-
-    $meta = @{
-        account = $cfg.accountName
-        fingerprint = $fp.id
-        encounters = $fp.encounters
-        uploadedAt = (Get-Date).ToString("yyyy-MM-ddTHH:mm:ss")
-        logBytes = $size
-        lootEntries = $lootCount
-    } | ConvertTo-Json
-    $meta | Set-Content (Join-Path $destDir "run.json") -Encoding UTF8
-
-    # Maintain data/manifest.json so the site needs no GitHub API call
+    $newRuns = @(); $uploadedIds = @(); $allEncounters = @()
+    foreach ($block in $blocks) {
+        $subPath = Join-Path $env:TEMP "glm-subsegment.txt"
+        Write-NoBom $subPath $block.text
+        $memberGuids = [regex]::Matches($block.text, 'COMBATANT_INFO,(Player-[^,]+)') |
+            ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique
+        $members = @()
+        foreach ($g in $memberGuids) {
+            $m = [regex]::Match($block.text, [regex]::Escape($g) + ',"([^"]+)-PvP-US"')
+            if ($m.Success) { $members += $m.Groups[1].Value }
+        }
+        $fp = Get-RunFingerprint $subPath
+        $allEncounters += $fp.encounters
+        $destDir = Join-Path $cfg.repoPath "data\inbox\$($cfg.accountName)\$($fp.id)"
+        if (Test-Path (Join-Path $destDir "run.json")) {
+            Write-Host "Run $($fp.id) ($($block.zone)) already uploaded, skipping."; continue }
+        New-Item -ItemType Directory -Path $destDir -Force | Out-Null
+        $rawBytes = [Text.Encoding]::UTF8.GetBytes($block.text)
+        $ms = New-Object IO.MemoryStream
+        $gz = New-Object IO.Compression.GzipStream($ms,[IO.Compression.CompressionMode]::Compress)
+        $gz.Write($rawBytes,0,$rawBytes.Length); $gz.Close()
+        Write-NoBom (Join-Path $destDir "WoWCombatLog.txt.gz.b64") ([Convert]::ToBase64String($ms.ToArray()))
+        $meta = @{
+            account = $cfg.accountName; fingerprint = $fp.id; encounters = $fp.encounters
+            uploadedAt = (Get-Date).ToString("yyyy-MM-ddTHH:mm:ss"); logBytes = $rawBytes.Length
+            lootEntries = $lootCount; zone = $block.zone; members = $members
+            path = "data/inbox/$($cfg.accountName)/$($fp.id)/WoWCombatLog.txt.gz.b64"
+        }
+        Write-NoBom (Join-Path $destDir "run.json") ($meta | ConvertTo-Json -Depth 5)
+        $newRuns += [pscustomobject]$meta; $uploadedIds += $fp.id
+    }
+    if ($newRuns.Count -eq 0) {
+        $state[$logItem.Name] = $size; $state | ConvertTo-Json | Set-Content $statePath -Encoding UTF8
+        $lastUploadedSize = $size; continue }
     $manifestPath = Join-Path $cfg.repoPath "data\manifest.json"
-    $manifest = @{ runs=@(); loot=@() }
-    if (Test-Path $manifestPath) { try { $manifest = Get-Content $manifestPath -Raw | ConvertFrom-Json } catch {} }
-    $runs = @($manifest.runs | Where-Object { $_.fingerprint -ne $fp.id -or $_.account -ne $cfg.accountName })
-    $lootRows = @($manifest.loot)
-    if ($entries) { foreach ($e in $entries) { $p=$e -split "\|"
-        $lootRows += [pscustomobject]@{dt=$p[0];zone=$p[1];player=$p[2];id=$p[3];name=$p[4];q=$p[5]} } }
-    $lootRows = @($lootRows | Sort-Object dt,player,id -Unique)
-    $runs += [pscustomobject]@{ account=$cfg.accountName; fingerprint=$fp.id; encounters=$fp.encounters; uploadedAt=(Get-Date).ToString("yyyy-MM-ddTHH:mm:ss"); logBytes=$size; lootEntries=$lootCount; zone=$zoneName; members=$members; path="data/inbox/$($cfg.accountName)/$($fp.id)/WoWCombatLog.txt.gz.b64" }
     Push-Location $cfg.repoPath
     git checkout -- data/manifest.json 2>$null
     git pull --rebase -X theirs --quiet
     $pulled = @{ runs=@(); loot=@() }
     if (Test-Path $manifestPath) { try { $pulled = Get-Content $manifestPath -Raw | ConvertFrom-Json } catch {} }
-    $mergedRuns = @(@($pulled.runs | Where-Object { $_.fingerprint -ne $fp.id }) + @($runs | Where-Object { $_.fingerprint -eq $fp.id }))
-    $mergedLoot = @(@($pulled.loot) + $lootRows | Sort-Object dt,player,id -Unique)
-    Write-NoBom $manifestPath (@{ runs=$mergedRuns; loot=$mergedLoot } | ConvertTo-Json -Depth 5)
-    git add "data/inbox/$($cfg.accountName)/$($fp.id)" "data/manifest.json"
-    git commit --quiet -m "run $($fp.id) by $($cfg.accountName)"
+    $mergedRuns = @(@($pulled.runs | Where-Object { $uploadedIds -notcontains $_.fingerprint }) + $newRuns)
+    $lootRows = @($pulled.loot)
+    if ($entries) { foreach ($e in $entries) { $p=$e -split "\|"
+        $lootRows += [pscustomobject]@{dt=$p[0];zone=$p[1];player=$p[2];id=$p[3];name=$p[4];q=$p[5]} } }
+    $lootRows = @($lootRows | Sort-Object dt,player,id -Unique)
+    Write-NoBom $manifestPath (@{ runs=$mergedRuns; loot=$lootRows } | ConvertTo-Json -Depth 5)
+    foreach ($id in $uploadedIds) { git add "data/inbox/$($cfg.accountName)/$id" }
+    git add "data/manifest.json"
+    git commit --quiet -m "runs $($uploadedIds -join ',') by $($cfg.accountName)"
     git push --quiet
     $pushOk = ($LASTEXITCODE -eq 0)
     Pop-Location
     $state[$logItem.Name] = $size; $state | ConvertTo-Json | Set-Content $statePath -Encoding UTF8
     $lastUploadedSize = $size
-    Write-Host "Run $($fp.id) uploaded by $($cfg.accountName) (push ok: $pushOk, loot entries: $lootCount)"
+    Write-Host "Uploaded $($newRuns.Count) run(s): $($uploadedIds -join ', ') (push ok: $pushOk, loot entries: $lootCount)"
+    $fp = @{ id = ($uploadedIds -join ","); encounters = $allEncounters }
 
     if ($cfg.discordWebhookUrl) {
         $bosses = if ($fp.encounters) { $fp.encounters -join ", " } else { "dungeon run" }
