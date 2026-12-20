@@ -81,7 +81,11 @@ canvas#replay{width:100%;height:auto;display:block;border-radius:10px;background
 </div>
 <script>
 const REPO="glmbmx/glm-raid-log";
-window.onerror=(m)=>{const el=document.getElementById("sessionList");if(el)el.innerHTML='<p class="muted">JS error: '+m+"</p>";};
+function showFatal(m){const d=document.getElementById("detail");
+  const el=(d&&!d.classList.contains("hidden"))?d:document.getElementById("sessionList");
+  if(el)el.innerHTML='<div class="card"><b>出錯</b><p class="muted">'+esc(m)+'</p><p class="muted">影低呢個畫面畀管理員，或者撳返回再試。</p></div>';}
+window.onerror=(m)=>{showFatal("JS error: "+m);};
+window.addEventListener("unhandledrejection",e=>{showFatal("Error: "+((e.reason&&e.reason.message)||e.reason));});
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>Math.round(n||0).toLocaleString();
 const COLORS=["#e0a458","#5aa9e6","#7fc97f","#e66a6a","#b48ce0","#e6d35a","#5ad0c8","#e08ab4","#a8c256","#e08a5a"];
@@ -96,18 +100,31 @@ const valid=n=>n&&n!=="0"&&n!=="nil";
 const timeSec=raw=>{const m=raw.match(/(\d+):(\d+):([\d.]+)/);return m?+m[1]*3600+ +m[2]*60+ +m[3]:0;};
 const mmss=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 
-/* ---------- Parser (advanced log; verified against real Forever logs) ---------- */
-function parseLog(text){
-  const lines=text.split(/\r?\n/);
-  const guidName={},ownerOf={},parsed=[];
-  for(const raw of lines){
-    const sp=raw.indexOf("  ");if(sp<0)continue;
-    const f=splitCSV(raw.slice(sp+2));parsed.push({raw,sp,f});
-    if((f[1]||"").startsWith("Player-")&&valid(f[2]))guidName[f[1]]=clean(f[2]);
-    if((f[5]||"").startsWith("Player-")&&valid(f[6]))guidName[f[5]]=clean(f[6]);
+/* ---------- Parser (advanced log; verified against real Forever logs) ----------
+   Memory-light: two streaming passes over the text, no retained line/field
+   arrays (a 50MB+ log previously held ~300MB+ of parsed lines and could kill
+   mobile Safari). Death recaps use a rolling 12s buffer per player. */
+async function parseLog(text){
+  const tick=()=>new Promise(r=>setTimeout(r,0));
+  const guidName={},ownerOf={},summons=[];
+  // Pass 1: player guid->name map + summon owners (small lists only)
+  {
+    let start=0,n=0;
+    while(start<text.length){
+      let end=text.indexOf("\n",start);if(end<0)end=text.length;
+      const raw=text.slice(start,end);start=end+1;
+      if(raw.indexOf("Player-")>=0){
+        const sp=raw.indexOf("  ");
+        if(sp>=0){const f=splitCSV(raw.slice(sp+2));
+          if((f[1]||"").startsWith("Player-")&&valid(f[2]))guidName[f[1]]=clean(f[2]);
+          if((f[5]||"").startsWith("Player-")&&valid(f[6]))guidName[f[5]]=clean(f[6]);
+          if(f[0]==="SPELL_SUMMON"&&(f[1]||"").startsWith("Player-"))summons.push([f[1],f[5]]);
+        }
+      }
+      if(++n%60000===0)await tick();
+    }
   }
-  for(const {f} of parsed)
-    if(f[0]==="SPELL_SUMMON"&&(f[1]||"").startsWith("Player-")&&guidName[f[1]])ownerOf[f[5]]=guidName[f[1]];
+  for(const [src,dst] of summons)if(guidName[src])ownerOf[dst]=guidName[src];
   const credit=(guid,name,ownerGuid)=>{
     if((guid||"").startsWith("Player-")&&valid(name))return clean(name);
     if(ownerGuid&&guidName[ownerGuid])return guidName[ownerGuid];
@@ -118,64 +135,88 @@ function parseLog(text){
     ptimeline:{},htimeline:{},bossHp:[],recent:{},recaps:[],positions:{},deathMarks:[]});
   const encs=[];let cur=null;const all=blank();
   const add=(o,k,v)=>{if(k)o[k]=(o[k]||0)+v;};
+  // Rolling death-recap buffer: last ~12s per player, hard-capped
+  const pushRecent=(player,tsec,txt)=>{
+    const arr=cur.recent[player]||(cur.recent[player]=[]);
+    arr.push({t:tsec,txt});
+    if(arr.length>240){let i=0;while(i<arr.length&&tsec-arr[i].t>12)i++;
+      arr.splice(0,Math.max(i,arr.length-240));}};
+  // Boss HP: sample at most ~2/sec instead of every damage event
+  const pushBossHp=(tsec,pct)=>{const arr=cur.bossHp,last=arr[arr.length-1],rel=tsec-cur.startSec;
+    if(!last||rel-last[0]>=0.5||Math.abs(pct-last[1])>=1)arr.push([rel,pct]);};
   let lastPos={};
-  for(const {raw,sp,f} of parsed){
-    const ev=f[0],tsec=timeSec(raw);
-    if(ev==="ENCOUNTER_START"){cur={name:f[2],start:raw.slice(0,sp),startSec:tsec,...blank()};
-      lastPos={};encs.push(cur);continue;}
-    if(ev==="ENCOUNTER_END"){if(cur){cur.end=raw.slice(0,sp);cur.endSec=tsec;cur.success=f[5];}cur=null;continue;}
-    if(ev==="COMBATANT_INFO")continue;
-    const targets=cur?[all,cur]:[all];
-    const srcPlayer=credit(f[1],f[2],ev==="SWING_DAMAGE"?f[10]:f[13]);
-    const dstPlayer=((f[5]||"").startsWith("Player-")&&valid(f[6]))?clean(f[6]):null;
-    for(const t of targets){if(srcPlayer)t.players.add(srcPlayer);if(dstPlayer)t.players.add(dstPlayer);}
-    // Position: advanced-info GUID (spell f12 / swing f9) owns x,y (spell f26,f27 / swing f23,f24)
-    if(cur){
-      const isSwing=ev.startsWith("SWING");
-      const infoGuid=isSwing?f[9]:f[12],px=+(isSwing?f[23]:f[26]),py=+(isSwing?f[24]:f[27]);
-      if(infoGuid&&isFinite(px)&&isFinite(py)&&(px||py)){
-        let who=null;
-        if(infoGuid.startsWith("Player-"))who=guidName[infoGuid];
-        else if(clean(f[6])===cur.name&&infoGuid===f[5])who="__boss__";
-        else if(clean(f[2])===cur.name&&infoGuid===f[1])who="__boss__";
-        if(who){lastPos[who]={x:px,y:py};
-          const sec=Math.floor(tsec-cur.startSec);
-          cur.positions[sec]=cur.positions[sec]||{};
-          cur.positions[sec][who]={x:px,y:py};}
+  const RELEVANT=new Set(["ENCOUNTER_START","ENCOUNTER_END","SPELL_DAMAGE",
+    "SPELL_PERIODIC_DAMAGE","RANGE_DAMAGE","SWING_DAMAGE","SPELL_HEAL",
+    "SPELL_PERIODIC_HEAL","UNIT_DIED","SPELL_INTERRUPT","SPELL_DISPEL","SPELL_CAST_SUCCESS"]);
+  // Pass 2: events. Irrelevant lines are skipped by event name before CSV split.
+  {
+    let start=0,n=0;
+    while(start<text.length){
+      let end=text.indexOf("\n",start);if(end<0)end=text.length;
+      const raw=text.slice(start,end);start=end+1;
+      if(++n%60000===0)await tick();
+      const sp=raw.indexOf("  ");if(sp<0)continue;
+      const comma=raw.indexOf(",",sp+2);if(comma<0)continue;
+      const ev=raw.slice(sp+2,comma);
+      if(!RELEVANT.has(ev))continue;
+      const f=splitCSV(raw.slice(sp+2)),tsec=timeSec(raw);
+      if(ev==="ENCOUNTER_START"){cur={name:f[2],start:raw.slice(0,sp),startSec:tsec,...blank()};
+        lastPos={};encs.push(cur);continue;}
+      if(ev==="ENCOUNTER_END"){if(cur){cur.end=raw.slice(0,sp);cur.endSec=tsec;cur.success=f[5];
+        cur.recent={};}cur=null;continue;}
+      const targets=cur?[all,cur]:[all];
+      const srcPlayer=credit(f[1],f[2],ev==="SWING_DAMAGE"?f[10]:f[13]);
+      const dstPlayer=((f[5]||"").startsWith("Player-")&&valid(f[6]))?clean(f[6]):null;
+      for(const t of targets){if(srcPlayer)t.players.add(srcPlayer);if(dstPlayer)t.players.add(dstPlayer);}
+      // Position: advanced-info GUID (spell f12 / swing f9) owns x,y (spell f26,f27 / swing f23,f24)
+      if(cur){
+        const isSwing=ev.startsWith("SWING");
+        const infoGuid=isSwing?f[9]:f[12],px=+(isSwing?f[23]:f[26]),py=+(isSwing?f[24]:f[27]);
+        if(infoGuid&&isFinite(px)&&isFinite(py)&&(px||py)){
+          let who=null;
+          if(infoGuid.startsWith("Player-"))who=guidName[infoGuid];
+          else if(clean(f[6])===cur.name&&infoGuid===f[5])who="__boss__";
+          else if(clean(f[2])===cur.name&&infoGuid===f[1])who="__boss__";
+          if(who){const sec=Math.floor(tsec-cur.startSec);
+            const frame=cur.positions[sec]||(cur.positions[sec]={});
+            if(frame[who]){frame[who].x=px;frame[who].y=py;}
+            else frame[who]={x:px,y:py};
+            lastPos[who]=frame[who];}
+        }
       }
+      const bucket=cur?Math.floor((tsec-cur.startSec)/5)*5:0;
+      if(ev==="SPELL_DAMAGE"||ev==="SPELL_PERIODIC_DAMAGE"||ev==="RANGE_DAMAGE"){
+        const amt=+f[31]||0;
+        for(const t of targets){add(t.dmg,srcPlayer,amt);add(t.taken,dstPlayer,amt);
+          if(srcPlayer){t.abilities[srcPlayer]=t.abilities[srcPlayer]||{};add(t.abilities[srcPlayer],f[10]||ev,amt);}}
+        if(cur&&srcPlayer){add(cur.timeline,bucket,amt);
+          cur.ptimeline[srcPlayer]=cur.ptimeline[srcPlayer]||{};add(cur.ptimeline[srcPlayer],bucket,amt);}
+        if(cur&&dstPlayer&&amt>0)pushRecent(dstPlayer,tsec,"-"+fmt(amt)+" "+(f[10]||ev)+" from "+(clean(f[2])||"?"));
+        if(cur&&clean(f[6])===cur.name&&+f[15]>0)pushBossHp(tsec,(+f[14])/(+f[15])*100);
+      }else if(ev==="SWING_DAMAGE"){
+        const amt=+f[28]||0;
+        for(const t of targets){add(t.dmg,srcPlayer,amt);add(t.taken,dstPlayer,amt);
+          if(srcPlayer){t.abilities[srcPlayer]=t.abilities[srcPlayer]||{};add(t.abilities[srcPlayer],"Melee",amt);}}
+        if(cur&&srcPlayer){add(cur.timeline,bucket,amt);
+          cur.ptimeline[srcPlayer]=cur.ptimeline[srcPlayer]||{};add(cur.ptimeline[srcPlayer],bucket,amt);}
+        if(cur&&dstPlayer&&amt>0)pushRecent(dstPlayer,tsec,"-"+fmt(amt)+" Melee from "+(clean(f[2])||"?"));
+        if(cur&&clean(f[6])===cur.name&&+f[12]>0)pushBossHp(tsec,(+f[11])/(+f[12])*100);
+      }else if(ev==="SPELL_HEAL"||ev==="SPELL_PERIODIC_HEAL"){
+        const eff=Math.max(0,(+f[31]||0)-(+f[33]||0));
+        for(const t of targets){add(t.heal,srcPlayer,eff);
+          if(srcPlayer){t.healAbilities[srcPlayer]=t.healAbilities[srcPlayer]||{};add(t.healAbilities[srcPlayer],f[10]||ev,eff);}}
+        if(cur&&srcPlayer){cur.htimeline[srcPlayer]=cur.htimeline[srcPlayer]||{};add(cur.htimeline[srcPlayer],bucket,eff);}
+        if(cur&&dstPlayer&&eff>0)pushRecent(dstPlayer,tsec,"+"+fmt(eff)+" "+(f[10]||ev)+" from "+(srcPlayer||"?"));
+      }else if(ev==="UNIT_DIED"&&dstPlayer){
+        for(const t of targets){add(t.deaths,dstPlayer,1);t.deathLog.push(raw.slice(11,19)+" "+dstPlayer);}
+        if(cur){const evts=(cur.recent[dstPlayer]||[]).filter(x=>tsec-x.t<=10);
+          cur.recaps.push({who:dstPlayer,at:raw.slice(11,19),sec:tsec-cur.startSec,
+            evts:evts.map(x=>(x.t-tsec).toFixed(1)+"s "+x.txt)});
+          const p=lastPos[dstPlayer];
+          cur.deathMarks.push({who:dstPlayer,sec:tsec-cur.startSec,x:p?p.x:null,y:p?p.y:null});}
+      }else if(ev==="SPELL_INTERRUPT"){for(const t of targets)add(t.interrupts,srcPlayer,1);}
+      else if(ev==="SPELL_DISPEL"){for(const t of targets)add(t.dispels,srcPlayer,1);}
     }
-    const bucket=cur?Math.floor((tsec-cur.startSec)/5)*5:0;
-    if(ev==="SPELL_DAMAGE"||ev==="SPELL_PERIODIC_DAMAGE"||ev==="RANGE_DAMAGE"){
-      const amt=+f[31]||0;
-      for(const t of targets){add(t.dmg,srcPlayer,amt);add(t.taken,dstPlayer,amt);
-        if(srcPlayer){t.abilities[srcPlayer]=t.abilities[srcPlayer]||{};add(t.abilities[srcPlayer],f[10]||ev,amt);}}
-      if(cur&&srcPlayer){add(cur.timeline,bucket,amt);
-        cur.ptimeline[srcPlayer]=cur.ptimeline[srcPlayer]||{};add(cur.ptimeline[srcPlayer],bucket,amt);}
-      if(cur&&dstPlayer&&amt>0)(cur.recent[dstPlayer]=cur.recent[dstPlayer]||[]).push({t:tsec,txt:"-"+fmt(amt)+" "+(f[10]||ev)+" from "+(clean(f[2])||"?")});
-      if(cur&&clean(f[6])===cur.name&&+f[15]>0)cur.bossHp.push([tsec-cur.startSec,(+f[14])/(+f[15])*100]);
-    }else if(ev==="SWING_DAMAGE"){
-      const amt=+f[28]||0;
-      for(const t of targets){add(t.dmg,srcPlayer,amt);add(t.taken,dstPlayer,amt);
-        if(srcPlayer){t.abilities[srcPlayer]=t.abilities[srcPlayer]||{};add(t.abilities[srcPlayer],"Melee",amt);}}
-      if(cur&&srcPlayer){add(cur.timeline,bucket,amt);
-        cur.ptimeline[srcPlayer]=cur.ptimeline[srcPlayer]||{};add(cur.ptimeline[srcPlayer],bucket,amt);}
-      if(cur&&dstPlayer&&amt>0)(cur.recent[dstPlayer]=cur.recent[dstPlayer]||[]).push({t:tsec,txt:"-"+fmt(amt)+" Melee from "+(clean(f[2])||"?")});
-      if(cur&&clean(f[6])===cur.name&&+f[12]>0)cur.bossHp.push([tsec-cur.startSec,(+f[11])/(+f[12])*100]);
-    }else if(ev==="SPELL_HEAL"||ev==="SPELL_PERIODIC_HEAL"){
-      const eff=Math.max(0,(+f[31]||0)-(+f[33]||0));
-      for(const t of targets){add(t.heal,srcPlayer,eff);
-        if(srcPlayer){t.healAbilities[srcPlayer]=t.healAbilities[srcPlayer]||{};add(t.healAbilities[srcPlayer],f[10]||ev,eff);}}
-      if(cur&&srcPlayer){cur.htimeline[srcPlayer]=cur.htimeline[srcPlayer]||{};add(cur.htimeline[srcPlayer],bucket,eff);}
-      if(cur&&dstPlayer&&eff>0)(cur.recent[dstPlayer]=cur.recent[dstPlayer]||[]).push({t:tsec,txt:"+"+fmt(eff)+" "+(f[10]||ev)+" from "+(srcPlayer||"?")});
-    }else if(ev==="UNIT_DIED"&&dstPlayer){
-      for(const t of targets){add(t.deaths,dstPlayer,1);t.deathLog.push(raw.slice(11,19)+" "+dstPlayer);}
-      if(cur){const evts=(cur.recent[dstPlayer]||[]).filter(x=>tsec-x.t<=10);
-        cur.recaps.push({who:dstPlayer,at:raw.slice(11,19),sec:tsec-cur.startSec,
-          evts:evts.map(x=>(x.t-tsec).toFixed(1)+"s "+x.txt)});
-        const p=lastPos[dstPlayer];
-        cur.deathMarks.push({who:dstPlayer,sec:tsec-cur.startSec,x:p?p.x:null,y:p?p.y:null});}
-    }else if(ev==="SPELL_INTERRUPT"){for(const t of targets)add(t.interrupts,srcPlayer,1);}
-    else if(ev==="SPELL_DISPEL"){for(const t of targets)add(t.dispels,srcPlayer,1);}
   }
   for(const e of encs){e.dur=Math.max(1,(e.endSec||e.startSec+1)-e.startSec);
     // forward-fill positions per second for smooth replay
@@ -183,6 +224,7 @@ function parseLog(text){
     e.maxSec=secs.length?Math.max(...secs,Math.floor(e.dur)):Math.floor(e.dur);
     let carry={};e.frames=[];
     for(let s=0;s<=e.maxSec;s++){carry={...carry,...(e.positions[s]||{})};e.frames.push({...carry});}
+    e.positions={};e.recent={};
   }
   all.dur=encs.reduce((a,e)=>a+e.dur,0)||1;
   return {encs,all};
@@ -308,6 +350,13 @@ function ptable(e){
   +'<p class="muted">撳玩家名睇個人技能 breakdown。</p>';
 }
 function renderSub(){
+  try{renderSubInner();}
+  catch(err){const box=document.getElementById("subContent");
+    if(box)box.innerHTML='<div class="card"><b>顯示唔到呢頁</b><p class="muted">'+
+      esc((err&&err.name?err.name+": ":"")+((err&&err.message)||err))+
+      '</p><p class="muted">影低呢個畫面畀管理員。</p></div>';}
+}
+function renderSubInner(){
   const e=curEnc(),box=document.getElementById("subContent");
   stopReplay();
   if(curSub==="overview"){
@@ -439,15 +488,27 @@ async function openSession(idx){
   const list=document.getElementById("sessionList"),detail=document.getElementById("detail");
   list.classList.add("hidden");detail.classList.remove("hidden");
   detail.innerHTML='<p class="muted">解析緊 log…</p>';window.scrollTo(0,0);
+  let stage="下載 log";
   try{
     let text="";
     for(const r of curSess.runs){
-      let part=await (await fetch(`https://raw.githubusercontent.com/${REPO}/main/${r._path}?t=${Date.now()}`)).text();
-      if(r._path.endsWith(".gz.b64")){const bin=Uint8Array.from(atob(part.trim()),c=>c.charCodeAt(0));
-        part=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}
-      text+=part+"\n";
+      const resp=await fetch(`https://raw.githubusercontent.com/${REPO}/main/${r._path}?t=${Date.now()}`);
+      if(!resp.ok)throw new Error("HTTP "+resp.status+" 下載唔到 log 檔");
+      let part=await resp.text();
+      if(r._path.endsWith(".gz.b64")){
+        stage="解壓 log";
+        if(typeof DecompressionStream==="undefined")
+          throw new Error("呢個瀏覽器唔支援 gzip 解壓，請更新 iOS/Safari 或用電腦開");
+        const binStr=atob(part);part=null;
+        const bin=new Uint8Array(binStr.length);
+        for(let i=0;i<binStr.length;i++)bin[i]=binStr.charCodeAt(i);
+        part=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+      }
+      text+=part+"\n";part=null;
     }
-    curData=parseLog(text);
+    stage="解析 log";
+    curData=await parseLog(text);text="";
+    stage="顯示分析";
     const bossChips=[`<button class="chip active" data-boss="-1">全部</button>`]
       .concat(curData.encs.map((e,i)=>`<button class="chip" data-boss="${i}">${esc(e.name)} ${mmss(e.dur)} ${e.success==="1"?'<span class="kill">KILL</span>':'<span class="wipe">WIPE</span>'}</button>`)).join("");
     detail.innerHTML=`
@@ -475,8 +536,15 @@ async function openSession(idx){
       renderSub();});
     renderSub();
   }catch(err){
-    detail.innerHTML=`<button class="btn" onclick="document.getElementById('detail').classList.add('hidden');document.getElementById('sessionList').classList.remove('hidden')">← 返回 Runs</button>
-      <p class="muted">讀唔到 log（${esc(err.message)}）。</p>`;
+    stopReplay();
+    detail.innerHTML=`<button class="btn" id="backBtn2">← 返回 Runs</button>
+      <div class="card"><b>開唔到呢場（${esc(stage)}嗰陣出錯）</b>
+      <p class="muted">${esc((err&&err.name?err.name+": ":"")+((err&&err.message)||err))}</p>
+      <p class="muted">如果係手機開唔到，試下 refresh 或者用電腦開；影低呢個畫面畀管理員跟進。</p>
+      <button class="btn" id="retryBtn">再試一次</button></div>`;
+    document.getElementById("backBtn2").onclick=()=>{
+      detail.classList.add("hidden");list.classList.remove("hidden");};
+    document.getElementById("retryBtn").onclick=()=>openSession(idx);
   }
 }
 
