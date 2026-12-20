@@ -387,6 +387,25 @@
                                      "Skydawnstar-Gonson"
                                  ],
                      "path":  "data/inbox/CurrySupersaiyan/a43d4cb18ee21c67/WoWCombatLog.txt"
+                 },
+                 {
+                     "account":  "CurrySupersaiyan",
+                     "fingerprint":  "8c3c131337eee916",
+                     "encounters":  [
+                                        "Immol\u0027thar"
+                                    ],
+                     "uploadedAt":  "2026-12-21T00:25:11",
+                     "logBytes":  134537920,
+                     "lootEntries":  0,
+                     "zone":  "",
+                     "members":  [
+                                     "Hellos-Udd",
+                                     "Curry-Supersaiyan",
+                                     "Smjwater-Sliverskin",
+                                     "Meme-Mormor",
+                                     "Skydawnstar-Gonson"
+                                 ],
+                     "path":  "data/inbox/CurrySupersaiyan/8c3c131337eee916/WoWCombatLog.txt"
                  }
              ]
 }
