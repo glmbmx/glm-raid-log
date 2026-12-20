@@ -189,9 +189,9 @@ function parseLog(text){
 }
 
 /* ---------- Charts ---------- */
-const top=(o,n=15)=>Object.entries(o).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).slice(0,n);
+const topN=(o,n=15)=>Object.entries(o).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).slice(0,n);
 function bars(o,secs,unit,cls){
-  const list=top(o);if(!list.length)return '<p class="muted">冇數據</p>';
+  const list=topN(o);if(!list.length)return '<p class="muted">冇數據</p>';
   const max=list[0][1],total=Object.values(o).reduce((a,v)=>a+v,0)||1;
   return list.map(([k,v])=>`<div class="row clickable" data-player="${esc(k)}">
     <span class="nm">${esc(k)}</span><span class="bar ${cls||""}"><i style="width:${Math.max(2,v/max*100)}%"></i></span>
@@ -211,7 +211,7 @@ function lineChart(timeline,title){
     <text x="${W-56}" y="${H-8}" fill="#9aa3b5" font-size="12">${mmss(maxX)}</text></svg>`;
 }
 function multiLine(ptimeline,rankObj,title,unit){
-  const names=top(rankObj,6).map(([k])=>k).filter(n=>ptimeline[n]);
+  const names=topN(rankObj,6).map(([k])=>k).filter(n=>ptimeline[n]);
   if(!names.length)return "";
   const W=720,H=210,P=38;let maxY=1,maxX=5;
   const series=names.map(n=>Object.entries(ptimeline[n]).map(([k,v])=>[+k,v/5]).sort((a,b)=>a[0]-b[0]));
@@ -224,7 +224,7 @@ function multiLine(ptimeline,rankObj,title,unit){
     <text x="${W-56}" y="${H-8}" fill="#9aa3b5" font-size="12">${mmss(maxX)}</text></svg><div class="legend">${legend}</div>`;
 }
 function donut(dmg){
-  const list=top(dmg,6);const total=Object.values(dmg).reduce((a,v)=>a+v,0)||1;
+  const list=topN(dmg,6);const total=Object.values(dmg).reduce((a,v)=>a+v,0)||1;
   if(!list.length)return "";
   let acc=0;const R=70,C=2*Math.PI*R;
   const segs=list.map(([k,v],i)=>{const frac=v/total,off=acc;acc+=frac;
@@ -278,7 +278,7 @@ function curEnc(){return curBoss<0?mergeEncs(curData.encs):curData.encs[curBoss]
 function playerPanel(e,name){
   if(!name)return "";
   const secs=e.dur;
-  const ab=top(e.abilities[name]||{},8),hab=top(e.healAbilities[name]||{},5);
+  const ab=topN(e.abilities[name]||{},8),hab=topN(e.healAbilities[name]||{},5);
   const abBars=(list,cls)=>{if(!list.length)return '<p class="muted">冇</p>';
     const max=list[0][1],total=list.reduce((a,[,v])=>a+v,0)||1;
     return list.map(([k,v])=>`<div class="row"><span class="nm">${esc(k)}</span>
@@ -300,7 +300,7 @@ function playerPanel(e,name){
 function ptable(e){
   const names=[...e.players].sort((a,b)=>(e.dmg[b]||0)-(e.dmg[a]||0));
   return `<div class="tblwrap"><table><tr><th>玩家</th><th>Damage</th><th>DPS</th><th>Healing</th><th>HPS</th><th>食傷</th><th>死</th><th>斷法</th><th>驅散</th><th>主要技能</th></tr>`
-  +names.map(n=>{const ab=top(e.abilities[n]||{},1)[0];
+  +names.map(n=>{const ab=topN(e.abilities[n]||{},1)[0];
     return `<tr class="clickable" data-player="${esc(n)}"><td>${esc(n)}</td><td>${fmt(e.dmg[n])}</td><td>${fmt((e.dmg[n]||0)/e.dur)}</td>
     <td>${fmt(e.heal[n])}</td><td>${fmt((e.heal[n]||0)/e.dur)}</td><td>${fmt(e.taken[n])}</td>
     <td>${e.deaths[n]||0}</td><td>${e.interrupts[n]||0}</td><td>${e.dispels[n]||0}</td>
