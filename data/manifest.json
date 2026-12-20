@@ -1,430 +1,452 @@
-﻿{
-    "loot":  [
-
-             ],
-    "runs":  [
-                 {
-                     "account":  "CurrySupersaiyan",
-                     "fingerprint":  "6754a9f9fa15c41b",
-                     "encounters":  [
-                                        "Blackmaw Behemoth",
-                                        "Varrox Bleakhoof"
-                                    ],
-                     "uploadedAt":  "2026-12-19T15:04:00",
-                     "logBytes":  2908601,
-                     "lootEntries":  0,
-                     "path":  "data/inbox/CurrySupersaiyan/6754a9f9fa15c41b/WoWCombatLog.txt",
-                     "zone":  "Blackmaw Hold",
-                     "members":  [
-                                     "Curry-Supersaiyan",
-                                     "Devil-Nat",
-                                     "Kuroro-Lucilfer",
-                                     "Lidocaine-Qt",
-                                     "Yurii-Hoshiyomi"
-                                 ]
-                 },
-                 {
-                     "account":  "CurrySupersaiyan",
-                     "fingerprint":  "9bcce30eccfa587c",
-                     "encounters":  [
-                                        "Cinder",
-                                        "Snowtalon",
-                                        "Venomridge",
-                                        "Bolt",
-                                        "Thunderhoof",
-                                        "Ravasaur Hunters",
-                                        "Vitrix",
-                                        "Nanaya"
-                                    ],
-                     "uploadedAt":  "2026-12-19T18:28:50",
-                     "logBytes":  7725560,
-                     "lootEntries":  0,
-                     "path":  "data/inbox/CurrySupersaiyan/9bcce30eccfa587c/WoWCombatLog.txt.gz.b64",
-                     "zone":  "",
-                     "members":  [
-
-                                 ]
-                 },
-                 {
-                     "account":  "CurrySupersaiyan",
-                     "fingerprint":  "736f9acb0465085c",
-                     "encounters":  [
-                                        "Kirtonos"
-                                    ],
-                     "uploadedAt":  "2026-12-20T00:58:18",
-                     "logBytes":  30480006,
-                     "lootEntries":  0,
-                     "path":  "data/inbox/CurrySupersaiyan/736f9acb0465085c/WoWCombatLog.txt",
-                     "zone":  "Scholomance",
-                     "members":  [
-                                     "Arfas-Methenil",
-                                     "Born-Dire",
-                                     "Cattlefish-Keroppi",
-                                     "Curry-Supersaiyan",
-                                     "Skydawnstar-Gonson",
-                                     "Tastemyblade-Mk",
-                                     "Zeta-Zeta"
-                                 ]
-                 },
-                 {
-                     "account":  "CurrySupersaiyan",
-                     "fingerprint":  "42b5c634d7582d39",
-                     "encounters":  [
-                                        "Jandice Barov"
-                                    ],
-                     "uploadedAt":  "2026-12-20T01:13:19",
-                     "logBytes":  33960721,
-                     "lootEntries":  0,
-                     "path":  "data/inbox/CurrySupersaiyan/42b5c634d7582d39/WoWCombatLog.txt",
-                     "zone":  "Scholomance",
-                     "members":  [
-                                     "Arfas-Methenil",
-                                     "Born-Dire",
-                                     "Cattlefish-Keroppi",
-                                     "Curry-Supersaiyan",
-                                     "Skydawnstar-Gonson",
-                                     "Tastemyblade-Mk",
-                                     "Zeta-Zeta"
-                                 ]
-                 },
-                 {
-                     "account":  "CurrySupersaiyan",
-                     "fingerprint":  "f2b228ca35415cd7",
-                     "encounters":  [
-                                        "Rattlegore"
-                                    ],
-                     "uploadedAt":  "2026-12-20T01:18:16",
-                     "logBytes":  34940506,
-                     "lootEntries":  0,
-                     "path":  "data/inbox/CurrySupersaiyan/f2b228ca35415cd7/WoWCombatLog.txt",
-                     "zone":  "Scholomance",
-                     "members":  [
-                                     "Arfas-Methenil",
-                                     "Born-Dire",
-                                     "Cattlefish-Keroppi",
-                                     "Curry-Supersaiyan",
-                                     "Skydawnstar-Gonson",
-                                     "Tastemyblade-Mk",
-                                     "Zeta-Zeta"
-                                 ]
-                 },
-                 {
-                     "account":  "CurrySupersaiyan",
-                     "fingerprint":  "69c13aeccf07c8bb",
-                     "encounters":  [
-                                        "Ras Frostwhisperer"
-                                    ],
-                     "uploadedAt":  "2026-12-20T01:24:45",
-                     "logBytes":  36409225,
-                     "lootEntries":  0,
-                     "path":  "data/inbox/CurrySupersaiyan/69c13aeccf07c8bb/WoWCombatLog.txt",
-                     "zone":  "Scholomance",
-                     "members":  [
-                                     "Arfas-Methenil",
-                                     "Born-Dire",
-                                     "Cattlefish-Keroppi",
-                                     "Curry-Supersaiyan",
-                                     "Skydawnstar-Gonson",
-                                     "Tastemyblade-Mk",
-                                     "Zeta-Zeta"
-                                 ]
-                 },
-                 {
-                     "account":  "CurrySupersaiyan",
-                     "fingerprint":  "1c016f0a66f2f8b0",
-                     "encounters":  [
-                                        "Lorekeeper Polkelt"
-                                    ],
-                     "uploadedAt":  "2026-12-20T01:30:41",
-                     "logBytes":  37710031,
-                     "lootEntries":  0,
-                     "path":  "data/inbox/CurrySupersaiyan/1c016f0a66f2f8b0/WoWCombatLog.txt",
-                     "zone":  "Scholomance",
-                     "members":  [
-                                     "Arfas-Methenil",
-                                     "Born-Dire",
-                                     "Cattlefish-Keroppi",
-                                     "Curry-Supersaiyan",
-                                     "Skydawnstar-Gonson",
-                                     "Tastemyblade-Mk",
-                                     "Zeta-Zeta"
-                                 ]
-                 },
-                 {
-                     "account":  "CurrySupersaiyan",
-                     "fingerprint":  "66e52dfc027f00bc",
-                     "encounters":  [
-                                        "Doctor Theolen Krastinov"
-                                    ],
-                     "uploadedAt":  "2026-12-20T01:34:03",
-                     "logBytes":  38321909,
-                     "lootEntries":  0,
-                     "path":  "data/inbox/CurrySupersaiyan/66e52dfc027f00bc/WoWCombatLog.txt",
-                     "zone":  "Scholomance",
-                     "members":  [
-                                     "Arfas-Methenil",
-                                     "Born-Dire",
-                                     "Cattlefish-Keroppi",
-                                     "Curry-Supersaiyan",
-                                     "Skydawnstar-Gonson",
-                                     "Tastemyblade-Mk",
-                                     "Zeta-Zeta"
-                                 ]
-                 },
-                 {
-                     "account":  "CurrySupersaiyan",
-                     "fingerprint":  "6efd2f3439017824",
-                     "encounters":  [
-                                        "Instructor Malicia"
-                                    ],
-                     "uploadedAt":  "2026-12-20T01:37:14",
-                     "logBytes":  39163317,
-                     "lootEntries":  0,
-                     "path":  "data/inbox/CurrySupersaiyan/6efd2f3439017824/WoWCombatLog.txt",
-                     "zone":  "Scholomance",
-                     "members":  [
-                                     "Arfas-Methenil",
-                                     "Born-Dire",
-                                     "Cattlefish-Keroppi",
-                                     "Curry-Supersaiyan",
-                                     "Skydawnstar-Gonson",
-                                     "Tastemyblade-Mk",
-                                     "Zeta-Zeta"
-                                 ]
-                 },
-                 {
-                     "account":  "CurrySupersaiyan",
-                     "fingerprint":  "9f747ae0df0b9fef",
-                     "encounters":  [
-                                        "Lady Illucia Barov"
-                                    ],
-                     "uploadedAt":  "2026-12-20T01:39:37",
-                     "logBytes":  39675611,
-                     "lootEntries":  0,
-                     "path":  "data/inbox/CurrySupersaiyan/9f747ae0df0b9fef/WoWCombatLog.txt",
-                     "zone":  "Scholomance",
-                     "members":  [
-                                     "Arfas-Methenil",
-                                     "Born-Dire",
-                                     "Cattlefish-Keroppi",
-                                     "Curry-Supersaiyan",
-                                     "Skydawnstar-Gonson",
-                                     "Tastemyblade-Mk",
-                                     "Zeta-Zeta"
-                                 ]
-                 },
-                 {
-                     "account":  "CurrySupersaiyan",
-                     "fingerprint":  "56adcaa37b03aab0",
-                     "encounters":  [
-                                        "Lord Alexei Barov"
-                                    ],
-                     "uploadedAt":  "2026-12-20T01:41:31",
-                     "logBytes":  40156310,
-                     "lootEntries":  0,
-                     "path":  "data/inbox/CurrySupersaiyan/56adcaa37b03aab0/WoWCombatLog.txt",
-                     "zone":  "Scholomance",
-                     "members":  [
-                                     "Arfas-Methenil",
-                                     "Born-Dire",
-                                     "Cattlefish-Keroppi",
-                                     "Curry-Supersaiyan",
-                                     "Skydawnstar-Gonson",
-                                     "Tastemyblade-Mk",
-                                     "Zeta-Zeta"
-                                 ]
-                 },
-                 {
-                     "account":  "CurrySupersaiyan",
-                     "fingerprint":  "3f75c49a9e3806e5",
-                     "encounters":  [
-                                        "The Ravenian"
-                                    ],
-                     "uploadedAt":  "2026-12-20T01:44:19",
-                     "logBytes":  40978960,
-                     "lootEntries":  0,
-                     "path":  "data/inbox/CurrySupersaiyan/3f75c49a9e3806e5/WoWCombatLog.txt",
-                     "zone":  "Scholomance",
-                     "members":  [
-                                     "Arfas-Methenil",
-                                     "Born-Dire",
-                                     "Cattlefish-Keroppi",
-                                     "Curry-Supersaiyan",
-                                     "Skydawnstar-Gonson",
-                                     "Tastemyblade-Mk",
-                                     "Zeta-Zeta"
-                                 ]
-                 },
-                 {
-                     "account":  "CurrySupersaiyan",
-                     "fingerprint":  "a8226fe4aff55e0f",
-                     "encounters":  [
-                                        "Darkmaster Gandling"
-                                    ],
-                     "uploadedAt":  "2026-12-20T01:45:31",
-                     "logBytes":  41161154,
-                     "lootEntries":  0,
-                     "path":  "data/inbox/CurrySupersaiyan/a8226fe4aff55e0f/WoWCombatLog.txt",
-                     "zone":  "Scholomance",
-                     "members":  [
-                                     "Arfas-Methenil",
-                                     "Born-Dire",
-                                     "Cattlefish-Keroppi",
-                                     "Curry-Supersaiyan",
-                                     "Skydawnstar-Gonson",
-                                     "Tastemyblade-Mk",
-                                     "Zeta-Zeta"
-                                 ]
-                 },
-                 {
-                     "account":  "CurrySupersaiyan",
-                     "fingerprint":  "4e42555d9765d143",
-                     "encounters":  [
-                                        "Pyroguard Emberseer",
-                                        "Warchief Rend Blackhand",
-                                        "The Beast",
-                                        "General Drakkisath"
-                                    ],
-                     "uploadedAt":  "2026-12-20T00:30:00",
-                     "logBytes":  29792445,
-                     "lootEntries":  0,
-                     "zone":  "Upper Blackrock Spire",
-                     "members":  [
-                                     "Tastemyblade-Mk",
-                                     "Jimothy-Pointy",
-                                     "Curry-Supersaiyan",
-                                     "Zeta-Zeta",
-                                     "Cefung-Hvio",
-                                     "Nick-Hk",
-                                     "Crea-Forever",
-                                     "Curry-Fishball",
-                                     "Born-Dire",
-                                     "Masee-Lawl"
-                                 ],
-                     "path":  "data/inbox/CurrySupersaiyan/4e42555d9765d143/WoWCombatLog.txt.gz.b64"
-                 },
-                 {
-                     "account":  "CurrySupersaiyan",
-                     "fingerprint":  "ab433de56947886c",
-                     "encounters":  [
-                                        "Baroness Anastari",
-                                        "Black Guard Swordsmith",
-                                        "Maleki the Pallid",
-                                        "Magistrate Barthilas",
-                                        "Ramstein the Gorger",
-                                        "Baron Rivendare",
-                                        "Stonespine",
-                                        "Nerub\u0027enkan"
-                                    ],
-                     "uploadedAt":  "2026-12-20T14:20:46",
-                     "logBytes":  20363788,
-                     "lootEntries":  0,
-                     "zone":  "Stratholme",
-                     "members":  [
-                                     "Hellos-Udd",
-                                     "Stale-Mary",
-                                     "Curry-Supersaiyan",
-                                     "Meme-Mormor",
-                                     "Sigh-Winterwalker",
-                                     "Cattlefish-Keroppi",
-                                     "Dying-Sufferer",
-                                     "The-Goldenboy"
-                                 ],
-                     "path":  "data/inbox/CurrySupersaiyan/ab433de56947886c/WoWCombatLog.txt.gz.b64"
-                 },
-                 {
-                     "account":  "CurrySupersaiyan",
-                     "fingerprint":  "15b461ca6da75d0b",
-                     "encounters":  [
-                                        "Pyroguard Emberseer",
-                                        "Warchief Rend Blackhand",
-                                        "The Beast",
-                                        "Lord Valthalak",
-                                        "General Drakkisath"
-                                    ],
-                     "uploadedAt":  "2026-12-20T16:27:35",
-                     "logBytes":  53538407,
-                     "lootEntries":  0,
-                     "zone":  "Upper Blackrock Spire",
-                     "members":  [
-                                     "Devil-Nat",
-                                     "Hellos-Udd",
-                                     "Tastemyblade-Mk",
-                                     "Leung-Kaho",
-                                     "Km-Dd",
-                                     "Curry-Supersaiyan",
-                                     "Smjwater-Sliverskin",
-                                     "Nick-Hk",
-                                     "Meme-Mormor",
-                                     "So-Gun",
-                                     "Curry-Fishball",
-                                     "Archuma-Gie",
-                                     "Cattlefish-Keroppi",
-                                     "Yuu-Shi",
-                                     "Ericc-Wind",
-                                     "Mereum-Ex",
-                                     "Dying-Sufferer",
-                                     "Skydawnstar-Gonson",
-                                     "Cetus-Pally"
-                                 ],
-                     "path":  "data/inbox/CurrySupersaiyan/15b461ca6da75d0b/WoWCombatLog.txt.gz.b64"
-                 },
-                 {
-                     "account":  "CurrySupersaiyan",
-                     "fingerprint":  "a43d4cb18ee21c67",
-                     "encounters":  [
-                                        "Illyanna Ravenoak"
-                                    ],
-                     "uploadedAt":  "2026-12-21T00:13:38",
-                     "logBytes":  132163310,
-                     "lootEntries":  0,
-                     "zone":  "",
-                     "members":  [
-                                     "Hellos-Udd",
-                                     "Curry-Supersaiyan",
-                                     "Smjwater-Sliverskin",
-                                     "Meme-Mormor",
-                                     "Skydawnstar-Gonson"
-                                 ],
-                     "path":  "data/inbox/CurrySupersaiyan/a43d4cb18ee21c67/WoWCombatLog.txt"
-                 },
-                 {
-                     "account":  "CurrySupersaiyan",
-                     "fingerprint":  "8c3c131337eee916",
-                     "encounters":  [
-                                        "Immol\u0027thar"
-                                    ],
-                     "uploadedAt":  "2026-12-21T00:25:11",
-                     "logBytes":  134537920,
-                     "lootEntries":  0,
-                     "zone":  "",
-                     "members":  [
-                                     "Hellos-Udd",
-                                     "Curry-Supersaiyan",
-                                     "Smjwater-Sliverskin",
-                                     "Meme-Mormor",
-                                     "Skydawnstar-Gonson"
-                                 ],
-                     "path":  "data/inbox/CurrySupersaiyan/8c3c131337eee916/WoWCombatLog.txt"
-                 },
-                 {
-                     "account":  "CurrySupersaiyan",
-                     "fingerprint":  "68486f69a064cd63",
-                     "encounters":  [
-                                        "Prince Tortheldrin"
-                                    ],
-                     "uploadedAt":  "2026-12-21T00:26:43",
-                     "logBytes":  134561927,
-                     "lootEntries":  0,
-                     "zone":  "",
-                     "members":  [
-                                     "Hellos-Udd",
-                                     "Curry-Supersaiyan",
-                                     "Smjwater-Sliverskin",
-                                     "Meme-Mormor",
-                                     "Skydawnstar-Gonson"
-                                 ],
-                     "path":  "data/inbox/CurrySupersaiyan/68486f69a064cd63/WoWCombatLog.txt"
-                 }
-             ]
+{
+ "loot": [],
+ "runs": [
+  {
+   "account": "CurrySupersaiyan",
+   "fingerprint": "6754a9f9fa15c41b",
+   "encounters": [
+    "Blackmaw Behemoth",
+    "Varrox Bleakhoof"
+   ],
+   "uploadedAt": "2026-12-19T15:04:00",
+   "logBytes": 2908601,
+   "lootEntries": 0,
+   "path": "data/inbox/CurrySupersaiyan/6754a9f9fa15c41b/WoWCombatLog.txt",
+   "zone": "Blackmaw Hold",
+   "members": [
+    "Curry-Supersaiyan",
+    "Devil-Nat",
+    "Kuroro-Lucilfer",
+    "Lidocaine-Qt",
+    "Yurii-Hoshiyomi"
+   ]
+  },
+  {
+   "account": "CurrySupersaiyan",
+   "fingerprint": "9bcce30eccfa587c",
+   "encounters": [
+    "Cinder",
+    "Snowtalon",
+    "Venomridge",
+    "Bolt",
+    "Thunderhoof",
+    "Ravasaur Hunters",
+    "Vitrix",
+    "Nanaya"
+   ],
+   "uploadedAt": "2026-12-19T18:28:50",
+   "logBytes": 7725560,
+   "lootEntries": 0,
+   "path": "data/inbox/CurrySupersaiyan/9bcce30eccfa587c/WoWCombatLog.txt.gz.b64",
+   "zone": "",
+   "members": []
+  },
+  {
+   "account": "CurrySupersaiyan",
+   "fingerprint": "736f9acb0465085c",
+   "encounters": [
+    "Kirtonos"
+   ],
+   "uploadedAt": "2026-12-20T00:58:18",
+   "logBytes": 30480006,
+   "lootEntries": 0,
+   "path": "data/inbox/CurrySupersaiyan/736f9acb0465085c/WoWCombatLog.txt",
+   "zone": "Scholomance",
+   "members": [
+    "Arfas-Methenil",
+    "Born-Dire",
+    "Cattlefish-Keroppi",
+    "Curry-Supersaiyan",
+    "Skydawnstar-Gonson",
+    "Tastemyblade-Mk",
+    "Zeta-Zeta"
+   ]
+  },
+  {
+   "account": "CurrySupersaiyan",
+   "fingerprint": "42b5c634d7582d39",
+   "encounters": [
+    "Jandice Barov"
+   ],
+   "uploadedAt": "2026-12-20T01:13:19",
+   "logBytes": 33960721,
+   "lootEntries": 0,
+   "path": "data/inbox/CurrySupersaiyan/42b5c634d7582d39/WoWCombatLog.txt",
+   "zone": "Scholomance",
+   "members": [
+    "Arfas-Methenil",
+    "Born-Dire",
+    "Cattlefish-Keroppi",
+    "Curry-Supersaiyan",
+    "Skydawnstar-Gonson",
+    "Tastemyblade-Mk",
+    "Zeta-Zeta"
+   ]
+  },
+  {
+   "account": "CurrySupersaiyan",
+   "fingerprint": "f2b228ca35415cd7",
+   "encounters": [
+    "Rattlegore"
+   ],
+   "uploadedAt": "2026-12-20T01:18:16",
+   "logBytes": 34940506,
+   "lootEntries": 0,
+   "path": "data/inbox/CurrySupersaiyan/f2b228ca35415cd7/WoWCombatLog.txt",
+   "zone": "Scholomance",
+   "members": [
+    "Arfas-Methenil",
+    "Born-Dire",
+    "Cattlefish-Keroppi",
+    "Curry-Supersaiyan",
+    "Skydawnstar-Gonson",
+    "Tastemyblade-Mk",
+    "Zeta-Zeta"
+   ]
+  },
+  {
+   "account": "CurrySupersaiyan",
+   "fingerprint": "69c13aeccf07c8bb",
+   "encounters": [
+    "Ras Frostwhisperer"
+   ],
+   "uploadedAt": "2026-12-20T01:24:45",
+   "logBytes": 36409225,
+   "lootEntries": 0,
+   "path": "data/inbox/CurrySupersaiyan/69c13aeccf07c8bb/WoWCombatLog.txt",
+   "zone": "Scholomance",
+   "members": [
+    "Arfas-Methenil",
+    "Born-Dire",
+    "Cattlefish-Keroppi",
+    "Curry-Supersaiyan",
+    "Skydawnstar-Gonson",
+    "Tastemyblade-Mk",
+    "Zeta-Zeta"
+   ]
+  },
+  {
+   "account": "CurrySupersaiyan",
+   "fingerprint": "1c016f0a66f2f8b0",
+   "encounters": [
+    "Lorekeeper Polkelt"
+   ],
+   "uploadedAt": "2026-12-20T01:30:41",
+   "logBytes": 37710031,
+   "lootEntries": 0,
+   "path": "data/inbox/CurrySupersaiyan/1c016f0a66f2f8b0/WoWCombatLog.txt",
+   "zone": "Scholomance",
+   "members": [
+    "Arfas-Methenil",
+    "Born-Dire",
+    "Cattlefish-Keroppi",
+    "Curry-Supersaiyan",
+    "Skydawnstar-Gonson",
+    "Tastemyblade-Mk",
+    "Zeta-Zeta"
+   ]
+  },
+  {
+   "account": "CurrySupersaiyan",
+   "fingerprint": "66e52dfc027f00bc",
+   "encounters": [
+    "Doctor Theolen Krastinov"
+   ],
+   "uploadedAt": "2026-12-20T01:34:03",
+   "logBytes": 38321909,
+   "lootEntries": 0,
+   "path": "data/inbox/CurrySupersaiyan/66e52dfc027f00bc/WoWCombatLog.txt",
+   "zone": "Scholomance",
+   "members": [
+    "Arfas-Methenil",
+    "Born-Dire",
+    "Cattlefish-Keroppi",
+    "Curry-Supersaiyan",
+    "Skydawnstar-Gonson",
+    "Tastemyblade-Mk",
+    "Zeta-Zeta"
+   ]
+  },
+  {
+   "account": "CurrySupersaiyan",
+   "fingerprint": "6efd2f3439017824",
+   "encounters": [
+    "Instructor Malicia"
+   ],
+   "uploadedAt": "2026-12-20T01:37:14",
+   "logBytes": 39163317,
+   "lootEntries": 0,
+   "path": "data/inbox/CurrySupersaiyan/6efd2f3439017824/WoWCombatLog.txt",
+   "zone": "Scholomance",
+   "members": [
+    "Arfas-Methenil",
+    "Born-Dire",
+    "Cattlefish-Keroppi",
+    "Curry-Supersaiyan",
+    "Skydawnstar-Gonson",
+    "Tastemyblade-Mk",
+    "Zeta-Zeta"
+   ]
+  },
+  {
+   "account": "CurrySupersaiyan",
+   "fingerprint": "9f747ae0df0b9fef",
+   "encounters": [
+    "Lady Illucia Barov"
+   ],
+   "uploadedAt": "2026-12-20T01:39:37",
+   "logBytes": 39675611,
+   "lootEntries": 0,
+   "path": "data/inbox/CurrySupersaiyan/9f747ae0df0b9fef/WoWCombatLog.txt",
+   "zone": "Scholomance",
+   "members": [
+    "Arfas-Methenil",
+    "Born-Dire",
+    "Cattlefish-Keroppi",
+    "Curry-Supersaiyan",
+    "Skydawnstar-Gonson",
+    "Tastemyblade-Mk",
+    "Zeta-Zeta"
+   ]
+  },
+  {
+   "account": "CurrySupersaiyan",
+   "fingerprint": "56adcaa37b03aab0",
+   "encounters": [
+    "Lord Alexei Barov"
+   ],
+   "uploadedAt": "2026-12-20T01:41:31",
+   "logBytes": 40156310,
+   "lootEntries": 0,
+   "path": "data/inbox/CurrySupersaiyan/56adcaa37b03aab0/WoWCombatLog.txt",
+   "zone": "Scholomance",
+   "members": [
+    "Arfas-Methenil",
+    "Born-Dire",
+    "Cattlefish-Keroppi",
+    "Curry-Supersaiyan",
+    "Skydawnstar-Gonson",
+    "Tastemyblade-Mk",
+    "Zeta-Zeta"
+   ]
+  },
+  {
+   "account": "CurrySupersaiyan",
+   "fingerprint": "3f75c49a9e3806e5",
+   "encounters": [
+    "The Ravenian"
+   ],
+   "uploadedAt": "2026-12-20T01:44:19",
+   "logBytes": 40978960,
+   "lootEntries": 0,
+   "path": "data/inbox/CurrySupersaiyan/3f75c49a9e3806e5/WoWCombatLog.txt",
+   "zone": "Scholomance",
+   "members": [
+    "Arfas-Methenil",
+    "Born-Dire",
+    "Cattlefish-Keroppi",
+    "Curry-Supersaiyan",
+    "Skydawnstar-Gonson",
+    "Tastemyblade-Mk",
+    "Zeta-Zeta"
+   ]
+  },
+  {
+   "account": "CurrySupersaiyan",
+   "fingerprint": "a8226fe4aff55e0f",
+   "encounters": [
+    "Darkmaster Gandling"
+   ],
+   "uploadedAt": "2026-12-20T01:45:31",
+   "logBytes": 41161154,
+   "lootEntries": 0,
+   "path": "data/inbox/CurrySupersaiyan/a8226fe4aff55e0f/WoWCombatLog.txt",
+   "zone": "Scholomance",
+   "members": [
+    "Arfas-Methenil",
+    "Born-Dire",
+    "Cattlefish-Keroppi",
+    "Curry-Supersaiyan",
+    "Skydawnstar-Gonson",
+    "Tastemyblade-Mk",
+    "Zeta-Zeta"
+   ]
+  },
+  {
+   "account": "CurrySupersaiyan",
+   "fingerprint": "4e42555d9765d143",
+   "encounters": [
+    "Pyroguard Emberseer",
+    "Warchief Rend Blackhand",
+    "The Beast",
+    "General Drakkisath"
+   ],
+   "uploadedAt": "2026-12-20T00:30:00",
+   "logBytes": 29792445,
+   "lootEntries": 0,
+   "zone": "Upper Blackrock Spire",
+   "members": [
+    "Tastemyblade-Mk",
+    "Jimothy-Pointy",
+    "Curry-Supersaiyan",
+    "Zeta-Zeta",
+    "Cefung-Hvio",
+    "Nick-Hk",
+    "Crea-Forever",
+    "Curry-Fishball",
+    "Born-Dire",
+    "Masee-Lawl"
+   ],
+   "path": "data/inbox/CurrySupersaiyan/4e42555d9765d143/WoWCombatLog.txt.gz.b64"
+  },
+  {
+   "account": "CurrySupersaiyan",
+   "fingerprint": "ab433de56947886c",
+   "encounters": [
+    "Baroness Anastari",
+    "Black Guard Swordsmith",
+    "Maleki the Pallid",
+    "Magistrate Barthilas",
+    "Ramstein the Gorger",
+    "Baron Rivendare",
+    "Stonespine",
+    "Nerub'enkan"
+   ],
+   "uploadedAt": "2026-12-20T14:20:46",
+   "logBytes": 20363788,
+   "lootEntries": 0,
+   "zone": "Stratholme",
+   "members": [
+    "Hellos-Udd",
+    "Stale-Mary",
+    "Curry-Supersaiyan",
+    "Meme-Mormor",
+    "Sigh-Winterwalker",
+    "Cattlefish-Keroppi",
+    "Dying-Sufferer",
+    "The-Goldenboy"
+   ],
+   "path": "data/inbox/CurrySupersaiyan/ab433de56947886c/WoWCombatLog.txt.gz.b64"
+  },
+  {
+   "account": "CurrySupersaiyan",
+   "fingerprint": "15b461ca6da75d0b",
+   "encounters": [
+    "Pyroguard Emberseer",
+    "Warchief Rend Blackhand",
+    "The Beast",
+    "Lord Valthalak",
+    "General Drakkisath"
+   ],
+   "uploadedAt": "2026-12-20T16:27:35",
+   "logBytes": 53538407,
+   "lootEntries": 0,
+   "zone": "Upper Blackrock Spire",
+   "members": [
+    "Devil-Nat",
+    "Hellos-Udd",
+    "Tastemyblade-Mk",
+    "Leung-Kaho",
+    "Km-Dd",
+    "Curry-Supersaiyan",
+    "Smjwater-Sliverskin",
+    "Nick-Hk",
+    "Meme-Mormor",
+    "So-Gun",
+    "Curry-Fishball",
+    "Archuma-Gie",
+    "Cattlefish-Keroppi",
+    "Yuu-Shi",
+    "Ericc-Wind",
+    "Mereum-Ex",
+    "Dying-Sufferer",
+    "Skydawnstar-Gonson",
+    "Cetus-Pally"
+   ],
+   "path": "data/inbox/CurrySupersaiyan/15b461ca6da75d0b/WoWCombatLog.txt.gz.b64"
+  },
+  {
+   "account": "CurrySupersaiyan",
+   "fingerprint": "a43d4cb18ee21c67",
+   "encounters": [
+    "Illyanna Ravenoak"
+   ],
+   "uploadedAt": "2026-12-21T00:13:38",
+   "logBytes": 132163310,
+   "lootEntries": 0,
+   "zone": "",
+   "members": [
+    "Hellos-Udd",
+    "Curry-Supersaiyan",
+    "Smjwater-Sliverskin",
+    "Meme-Mormor",
+    "Skydawnstar-Gonson"
+   ],
+   "path": "data/inbox/CurrySupersaiyan/a43d4cb18ee21c67/WoWCombatLog.txt"
+  },
+  {
+   "account": "CurrySupersaiyan",
+   "fingerprint": "8c3c131337eee916",
+   "encounters": [
+    "Immol'thar"
+   ],
+   "uploadedAt": "2026-12-21T00:25:11",
+   "logBytes": 134537920,
+   "lootEntries": 0,
+   "zone": "",
+   "members": [
+    "Hellos-Udd",
+    "Curry-Supersaiyan",
+    "Smjwater-Sliverskin",
+    "Meme-Mormor",
+    "Skydawnstar-Gonson"
+   ],
+   "path": "data/inbox/CurrySupersaiyan/8c3c131337eee916/WoWCombatLog.txt"
+  },
+  {
+   "account": "CurrySupersaiyan",
+   "fingerprint": "68486f69a064cd63",
+   "encounters": [
+    "Prince Tortheldrin"
+   ],
+   "uploadedAt": "2026-12-21T00:26:43",
+   "logBytes": 134561927,
+   "lootEntries": 0,
+   "zone": "",
+   "members": [
+    "Hellos-Udd",
+    "Curry-Supersaiyan",
+    "Smjwater-Sliverskin",
+    "Meme-Mormor",
+    "Skydawnstar-Gonson"
+   ],
+   "path": "data/inbox/CurrySupersaiyan/68486f69a064cd63/WoWCombatLog.txt"
+  },
+  {
+   "account": "CurrySupersaiyan",
+   "fingerprint": "34cedbbcef858d26",
+   "encounters": [
+    "Amethrax",
+    "Elder Tangleclaw",
+    "Well of Sorrow"
+   ],
+   "uploadedAt": "2026-12-20T21:30:41",
+   "logBytes": 47878990,
+   "lootEntries": 0,
+   "zone": "Barrow Deeps",
+   "members": [
+    "Leung-Kaho",
+    "Curry-Supersaiyan",
+    "Bear-Call",
+    "Smjwater-Sliverskin",
+    "Meme-Mormor",
+    "So-Gun",
+    "Archuma-Gie",
+    "Ericc-Wind",
+    "Skydawnstar-Gonson",
+    "Cetus-Pally"
+   ],
+   "path": "data/inbox/CurrySupersaiyan/34cedbbcef858d26/WoWCombatLog.txt.gz.b64"
+  }
+ ]
 }
