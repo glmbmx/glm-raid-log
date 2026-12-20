@@ -29,6 +29,7 @@ if (-not (Test-Path $ConfigPath)) {
 $cfg = Get-Content $ConfigPath -Raw | ConvertFrom-Json
 Write-Host "GLM Auto-Uploader running as $($cfg.accountName). Watching $($cfg.wowLogsFolder) for WoWCombatLog*.txt"
 Write-Host "Press Ctrl+C to stop."
+function Write-NoBom($path,$text){ [IO.File]::WriteAllText($path,$text,(New-Object Text.UTF8Encoding($false))) }
 
 function Get-RunFingerprint($path) {
     # Fingerprint from first/last timestamps + encounter names in the log.
@@ -65,14 +66,18 @@ function Sync-Loot {
         $lootRows += [pscustomobject]@{dt=$p[0];zone=$p[1];player=$p[2];id=$p[3];name=$p[4];q=$p[5]} }
     $lootRows = @($lootRows | Sort-Object dt,player,id -Unique)
     if ($lootRows.Count -le $before) { return }
-    @{ runs=@($manifest.runs); loot=$lootRows } | ConvertTo-Json -Depth 5 | Set-Content $manifestPath -Encoding UTF8
     Push-Location $cfg.repoPath
+    git checkout -- data/manifest.json 2>$null
     git pull --rebase -X theirs --quiet
+    $pulled = @{ runs=@(); loot=@() }
+    if (Test-Path $manifestPath) { try { $pulled = Get-Content $manifestPath -Raw | ConvertFrom-Json } catch {} }
+    $allLoot = @(@($pulled.loot) + $lootRows | Sort-Object dt,player,id -Unique)
+    Write-NoBom $manifestPath (@{ runs=@($pulled.runs); loot=$allLoot } | ConvertTo-Json -Depth 5)
     git add "data/manifest.json"
     git commit --quiet -m "loot sync by $($cfg.accountName)"
     git push --quiet
     Pop-Location
-    Write-Host "Loot synced: $($lootRows.Count) entries total."
+    Write-Host "Loot synced: $($allLoot.Count) entries total."
 }
 
 $lastSize = -1; $stableSince = $null; $lastUploadedSize = -1
@@ -124,7 +129,11 @@ while ($true) {
         Write-Host "Run $($fp.id) already uploaded, skipping."; continue
     }
     New-Item -ItemType Directory -Path $destDir -Force | Out-Null
-    Copy-Item $segmentPath (Join-Path $destDir "WoWCombatLog.txt") -Force
+    $rawBytes = [IO.File]::ReadAllBytes($segmentPath)
+    $ms = New-Object IO.MemoryStream
+    $gz = New-Object IO.Compression.GzipStream($ms,[IO.Compression.CompressionMode]::Compress)
+    $gz.Write($rawBytes,0,$rawBytes.Length); $gz.Close()
+    Write-NoBom (Join-Path $destDir "WoWCombatLog.txt.gz.b64") ([Convert]::ToBase64String($ms.ToArray()))
 
     $lootCount = 0
     if ($cfg.savedVariablesPath -and (Test-Path $cfg.savedVariablesPath)) {
@@ -161,11 +170,15 @@ while ($true) {
     if ($entries) { foreach ($e in $entries) { $p=$e -split "\|"
         $lootRows += [pscustomobject]@{dt=$p[0];zone=$p[1];player=$p[2];id=$p[3];name=$p[4];q=$p[5]} } }
     $lootRows = @($lootRows | Sort-Object dt,player,id -Unique)
-    $runs += [pscustomobject]@{ account=$cfg.accountName; fingerprint=$fp.id; encounters=$fp.encounters; uploadedAt=(Get-Date).ToString("yyyy-MM-ddTHH:mm:ss"); logBytes=$size; lootEntries=$lootCount; zone=$zoneName; members=$members; path="data/inbox/$($cfg.accountName)/$($fp.id)/WoWCombatLog.txt" }
-    @{ runs=$runs; loot=$lootRows } | ConvertTo-Json -Depth 5 | Set-Content $manifestPath -Encoding UTF8
-
+    $runs += [pscustomobject]@{ account=$cfg.accountName; fingerprint=$fp.id; encounters=$fp.encounters; uploadedAt=(Get-Date).ToString("yyyy-MM-ddTHH:mm:ss"); logBytes=$size; lootEntries=$lootCount; zone=$zoneName; members=$members; path="data/inbox/$($cfg.accountName)/$($fp.id)/WoWCombatLog.txt.gz.b64" }
     Push-Location $cfg.repoPath
+    git checkout -- data/manifest.json 2>$null
     git pull --rebase -X theirs --quiet
+    $pulled = @{ runs=@(); loot=@() }
+    if (Test-Path $manifestPath) { try { $pulled = Get-Content $manifestPath -Raw | ConvertFrom-Json } catch {} }
+    $mergedRuns = @(@($pulled.runs | Where-Object { $_.fingerprint -ne $fp.id }) + @($runs | Where-Object { $_.fingerprint -eq $fp.id }))
+    $mergedLoot = @(@($pulled.loot) + $lootRows | Sort-Object dt,player,id -Unique)
+    Write-NoBom $manifestPath (@{ runs=$mergedRuns; loot=$mergedLoot } | ConvertTo-Json -Depth 5)
     git add "data/inbox/$($cfg.accountName)/$($fp.id)" "data/manifest.json"
     git commit --quiet -m "run $($fp.id) by $($cfg.accountName)"
     git push --quiet
