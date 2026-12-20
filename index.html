@@ -59,6 +59,9 @@ canvas#replay{width:100%;height:auto;display:block;border-radius:10px;background
 .controls .time{font-variant-numeric:tabular-nums;color:var(--muted);min-width:92px}
 .hidden{display:none!important}
 .kill{color:var(--green);font-weight:700}.wipe{color:var(--red);font-weight:700}
+.analysis h3.sec{color:var(--accent)}
+.analysis ul{margin:6px 0 14px;padding-left:20px}
+.analysis li{margin:5px 0;line-height:1.6;font-size:14px}
 @media(max-width:640px){.wrap{padding:14px 10px 40px}h1{font-size:20px}.row{flex-wrap:wrap}.row .nm{width:auto;flex:1}.row .vl{width:auto}.row .bar{flex-basis:100%;order:3}.tab{padding:10px 12px;font-size:15px}.subtab{padding:8px 9px;font-size:14px}}
 </style>
 </head>
@@ -288,7 +291,34 @@ function bossLine(e){
 }
 
 /* ---------- Detail view state ---------- */
-let SESSIONS=[],curSess=null,curData=null,curBoss=-1,curSub="overview",selPlayer=null;
+let SESSIONS=[],curSess=null,curData=null,curBoss=-1,curSub="analysis",selPlayer=null;
+let ANALYSIS=null;
+async function loadAnalysis(){
+  if(ANALYSIS)return ANALYSIS;
+  try{ANALYSIS=await getJSON(location.pathname.replace(/[^/]*$/,"")+"data/analysis.json?t="+Date.now());}
+  catch(e){ANALYSIS={};}
+  if(!ANALYSIS||typeof ANALYSIS!=="object")ANALYSIS={};
+  return ANALYSIS;
+}
+async function renderAnalysis(box){
+  box.innerHTML='<p class="muted">載入分析…</p>';
+  const all=await loadAnalysis();
+  if(curSub!=="analysis"||document.getElementById("subContent")!==box)return;
+  let entry=null;
+  for(const r of (curSess&&curSess.runs)||[]){
+    if(r.fingerprint&&all[r.fingerprint]){entry=all[r.fingerprint];break;}
+  }
+  if(!entry||!Array.isArray(entry.sections)||!entry.sections.length){
+    box.innerHTML='<div class="card"><b>未有分析</b><p class="muted">呢場未寫分析，寫好會自動出現喺度。</p></div>';
+    return;
+  }
+  box.innerHTML='<div class="analysis">'
+    +(entry.title?'<h3 class="sec">'+esc(entry.title)+"</h3>":"")
+    +(entry.updated?'<p class="muted">更新：'+esc(entry.updated)+"</p>":"")
+    +entry.sections.map(sec=>'<h3 class="sec">'+esc(sec.h||"")+"</h3><ul>"
+      +(Array.isArray(sec.items)?sec.items:[]).map(it=>"<li>"+esc(it)+"</li>").join("")+"</ul>").join("")
+    +"</div>";
+}
 let replayTimer=null,replayT=0,replaySpeed=1,replayPlaying=false;
 
 function mergeEncs(encs){
@@ -359,7 +389,10 @@ function renderSub(){
 function renderSubInner(){
   const e=curEnc(),box=document.getElementById("subContent");
   stopReplay();
-  if(curSub==="overview"){
+  if(curSub==="analysis"){
+    renderAnalysis(box);
+    return;
+  }else if(curSub==="overview"){
     const totalDmg=Object.values(e.dmg).reduce((a,v)=>a+v,0);
     const totalHeal=Object.values(e.heal).reduce((a,v)=>a+v,0);
     const deaths=Object.values(e.deaths).reduce((a,v)=>a+v,0);
@@ -484,7 +517,7 @@ function renderReplay(box){
 }
 
 async function openSession(idx){
-  curSess=SESSIONS[idx];curBoss=-1;curSub="overview";selPlayer=null;stopReplay();
+  curSess=SESSIONS[idx];curBoss=-1;curSub="analysis";selPlayer=null;stopReplay();
   const list=document.getElementById("sessionList"),detail=document.getElementById("detail");
   list.classList.add("hidden");detail.classList.remove("hidden");
   detail.innerHTML='<p class="muted">解析緊 log…</p>';window.scrollTo(0,0);
@@ -518,8 +551,8 @@ async function openSession(idx){
       ${curSess.members.size?`<br>隊員：${esc([...curSess.members].join(", "))}`:""}</div>
       <div class="chips" id="bossChips">${bossChips}</div>
       <nav class="subtabs" id="subTabs">
-        ${[["overview","總覽"],["damage","Damage"],["healing","Healing"],["deaths","死亡"],["replay","Replay"]]
-          .map(([k,label])=>`<button class="subtab ${k==="overview"?"active":""}" data-sub="${k}">${label}</button>`).join("")}
+        ${[["analysis","分析"],["overview","總覽"],["damage","Damage"],["healing","Healing"],["deaths","死亡"],["replay","Replay"]]
+          .map(([k,label])=>`<button class="subtab ${k==="analysis"?"active":""}" data-sub="${k}">${label}</button>`).join("")}
       </nav>
       <div id="subContent"></div></div>`;
     document.getElementById("backBtn").onclick=()=>{
