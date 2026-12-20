@@ -84,7 +84,7 @@ const REPO="glmbmx/glm-raid-log";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>Math.round(n||0).toLocaleString();
 const COLORS=["#e0a458","#5aa9e6","#7fc97f","#e66a6a","#b48ce0","#e6d35a","#5ad0c8","#e08ab4","#a8c256","#e08a5a"];
-async function getJSON(url){const r=await fetch(url);if(!r.ok)throw new Error(r.status);return r.json();}
+async function getJSON(url){const r=await fetch(url);if(!r.ok)throw new Error(r.status);return JSON.parse((await r.text()).replace(/^\uFEFF/,""));}
 function splitCSV(line){const out=[];let cur="",q=false;
   for(let i=0;i<line.length;i++){const c=line[i];
     if(q){if(c=='"'){if(line[i+1]=='"'){cur+='"';i++;}else q=false;}else cur+=c;}
