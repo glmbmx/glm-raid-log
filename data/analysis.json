@@ -1,1 +1,283 @@
-{"15b461ca6da75d0b":{"sections":[{"h":"做得好","items":["Pyroguard、Rend、The Beast、Drakkisath 都 kill 到，Rend 場 Curry 459 DPS 排第二，短場爆發冇問題。","Lord Valthalak 9 個 pull 入面 kill 到 1 次，kill 場頭 100 秒零死亡，boss DPS 2,014 全晚最高，證明打法啱係過到。","Execute 尾段乾淨：kill 場尾段 1.5 秒一下連打，係全晚最穩嘅一段。"]},{"h":"要改善","items":["Valthalak 係 DPS race：8 次 wipe 分兩種——早段 Shadow Wrath 開場 11–33 秒殺人連環崩（4 次）；尾段低血 Shadow Staff + Shadow Bolt Volley 軟狂暴滅團（4 次，boss 剩 3.3–9.3%）。","Boss DPS 要去到約 2,000 先穩陣，1,500 左右就會喺尾段滅；嗜血同大招留尾段，唔好早交。","Shadow Wrath 係第一殺手，Shadow Resistance Aura 要全程開住，暗抗藥水值得飲；被點名即刻奶起。","Spectral Assassin adds 傷害可以忽略，DPS 全力打 boss，唔好分心清 adds——分心就係 boss DPS 跌嘅原因之一。","Tank 尾段要留 Shield Wall / Last Stand 俾 Shadow Staff 階段，唔好早交。"]},{"h":"個人（Curry）","items":["Fury 三大 leak（當晚數據）：Heroic Strike 成晚只用 1 次、Bloodthirst 利用率得三四成（第一下要等 14–47 秒）、DPS 嗰陣狂 Sunder 燒怒氣。估計食咗三四成 DPS。","企位食 Parry：Valthalak kill 場 swing Parry 12 下，企 boss 背後可以完全消除，仲減少 boss parry-haste 打 tank。","Stance 切換一場 7–13 次為咗 Overpower，切 stance 清怒氣，唔值得。","更新：HS queue 之後喺 BD raid 已經修好（每場 19–43 次），跟住要練 BT on-CD 同戒 Sunder。"]}],"title":"Upper Blackrock Spire 分析（2026-12-20 下晝）","updated":"2026-12-21"},"34cedbbcef858d26":{"sections":[{"h":"做得好","items":["Amethrax：一次假開場 wipe 之後 kill，只死 2 個；Geode Pulse 係全場最大傷害來源（93.7k），但冇俾佢連環殺人。","Elder Tangleclaw kill：全團 DPS 由 wipe 場 2,212 升到 2,955，時間差唔多但只死 1 個——分別唔係 totem 次序，係 DPS 夠快加 adds 控制得住。","Well of Sorrow kill：全團 DPS 4,490、HPS 2,081 都係全晚最高，healer 奶得住 Power Overwhelming，只死 2 個；Leung 1,031 DPS。","全晚三隻 boss 都 kill 到，Well 5 wipe 之後冇散，調整到打法先過。"]},{"h":"要改善","items":["Well of Sorrow 5 次 wipe pattern 好一致：中段有人俾 Power Overwhelming 燒死（Ericc 多次第一個死），healer Bear 俾 Corrupted Tear 打死 3 次，跟住 Merciless Flood + Tears 連環崩。有一場打到 0.7%（剩約 5,485 HP）先滅，係尾段執行問題。","Power Overwhelming 疊層管理：層數高要去 fel pool 清，唔好貪 DPS 硬食；PO 係每場最大傷害來源（wipe 場 81k–210k），清層時機直接決定生死。","Corrupted Tear 企位：Tear melee 每場食 55k–108k，tank 要拉實、healer 唔好企 Tear 旁邊，Bear 死嗰 3 次就係咁嚟。","Tangleclaw wipe：尾段 tank So 死、Raging Rumbler 失控殺 healer；Chain Lightning 每場 20+ 次，要分散企位，唔好黐埋俾佢跳。","Amethrax Geode Pulse：走位要即刻離開，Curry kill 場 197 秒都死喺呢招。"]},{"h":"個人（Curry）","items":["今晚全程 Fury DPS，Well kill 548 DPS 排第四，Tangleclaw 同 Well kill 都生還。","Heroic Strike queue 修好咗：每場 19–43 次（UBRS 嗰晚成晚得 1 次），呢個係最大進步。","Bloodthirst 仲有空間：Well kill 289 秒打 23 下，on-CD 理論約 48 下，利用率約一半，BT 準時撳可以再加 DPS。","Amethrax 死於 Geode Pulse，走位反應要快啲，唔好貪多一下先走。"]}],"title":"Barrow Deeps 10-man Raid 分析（2026-12-20 夜）","updated":"2026-12-21"},"ab433de56947886c":{"sections":[{"h":"做得好","items":["全程 tank 住，8 隻 boss（Anastari 到 Nerub'enkan）都打完，食傷佔比穩定，冇俾怪散晒殺 healer 嘅大崩場面。","Thunder Clap 用得密（約 4 次/分鐘），群拉仇恨同減速有做足。"]},{"h":"要改善","items":["Shield Slam 利用率約 53%（5.3 次/分鐘，6 秒 CD 上限 10 次/分鐘）：CD 好咗要即刻打，係 tank DPS 同仇恨嘅核心。","Revenge 偏低（約 2.5 次/分鐘）：proc 就要打，唔好等，Revenge 又平怒又高仇恨。","Sunder 偏多（約 7.7 次/分鐘）：上滿 5 層之後只 refresh 就夠，慳返嘅 GCD 同怒氣俾 Shield Slam / Revenge。","同 Fury 嗰邊同一個病：核心技能 CD 好咗冇即刻打。Tank 優先次序：Shield Block 保命、Shield Slam on-CD、Revenge proc 即打、Sunder 只 refresh。"]},{"h":"個人（Curry）","items":["Tank 場 DPS 約 199（16 場 tank 合計），唔係重點，但 Shield Slam/Revenge 利用率升返，仇恨會穩好多，DPS 可以早啲全力打。","練法：將 Shield Slam 同 Revenge 放最順手嘅鍵，CD 好即撳形成 muscle memory，同 Fury 練 BT on-CD 係同一回事。"]}],"title":"Stratholme 分析（2026-12-20 下晝，Curry Tank）","updated":"2026-12-21"}}
+{
+ "15b461ca6da75d0b": {
+  "sections": [
+   {
+    "h": "做得好",
+    "items": [
+     "Pyroguard、Rend、The Beast、Drakkisath 都 kill 到，Rend 場 Curry 459 DPS 排第二，短場爆發冇問題。",
+     "Lord Valthalak 9 個 pull 入面 kill 到 1 次，kill 場頭 100 秒零死亡，boss DPS 2,014 全晚最高，證明打法啱係過到。",
+     "Execute 尾段乾淨：kill 場尾段 1.5 秒一下連打，係全晚最穩嘅一段。"
+    ]
+   },
+   {
+    "h": "要改善",
+    "items": [
+     "Valthalak 係 DPS race：8 次 wipe 分兩種——早段 Shadow Wrath 開場 11–33 秒殺人連環崩（4 次）；尾段低血 Shadow Staff + Shadow Bolt Volley 軟狂暴滅團（4 次，boss 剩 3.3–9.3%）。",
+     "Boss DPS 要去到約 2,000 先穩陣，1,500 左右就會喺尾段滅；嗜血同大招留尾段，唔好早交。",
+     "Shadow Wrath 係第一殺手，Shadow Resistance Aura 要全程開住，暗抗藥水值得飲；被點名即刻奶起。",
+     "Spectral Assassin adds 傷害可以忽略，DPS 全力打 boss，唔好分心清 adds——分心就係 boss DPS 跌嘅原因之一。",
+     "Tank 尾段要留 Shield Wall / Last Stand 俾 Shadow Staff 階段，唔好早交。"
+    ]
+   },
+   {
+    "h": "個人（Curry）",
+    "items": [
+     "Fury 三大 leak（當晚數據）：Heroic Strike 成晚只用 1 次、Bloodthirst 利用率得三四成（第一下要等 14–47 秒）、DPS 嗰陣狂 Sunder 燒怒氣。估計食咗三四成 DPS。",
+     "企位食 Parry：Valthalak kill 場 swing Parry 12 下，企 boss 背後可以完全消除，仲減少 boss parry-haste 打 tank。",
+     "Stance 切換一場 7–13 次為咗 Overpower，切 stance 清怒氣，唔值得。",
+     "更新：HS queue 之後喺 BD raid 已經修好（每場 19–43 次），跟住要練 BT on-CD 同戒 Sunder。"
+    ]
+   }
+  ],
+  "title": "Upper Blackrock Spire 分析（2026-12-20 下晝）",
+  "updated": "2026-12-21"
+ },
+ "34cedbbcef858d26": {
+  "sections": [
+   {
+    "h": "做得好",
+    "items": [
+     "Amethrax：一次假開場 wipe 之後 kill，只死 2 個；Geode Pulse 係全場最大傷害來源（93.7k），但冇俾佢連環殺人。",
+     "Elder Tangleclaw kill：全團 DPS 由 wipe 場 2,212 升到 2,955，時間差唔多但只死 1 個——分別唔係 totem 次序，係 DPS 夠快加 adds 控制得住。",
+     "Well of Sorrow kill：全團 DPS 4,490、HPS 2,081 都係全晚最高，healer 奶得住 Power Overwhelming，只死 2 個；Leung 1,031 DPS。",
+     "全晚三隻 boss 都 kill 到，Well 5 wipe 之後冇散，調整到打法先過。"
+    ]
+   },
+   {
+    "h": "要改善",
+    "items": [
+     "Well of Sorrow 5 次 wipe pattern 好一致：中段有人俾 Power Overwhelming 燒死（Ericc 多次第一個死），healer Bear 俾 Corrupted Tear 打死 3 次，跟住 Merciless Flood + Tears 連環崩。有一場打到 0.7%（剩約 5,485 HP）先滅，係尾段執行問題。",
+     "Power Overwhelming 疊層管理：層數高要去 fel pool 清，唔好貪 DPS 硬食；PO 係每場最大傷害來源（wipe 場 81k–210k），清層時機直接決定生死。",
+     "Corrupted Tear 企位：Tear melee 每場食 55k–108k，tank 要拉實、healer 唔好企 Tear 旁邊，Bear 死嗰 3 次就係咁嚟。",
+     "Tangleclaw wipe：尾段 tank So 死、Raging Rumbler 失控殺 healer；Chain Lightning 每場 20+ 次，要分散企位，唔好黐埋俾佢跳。",
+     "Amethrax Geode Pulse：走位要即刻離開，Curry kill 場 197 秒都死喺呢招。"
+    ]
+   },
+   {
+    "h": "個人（Curry）",
+    "items": [
+     "今晚全程 Fury DPS，Well kill 548 DPS 排第四，Tangleclaw 同 Well kill 都生還。",
+     "Heroic Strike queue 修好咗：每場 19–43 次（UBRS 嗰晚成晚得 1 次），呢個係最大進步。",
+     "Bloodthirst 仲有空間：Well kill 289 秒打 23 下，on-CD 理論約 48 下，利用率約一半，BT 準時撳可以再加 DPS。",
+     "Amethrax 死於 Geode Pulse，走位反應要快啲，唔好貪多一下先走。"
+    ]
+   }
+  ],
+  "title": "Barrow Deeps 10-man Raid 分析（2026-12-20 夜）",
+  "updated": "2026-12-21"
+ },
+ "4e42555d9765d143": {
+  "sections": [
+   {
+    "h": "做得好",
+    "items": [
+     "頭三隻穩陣：Pyroguard 假開場 1 秒後 18 秒 kill，Rend 48 秒、The Beast 59 秒，全部零死亡，全團 DPS 約 2,900。",
+     "Drakkisath 第三 pull 打到 boss 剩 0.5% 先滅；第四 pull 兩隻 Chromatic Elite Guard 都清晒（58 秒、89 秒），log 截斷嗰陣（116 秒）零死亡、boss 剩 28.4%，打法調整明顯有效。",
+     "留意：log 喺第四 pull 中途截斷，Drakkisath kill 未有記錄，唔好當已經過咗。"
+    ]
+   },
+   {
+    "h": "要改善",
+    "items": [
+     "Drakkisath 頭三 pull 全 wipe，Zeta 三次都係第一個死（24 / 39 / 27 秒），每場只清到 1 隻 guard，剩低嗰隻 guard 嘅 melee + Mortal Strike 加 boss Cleave / Thunderclap / Flamestrike 疊加就崩。",
+     "解法就係第四 pull 嘅做法：兩隻 guard 優先清晒（或 CC / kite 其中一隻），melee 唔好企 Cleave 面，Flamestrike 要走位，add tank 嗰邊治療同保命要集中。",
+     "Boss 戰 interrupt 0 次、dispel 得 3 次，打斷同驅散分工要有人認領。"
+    ]
+   },
+   {
+    "h": "個人（Curry）",
+    "items": [
+     "Co-tank 食傷喺完成嘅 boss 戰合計 135k 全隊最高，定位冇問題；但 Shield Slam 23 次 / 349 秒（約 4.0 次/分鐘，利用率約 40%）偏低，Sunder 32 次、Revenge 13 次，優先次序要掉轉。",
+     "Shield Wall boss 戰 0 次、Last Stand 只用咗 1 次，大招留得太耐——Drakkisath 呢種場，guard 未清嗰段就係交大招嘅時候。",
+     "第三 wipe 俾 Conflagration 加 Knockdown 控制到幾乎出唔到招（全場 Shield Slam 2 次、Shield Block 1 次），呢段要靠隊友 dispel 同治療頂住。"
+    ]
+   }
+  ],
+  "title": "Upper Blackrock Spire 分析（2026-12-19 夜，Curry Tank）",
+  "updated": "2026-12-21"
+ },
+ "6754a9f9fa15c41b": {
+  "sections": [
+   {
+    "h": "做得好",
+    "items": [
+     "兩隻 boss 一次過 kill：Blackmaw Behemoth 54 秒、Varrox Bleakhoof 21 秒，全程（連 trash）零死亡。",
+     "全團 DPS Behemoth 1,474、Varrox 2,084，Yurii 664、Calma 478 係主力；Curry tank 食傷佔 boss 戰約四分三，仇恨穩。",
+     "Shield Block boss 戰用咗 11 次，保命技能有密密開。"
+    ]
+   },
+   {
+    "h": "要改善",
+    "items": [
+     "Behemoth 係全場最長一戰，Vicious Maul（5k）係最大傷害來源，Clawbert 嘅 Lightning Bolt 亦打咗 3k；全程 interrupt 得 Yurii 1 次，add 施法要有人負責打斷。",
+     "Sunder boss 戰 10 次（74 秒），上滿 5 層之後只 refresh 就夠，慳返 GCD 俾 Shield Slam / Revenge。",
+     "Trash 階段 stance 切換好密（Battle 12 次、Defensive 14 次）、Taunt 14 次，反映拉怪仇恨未算穩，要早啲 Thunder Clap + Demoralizing Shout 建立群仇。"
+    ]
+   },
+   {
+    "h": "個人（Curry）",
+    "items": [
+     "Shield Slam 7 次 / 74 秒（約 5.7 次/分鐘，利用率約 57%），比之後 Stratholme 嘅 53% 略好，但係同一個 pattern：CD 好咗未即刻打。",
+     "Revenge 得 4 次，proc 就要打；Tank DPS 161 排第四屬正常，重點係仇恨同保命。",
+     "Reckless Swings tank 嗰陣用咗 1 次，呢招燒自己血換怒氣，tank 緊唔好亂開。"
+    ]
+   }
+  ],
+  "title": "Blackmaw Hold 分析（2026-12-19 下晝，Curry Tank）",
+  "updated": "2026-12-21"
+ },
+ "68486f69a064cd63": {
+  "sections": [
+   {
+    "h": "做得好",
+    "items": [
+     "推進快：Illyanna Ravenoak 00:13、Immol'thar 00:24、Prince Tortheldrin 00:26，十三分鐘打到尾王門口。",
+     "唯一有完整記錄嘅 Immol'thar 21 秒 kill、零死亡，全團 DPS 1,283，Curry 345 DPS 排第二；Skydawnstar tank、Smjwater 治療 267 HPS。",
+     "留意：Illyanna 同 Prince 只有開場 segment 入到 log，兩場結果冇記錄，以下只評 Immol'thar 一場。"
+    ]
+   },
+   {
+    "h": "要改善",
+    "items": [
+     "Immol'thar 21 秒就完，傷害全部係 Melee + Trample，太短睇唔到機制，冇乜好檢討；真正要改善嘅係 log 覆蓋——boss 戰入唔到 log 就冇得分析。",
+     "短場爆發分配：全隊 DPS 集中喺 Meme 495 同 Curry 345，Hellos 246、tank 197，差距唔大，冇明顯短板。"
+    ]
+   },
+   {
+    "h": "個人（Curry）",
+    "items": [
+     "21 秒入面 Bloodthirst 第一下等到 12 秒先打，全場 BT 1 次、Whirlwind 2 次、Execute 2 次、Heroic Strike 0 次——BD 之後 HS queue 修好咗，但呢場短戰冇用出嚟，BT on-CD 仍然係課題。",
+     "為咗 Overpower 切咗 stance（Overpower 1 次），切 stance 清怒氣唔值得，呢個習慣要戒。",
+     "今場冇食 Parry（Dodge 2、Miss 2），企位有進步，Keep 住企背後。"
+    ]
+   }
+  ],
+  "title": "Dire Maul 分析（2026-12-21 凌晨，Curry Fury）",
+  "updated": "2026-12-21"
+ },
+ "9bcce30eccfa587c": {
+  "sections": [
+   {
+    "h": "做得好",
+    "items": [
+     "8 隻精英（Cinder 到 Nanaya）全部 kill，每場 25–42 秒，全團 DPS 約 1,861，節奏快。",
+     "Curry 全程 tank，boss 戰食傷 48k 全隊最高；Kuroro 一個人奶 398 HPS 之餘做埋 7 次 dispel。",
+     "Shield Block 29 次開得密，坦克保命習慣好。"
+    ]
+   },
+   {
+    "h": "要改善",
+    "items": [
+     "呢串唔係 raid boss，主要威脅係 AoE：Vitrix Poison Shock 21k、Snowtalon Howling Blast 17k + Frost Nova 11k、Venomridge Poison Bolt Volley 14k、Bolt Thunderclap 11k——分散企位、見 cast 走開就係全部打法。",
+     "Quickgale 中途加入後死咗 3 次（Poison Bolt Volley 一次、兩次俾 add 打死），add 仇恨唔穩，Curry 全程 Taunt 咗 16 次；新加入嘅人要提佢企位同等 tank 拉實先打。",
+     "全程 interrupt 得 1 次，AoE cast 如果打斷到會輕鬆好多。"
+    ]
+   },
+   {
+    "h": "個人（Curry）",
+    "items": [
+     "Shield Slam 23 次 / 266 秒（約 5.2 次/分鐘，利用率約 52%），同 Stratholme 嗰晚一樣，係 tank 嘅固定課題。",
+     "Sunder 35 次（約 7.9 次/分鐘）明顯偏多；Rend 打咗 9 次有 6 次 IMMUNE，呢類目標唔好再 Rend，白費怒氣同 GCD。",
+     "Tank DPS 236 排第四，呢個角色定位冇問題。"
+    ]
+   }
+  ],
+  "title": "Cinder–Nanaya 分析（2026-12-19 下晝，Curry Tank）",
+  "updated": "2026-12-21"
+ },
+ "a8226fe4aff55e0f": {
+  "sections": [
+   {
+    "h": "做得好",
+    "items": [
+     "進度順：Kirtonos 00:58 開打，一路推進到 Darkmaster Gandling 01:45，尾段 Barov 一家同 Ravenian 每隻只隔 2–3 分鐘，節奏越打越快。",
+     "平台存低嘅 segment（每隻 boss 前一段）入面零死亡，Skydawnstar tank 食傷 56k，Cattlefish 一個人負責治療。",
+     "留意：boss 戰本身冇入到 log（segment 喺 ENCOUNTER_START 就截斷），Gandling 結果 log 冇記錄，以下個人數據係 segment 合計，唔係 boss 戰。"
+    ]
+   },
+   {
+    "h": "要改善",
+    "items": [
+     "Kirtonos 到 Jandice Barov 隔咗 15 分鐘，係全程最慢一段（原因 log 睇唔到，可能係 trash 或等候），其餘 boss 之間只係 2–6 分鐘，呢段係提速空間。",
+     "Segment 最大傷害係 Reanimated Corpse 嘅 Dark Plague（19k），呢種怪要優先處理、唔好全隊企埋一齊食。",
+     "Segment 入面 interrupt 合共得 3 次，Scholomance 施法怪多，打斷分工要做足。"
+    ]
+   },
+   {
+    "h": "個人（Curry）",
+    "items": [
+     "Fury 定位確認（Bloodthirst / Whirlwind / Execute，冇 Shield Slam），segment 合計：BT 6 次、WW 12 次、Execute 16 次、Heroic Strike 0 次——HS leak 當時仲未修好，係之後 BD raid 先修返。",
+     "Stance 切換密（Battle 14 次、Berserker 9 次），切 stance 清怒氣唔值得；swing Parry 6 下加 Whirlwind Parry 3 下，企 boss 背後可以消除。",
+     "DPS 嗰陣仲打咗 4 次 Sunder，戒甩佢；segment active DPS 約 177 排第四，只作參考。"
+    ]
+   }
+  ],
+  "title": "Scholomance 分析（2026-12-20 凌晨，Curry Fury）",
+  "updated": "2026-12-21"
+ },
+ "ab433de56947886c": {
+  "sections": [
+   {
+    "h": "做得好",
+    "items": [
+     "全程 tank 住，8 隻 boss（Anastari 到 Nerub'enkan）都打完，食傷佔比穩定，冇俾怪散晒殺 healer 嘅大崩場面。",
+     "Thunder Clap 用得密（約 4 次/分鐘），群拉仇恨同減速有做足。"
+    ]
+   },
+   {
+    "h": "要改善",
+    "items": [
+     "Shield Slam 利用率約 53%（5.3 次/分鐘，6 秒 CD 上限 10 次/分鐘）：CD 好咗要即刻打，係 tank DPS 同仇恨嘅核心。",
+     "Revenge 偏低（約 2.5 次/分鐘）：proc 就要打，唔好等，Revenge 又平怒又高仇恨。",
+     "Sunder 偏多（約 7.7 次/分鐘）：上滿 5 層之後只 refresh 就夠，慳返嘅 GCD 同怒氣俾 Shield Slam / Revenge。",
+     "同 Fury 嗰邊同一個病：核心技能 CD 好咗冇即刻打。Tank 優先次序：Shield Block 保命、Shield Slam on-CD、Revenge proc 即打、Sunder 只 refresh。"
+    ]
+   },
+   {
+    "h": "個人（Curry）",
+    "items": [
+     "Tank 場 DPS 約 199（16 場 tank 合計），唔係重點，但 Shield Slam/Revenge 利用率升返，仇恨會穩好多，DPS 可以早啲全力打。",
+     "練法：將 Shield Slam 同 Revenge 放最順手嘅鍵，CD 好即撳形成 muscle memory，同 Fury 練 BT on-CD 係同一回事。"
+    ]
+   }
+  ],
+  "title": "Stratholme 分析（2026-12-20 下晝，Curry Tank）",
+  "updated": "2026-12-21"
+ },
+ "c3bf8373babb84c1": {
+  "title": "Barrow Deeps 24-12 — Chillhowl / Amethrax kill，Khalith 未過",
+  "updated": "2026-12-25",
+  "sections": [
+   {
+    "h": "做得好",
+    "items": [
+     "兩個 kill 都零死亡：Chillhowl 2:58、Amethrax 3:48。Chillhowl 之前 1.3% wipe 死因係 healer 同 tank 先後倒，kill 快 38 秒又冇死人，證明係生存問題唔係 DPS。",
+     "Amethrax Crystal Breaker 走位修好：wipe 兩次都係一炮秒 healer/DPS，kill 嗰次 Crystal Breaker 只佔食傷 11.35%，Geode Pulse 55% 係主要壓力。",
+     "Curry HS queue 已成習慣：Chillhowl 20 下、Amethrax 15 下，唔再係成晚 1 下。",
+     "Curry Amethrax 走位乾淨：全場只食 16.3k，零 Crystal Breaker、零 melee。"
+    ]
+   },
+   {
+    "h": "要改善",
+    "items": [
+     "Khalith 四次未過，最好 16%：Ruinous Blight 佔全團食傷 59-61%，但 dispel 幾乎全部壓喺 tank Dying 身上（每場 20-21 次），healer/mage 幾乎冇幫手。先寫明 dispel 分工，tank 專心生存。",
+     "Khalith pattern：tank 或 healer 一死（Dreadful Pierce 約 4:19），25 秒內全團崩。Dreadful Pierce 要 external 或 tank 大招預留，唔好早交。",
+     "陣容取捨：3 healer 打到 16% 但 raid DPS 得約 2,090；2 healer 生存唔夠。Dispel 分工解決咗先有得揀。",
+     "全團 0 potion，兩個 kill 都係。Khalith 尾段 DPS potion 同 healer mana potion 係免費收益，必須帶。",
+     "Chillhowl 食傷大部份係 Blizzard 30.4%、Rime 20.8%、Stalagmite 約 22% 企位傷害，kill 咗都仲有得減，healer 壓力會細好多。",
+     "兩個 kill 都零 interrupt、零 dispel 記錄：有可斷/可 dispel 嘅技能要有人負責，唔好靠 tank 一個。"
+    ]
+   },
+   {
+    "h": "個人（Curry）",
+    "items": [
+     "全程 Fury：Chillhowl 337 DPS（第 5）、Amethrax 314 DPS（第 6），兩場都輸 Fishball（419 / 330）少少，差距係 BT 頻率同 Battle Shout，唔係 gear。",
+     "Bloodthirst 仍然唔夠密：Chillhowl 178 秒 15 下、Amethrax 228 秒 16 下，6 秒 CD 可以接近雙倍。優先序 BT > WW > HS dump，唔好俾 HS 搶 BT 怒氣。",
+     "Battle Shout uptime Amethrax 79%、Khalith 61%，目標 95% 以上，呢個係免費 raid DPS。",
+     "Khalith 得 189 DPS 低過 tank，原因係 utility 全包：Hamstring 24、Thunder Clap 11、Sunder 10、約 19 次切 stance。Utility 要分出去，切 stance 清怒氣令 BT 更打唔出。",
+     "Amethrax downtime 約 0:50-1:20 同 2:00-2:15（牆/走位離開 melee），Intercept 用咗 6 次方向啱，要再快啲返入 melee。Execute 尾段做得好，佔傷害 24%。"
+    ]
+   }
+  ]
+ }
+}
