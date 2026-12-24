@@ -249,6 +249,13 @@
   "updated": "2026-12-25",
   "sections": [
    {
+    "h": "數據說明",
+    "items": [
+     "今晚 raw log 本機冇留低，platform 上 11 段 segment 因 uploader bug 只得開打前記錄，detail 分頁（Damage/Healing/Replay）冇完整數據，唔好睇嗰啲 0:01 WIPE chip。",
+     "以下分析嚟自 Warcraft Logs report PzyVJM1mTfXRF7G4（24-12 BD），數字以嗰邊為準。Uploader 已修復：之後只 upload 到完整 ENCOUNTER_END，唔會再截斷。"
+    ]
+   },
+   {
     "h": "做得好",
     "items": [
      "兩個 kill 都零死亡：Chillhowl 2:58、Amethrax 3:48。Chillhowl 之前 1.3% wipe 死因係 healer 同 tank 先後倒，kill 快 38 秒又冇死人，證明係生存問題唔係 DPS。",
@@ -276,6 +283,15 @@
      "Battle Shout uptime Amethrax 79%、Khalith 61%，目標 95% 以上，呢個係免費 raid DPS。",
      "Khalith 得 189 DPS 低過 tank，原因係 utility 全包：Hamstring 24、Thunder Clap 11、Sunder 10、約 19 次切 stance。Utility 要分出去，切 stance 清怒氣令 BT 更打唔出。",
      "Amethrax downtime 約 0:50-1:20 同 2:00-2:15（牆/走位離開 melee），Intercept 用咗 6 次方向啱，要再快啲返入 melee。Execute 尾段做得好，佔傷害 24%。"
+    ]
+   },
+   {
+    "h": "逐 Boss 數字（Warcraft Logs）",
+    "items": [
+     "Chillhowl：wipe 99% / 1.3% / 21%，kill 2:58 零死亡。Raid DPS 約 2,990；Leung 751、Noisaro 445、Crea 428、Fishball 419、Curry 337。食傷 Blizzard 30.4%、Melee 24.6%、Rime 20.8%、Stalagmite 約 22%。",
+     "Khalith the Dreadspinner：wipe 34% / 16%（最好，3 healer）/ 57% / 20%，未 kill。Ruinous Blight 佔食傷 59-61%，tank Dying 一人 dispel 20-21 次。最好 pull raid DPS 約 2,090，Curry 189（utility 全包）。",
+     "Amethrax：wipe 31% / 50%，kill 3:48 零死亡。Raid DPS 約 3,000；Leung 705、Noisaro 555、Crea 394、Derek 356、Fishball 330、Curry 314。食傷 Geode Pulse 55%、Melee 31.5%、Crystal Breaker 11.35%。",
+     "治療 kill 場：Chillhowl Archuma 572 HPS、Nick 357；Amethrax Archuma 537、Nick 309。全團 0 potion、0 interrupt、0 dispel（kill 場記錄）。"
     ]
    }
   ]
