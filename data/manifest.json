@@ -659,6 +659,30 @@
                                      "Skydawnstar-Gonson"
                                  ],
                      "path":  "data/inbox/CurrySupersaiyan/3930d94c5369033d/WoWCombatLog.txt.gz.b64"
+                 },
+                 {
+                     "account":  "CurrySupersaiyan",
+                     "fingerprint":  "531435d8142b36e3",
+                     "encounters":  [
+                                        "Amethrax"
+                                    ],
+                     "uploadedAt":  "2026-12-25T00:15:43",
+                     "logBytes":  33068966,
+                     "lootEntries":  0,
+                     "zone":  "",
+                     "members":  [
+                                     "Leung-Kaho",
+                                     "Curry-Supersaiyan",
+                                     "Noisaro-Oldeye",
+                                     "Nick-Hk",
+                                     "Crea-Forever",
+                                     "Curry-Fishball",
+                                     "Archuma-Gie",
+                                     "Derek-San",
+                                     "Dying-Sufferer",
+                                     "Skydawnstar-Gonson"
+                                 ],
+                     "path":  "data/inbox/CurrySupersaiyan/531435d8142b36e3/WoWCombatLog.txt.gz.b64"
                  }
              ]
 }
