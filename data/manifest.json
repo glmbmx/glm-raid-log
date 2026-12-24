@@ -620,6 +620,21 @@
                                      "Skydawnstar-Gonson"
                                  ],
                      "path":  "data/inbox/CurrySupersaiyan/22bdb4d59a32bb72/WoWCombatLog.txt.gz.b64"
+                 },
+                 {
+                     "account":  "CurrySupersaiyan",
+                     "fingerprint":  "a406e132609d8d7e",
+                     "encounters":  [
+                                        "Khalith the Dreadspinner"
+                                    ],
+                     "uploadedAt":  "2026-12-24T23:27:40",
+                     "logBytes":  21757415,
+                     "lootEntries":  0,
+                     "zone":  "",
+                     "members":  [
+
+                                 ],
+                     "path":  "data/inbox/CurrySupersaiyan/a406e132609d8d7e/WoWCombatLog.txt.gz.b64"
                  }
              ]
 }
