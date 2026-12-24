@@ -158,11 +158,38 @@ while ($true) {
     try { $fs.Seek($offset, [IO.SeekOrigin]::Begin) | Out-Null
           $out = [IO.File]::Create($segmentPath); $fs.CopyTo($out); $out.Close() } finally { $fs.Close() }
     if (-not (Select-String -Path $segmentPath -Pattern "ENCOUNTER_START" -Quiet)) {
+        # No encounter start: trash/city lines. With the ENCOUNTER_END
+        # boundary rule below, fight data always stays attached to its
+        # ENCOUNTER_START, so a no-start segment is genuinely
+        # non-encounter and the offset can advance past it.
         $state[$logItem.Name] = $size; $state | ConvertTo-Json | Set-Content $statePath -Encoding UTF8
         $lastUploadedSize = $size; continue }
+    # Truncation guard: WoW flushes the log in chunks, so the file can
+    # look stable right at pull start (ENCOUNTER_START + COMBATANT_INFO
+    # only). Uploading that and advancing the offset orphans the rest
+    # of the fight, which then arrives with no ENCOUNTER_START and is
+    # discarded. Only consume through the last complete ENCOUNTER_END;
+    # anything after it (an open encounter) stays for the next cycle.
+    $segBytes = [IO.File]::ReadAllBytes($segmentPath)
+    $segText = [Text.Encoding]::UTF8.GetString($segBytes)
+    $consumed = 0; $pos = 0
+    foreach ($m in [regex]::Matches($segText, "(?m)^.*(?:\r\n|\n|$)")) {
+        if ($m.Length -eq 0) { continue }
+        $pos += [Text.Encoding]::UTF8.GetByteCount($m.Value)
+        if ($m.Value -match "ENCOUNTER_END") { $consumed = $pos }
+    }
+    if ($consumed -eq 0) {
+        # Open encounter, no complete pull yet: upload nothing, do not
+        # advance the offset. Mark this size seen so we only recheck
+        # once the file grows again.
+        $lastUploadedSize = $size; continue }
+    if ($consumed -lt $segBytes.Length) {
+        [IO.File]::WriteAllBytes($segmentPath, [byte[]]($segBytes[0..($consumed - 1)]))
+    }
+    $newOffset = $offset + $consumed
     $blocks = @(Split-Segment $segmentPath)
     if ($blocks.Count -eq 0) {
-        $state[$logItem.Name] = $size; $state | ConvertTo-Json | Set-Content $statePath -Encoding UTF8
+        $state[$logItem.Name] = $newOffset; $state | ConvertTo-Json | Set-Content $statePath -Encoding UTF8
         $lastUploadedSize = $size; continue }
     # Loot entries (shared across sub-runs; manifest dedupes)
     $entries = $null; $lootCount = 0
@@ -204,7 +231,7 @@ while ($true) {
         $newRuns += [pscustomobject]$meta; $uploadedIds += $fp.id
     }
     if ($newRuns.Count -eq 0) {
-        $state[$logItem.Name] = $size; $state | ConvertTo-Json | Set-Content $statePath -Encoding UTF8
+        $state[$logItem.Name] = $newOffset; $state | ConvertTo-Json | Set-Content $statePath -Encoding UTF8
         $lastUploadedSize = $size; continue }
     $manifestPath = Join-Path $cfg.repoPath "data\manifest.json"
     Push-Location $cfg.repoPath
@@ -224,7 +251,7 @@ while ($true) {
     git push --quiet
     $pushOk = ($LASTEXITCODE -eq 0)
     Pop-Location
-    $state[$logItem.Name] = $size; $state | ConvertTo-Json | Set-Content $statePath -Encoding UTF8
+    $state[$logItem.Name] = $newOffset; $state | ConvertTo-Json | Set-Content $statePath -Encoding UTF8
     $lastUploadedSize = $size
     Write-Host "Uploaded $($newRuns.Count) run(s): $($uploadedIds -join ', ') (push ok: $pushOk, loot entries: $lootCount)"
     $fp = @{ id = ($uploadedIds -join ","); encounters = $allEncounters }
