@@ -598,6 +598,28 @@
                                      "Skydawnstar-Gonson"
                                  ],
                      "path":  "data/inbox/CurrySupersaiyan/0746c52893a96fb5/WoWCombatLog.txt.gz.b64"
+                 },
+                 {
+                     "account":  "CurrySupersaiyan",
+                     "fingerprint":  "22bdb4d59a32bb72",
+                     "encounters":  [
+                                        "Khalith the Dreadspinner"
+                                    ],
+                     "uploadedAt":  "2026-12-24T23:10:04",
+                     "logBytes":  18080280,
+                     "lootEntries":  0,
+                     "zone":  "",
+                     "members":  [
+                                     "Leung-Kaho",
+                                     "Curry-Supersaiyan",
+                                     "Noisaro-Oldeye",
+                                     "Nick-Hk",
+                                     "Crea-Forever",
+                                     "Archuma-Gie",
+                                     "Dying-Sufferer",
+                                     "Skydawnstar-Gonson"
+                                 ],
+                     "path":  "data/inbox/CurrySupersaiyan/22bdb4d59a32bb72/WoWCombatLog.txt.gz.b64"
                  }
              ]
 }
