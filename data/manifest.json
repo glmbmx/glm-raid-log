@@ -478,6 +478,30 @@
                                      "Jerry-Shing"
                                  ],
                      "path":  "data/inbox/CurrySupersaiyan/55a38f4700411a0e/WoWCombatLog.txt.gz.b64"
+                 },
+                 {
+                     "account":  "CurrySupersaiyan",
+                     "fingerprint":  "c3bf8373babb84c1",
+                     "encounters":  [
+                                        "Chillhowl"
+                                    ],
+                     "uploadedAt":  "2026-12-24T22:11:14",
+                     "logBytes":  3202412,
+                     "lootEntries":  0,
+                     "zone":  "",
+                     "members":  [
+                                     "Leung-Kaho",
+                                     "Curry-Supersaiyan",
+                                     "Noisaro-Oldeye",
+                                     "Nick-Hk",
+                                     "Crea-Forever",
+                                     "Curry-Fishball",
+                                     "Archuma-Gie",
+                                     "Derek-San",
+                                     "Dying-Sufferer",
+                                     "Skydawnstar-Gonson"
+                                 ],
+                     "path":  "data/inbox/CurrySupersaiyan/c3bf8373babb84c1/WoWCombatLog.txt.gz.b64"
                  }
              ]
 }
