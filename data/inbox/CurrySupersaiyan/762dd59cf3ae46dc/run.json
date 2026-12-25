@@ -1,0 +1,24 @@
+{
+    "zone":  "",
+    "members":  [
+                    "Leung-Kaho",
+                    "Curry-Supersaiyan",
+                    "Noisaro-Oldeye",
+                    "Nick-Hk",
+                    "Crea-Forever",
+                    "Curry-Fishball",
+                    "Archuma-Gie",
+                    "Derek-San",
+                    "Dying-Sufferer",
+                    "Skydawnstar-Gonson"
+                ],
+    "logBytes":  134959,
+    "lootEntries":  0,
+    "encounters":  [
+                       "Well of Sorrow"
+                   ],
+    "uploadedAt":  "2026-12-25T23:02:28",
+    "fingerprint":  "762dd59cf3ae46dc",
+    "path":  "data/inbox/CurrySupersaiyan/762dd59cf3ae46dc/WoWCombatLog.txt.gz.b64",
+    "account":  "CurrySupersaiyan"
+}
