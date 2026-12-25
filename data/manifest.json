@@ -1019,6 +1019,30 @@
                      "fingerprint":  "f09fb651ef6c8bf9",
                      "path":  "data/inbox/CurrySupersaiyan/f09fb651ef6c8bf9/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "",
+                     "members":  [
+                                     "Leung-Kaho",
+                                     "Curry-Supersaiyan",
+                                     "Noisaro-Oldeye",
+                                     "Nick-Hk",
+                                     "Crea-Forever",
+                                     "Curry-Fishball",
+                                     "Archuma-Gie",
+                                     "Derek-San",
+                                     "Dying-Sufferer",
+                                     "Skydawnstar-Gonson"
+                                 ],
+                     "logBytes":  91282,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Elder Tangleclaw"
+                                    ],
+                     "uploadedAt":  "2026-12-26T00:29:56",
+                     "fingerprint":  "eac65780e973a19e",
+                     "path":  "data/inbox/CurrySupersaiyan/eac65780e973a19e/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
