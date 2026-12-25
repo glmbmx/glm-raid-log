@@ -293,12 +293,27 @@ function bossLine(e){
 /* ---------- Detail view state ---------- */
 let SESSIONS=[],curSess=null,curData=null,curBoss=-1,curSub="analysis",selPlayer=null;
 let ANALYSIS=null;
+let WCL=null,curWcl=null;
 async function loadAnalysis(){
   if(ANALYSIS)return ANALYSIS;
   try{ANALYSIS=await getJSON(location.pathname.replace(/[^/]*$/,"")+"data/analysis.json?t="+Date.now());}
   catch(e){ANALYSIS={};}
   if(!ANALYSIS||typeof ANALYSIS!=="object")ANALYSIS={};
   return ANALYSIS;
+}
+
+async function loadWcl(){
+  if(WCL)return WCL;
+  try{WCL=await getJSON(location.pathname.replace(/[^/]*$/,"")+"data/wcl.json?t="+Date.now());}
+  catch(e){WCL={};}
+  if(!WCL||typeof WCL!=="object")WCL={};
+  return WCL;
+}
+function wclEntryFor(sess,all){
+  for(const r of (sess&&sess.runs)||[]){
+    if(r.fingerprint&&all&&all[r.fingerprint])return all[r.fingerprint];
+  }
+  return null;
 }
 async function renderAnalysis(box){
   box.innerHTML='<p class="muted">載入分析…</p>';
@@ -320,6 +335,144 @@ async function renderAnalysis(box){
     +"</div>";
 }
 let replayTimer=null,replayT=0,replaySpeed=1,replayPlaying=false;
+
+
+/* ---------- Warcraft Logs fallback (empty raw log) ----------
+   data/wcl.json schema:
+   { "<any run fingerprint in session>": {
+       "source":"Warcraft Logs", "url":"https://...",
+       "fights":[{ "boss":"Chillhowl", "kill":true, "pct":0,
+         "durationSec":178,
+         "damage":[{"name":"Leung Kaho","total":133700,"dps":751.0}],
+         "healing":[{"name":"Archuma Gie","total":101800,"hps":572}],
+         "deaths":[{"name":"Nick Hk","time":"1:53","ability":"..."}] }] } }
+   Only used when a wcl entry exists AND parsed log detail is empty. */
+/* WCL-START */
+function logDetailEmpty(data){
+  if(!data||!Array.isArray(data.encs))return true;
+  const totalDmg=Object.values((data.all&&data.all.dmg)||{}).reduce((a,v)=>a+(+v||0),0);
+  if(totalDmg<10000)return true;
+  return data.encs.length>0&&data.encs.every(e=>(e.dur||0)<=2);
+}
+function wclFights(){
+  return (curWcl&&Array.isArray(curWcl.fights))?curWcl.fights.filter(f=>f&&typeof f==="object"):[];
+}
+function wclMode(){return !!curWcl&&logDetailEmpty(curData);}
+function wclSelected(){
+  const fights=wclFights();
+  return curBoss<0?fights:(fights[curBoss]?[fights[curBoss]]:[]);
+}
+function wclRowTotal(row,fight,rateKey){
+  if(row&&+row.total>0)return +row.total;
+  const rate=row?+row[rateKey]:0,dur=fight?+fight.durationSec:0;
+  return (rate>0&&dur>0)?rate*dur:0;
+}
+function wclAgg(fights,key,rateKey){
+  const totals={};let dur=0;
+  for(const f of fights||[]){
+    dur+=Math.max(0,+f.durationSec||0);
+    for(const row of (Array.isArray(f[key])?f[key]:[])){
+      if(!row||!row.name)continue;
+      totals[row.name]=(totals[row.name]||0)+wclRowTotal(row,f,rateKey);
+    }
+  }
+  return {totals,dur};
+}
+function wclResultLabel(f){
+  return f&&f.kill?'<span class="kill">KILL</span>'
+    :'<span class="wipe">WIPE'+(f&&f.pct!=null&&f.pct!==""?" "+esc(f.pct)+"%":"")+"</span>";
+}
+function wclBars(totals,dur,unit,cls){
+  const list=Object.entries(totals||{}).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
+  if(!list.length)return '<p class="muted">冇數據</p>';
+  const max=list[0][1],total=list.reduce((a,[,v])=>a+v,0)||1;
+  return list.map(([k,v])=>`<div class="row">
+    <span class="nm">${esc(k)}</span><span class="bar ${cls||""}"><i style="width:${Math.max(2,v/max*100)}%"></i></span>
+    <span class="vl">${fmt(v)} (${(v/total*100).toFixed(1)}%)${dur?` · ${fmt(v/dur)} ${unit}`:""}</span></div>`).join("");
+}
+function wclSourceNote(){
+  const src=esc((curWcl&&curWcl.source)||"Warcraft Logs");
+  const url=(curWcl&&typeof curWcl.url==="string"&&/^https:\/\//.test(curWcl.url))?curWcl.url:"";
+  return '<p class="muted">數據來源：'+src+'（原始 log 唔喺我哋手，detail 由 '+src+' 擷取）'
+    +(url?' · <a href="'+esc(url)+'" target="_blank" rel="noopener" style="color:var(--accent2)">開 '+src+' report</a>':"")
+    +"</p>";
+}
+function wclTable(fights){
+  const dmg=wclAgg(fights,"damage","dps"),heal=wclAgg(fights,"healing","hps");
+  const deaths={};
+  for(const f of fights)for(const d of (Array.isArray(f.deaths)?f.deaths:[]))
+    if(d&&d.name)deaths[d.name]=(deaths[d.name]||0)+1;
+  const names=[...new Set([...Object.keys(dmg.totals),...Object.keys(heal.totals),...Object.keys(deaths)])]
+    .sort((a,b)=>(dmg.totals[b]||0)-(dmg.totals[a]||0)||(heal.totals[b]||0)-(heal.totals[a]||0));
+  if(!names.length)return '<p class="muted">冇數據</p>';
+  const dur=dmg.dur||heal.dur||0;
+  return '<div class="tblwrap"><table><tr><th>玩家</th><th>Damage</th><th>DPS</th><th>Healing</th><th>HPS</th><th>死</th></tr>'
+    +names.map(n=>`<tr><td>${esc(n)}</td><td>${fmt(dmg.totals[n])}</td><td>${dur?fmt((dmg.totals[n]||0)/dur):"-"}</td>`
+      +`<td>${fmt(heal.totals[n])}</td><td>${dur?fmt((heal.totals[n]||0)/dur):"-"}</td><td>${deaths[n]||0}</td></tr>`).join("")
+    +"</table></div>";
+}
+function renderWclSub(box){
+  const fights=wclFights(),sel=wclSelected();
+  const selLabel=curBoss<0?"全部 Boss":(sel[0]?String(sel[0].boss||"Boss"):"Boss");
+  if(curSub==="replay"){
+    box.innerHTML='<div class="card"><b>冇 raw log，Replay 需要原始 log 先有走位</b>'
+      +'<p class="muted">呢場嘅數據嚟自 Warcraft Logs，冇位置記錄，replay 用唔到。Damage / Healing / 死亡分頁有擷取返嚟嘅數字。</p>'
+      +wclSourceNote()+"</div>";
+    return;
+  }
+  if(!fights.length){
+    box.innerHTML='<div class="card"><b>數據擷取中</b>'
+      +'<p class="muted">呢場原始 log 唔喺我哋手，正由 Warcraft Logs 擷取緊，擷取完會自動出現喺度。</p>'
+      +wclSourceNote()+"</div>";
+    return;
+  }
+  if(curSub==="overview"){
+    const dmg=wclAgg(sel,"damage","dps"),heal=wclAgg(sel,"healing","hps");
+    const totalDmg=Object.values(dmg.totals).reduce((a,v)=>a+v,0);
+    const totalHeal=Object.values(heal.totals).reduce((a,v)=>a+v,0);
+    const dur=dmg.dur||heal.dur||0;
+    const deathCount=sel.reduce((a,f)=>a+(Array.isArray(f.deaths)?f.deaths.length:0),0);
+    const kills=fights.filter(f=>f.kill).length;
+    box.innerHTML=wclSourceNote()
+      +`<div class="stats">
+        <div class="stat"><b>${mmss(dur)}</b><span>戰鬥時間（${esc(selLabel)}）</span></div>
+        <div class="stat"><b>${dur?fmt(totalDmg/dur):"-"}</b><span>全團 DPS</span></div>
+        <div class="stat"><b>${dur?fmt(totalHeal/dur):"-"}</b><span>全團 HPS</span></div>
+        <div class="stat"><b>${deathCount}</b><span>死亡</span></div>
+        <div class="stat"><b>${kills} / ${fights.length}</b><span>Kill / 總場數</span></div>
+      </div>`
+      +'<h3 class="sec">逐場</h3><div class="tblwrap"><table><tr><th>Boss</th><th>結果</th><th>時間</th><th>死亡</th></tr>'
+      +fights.map((f,i)=>`<tr class="clickable" data-wcl-fight="${i}"><td>${esc(f.boss||"Boss")}</td><td>${wclResultLabel(f)}</td>`
+        +`<td>${mmss(Math.max(0,+f.durationSec||0))}</td><td>${Array.isArray(f.deaths)?f.deaths.length:0}</td></tr>`).join("")
+      +"</table></div>"
+      +'<p class="muted">撳逐場嗰行可以切換去嗰場；上面 boss chips 同樣得，「全部」係合計。</p>'
+      +`<div class="grid2"><div><h3 class="sec">Damage 排名（${esc(selLabel)}）</h3>${wclBars(dmg.totals,dur,"dps","")}</div>`
+      +`<div><h3 class="sec">Healing 排名（${esc(selLabel)}）</h3>${wclBars(heal.totals,dur,"hps","heal")}</div></div>`
+      +`<h3 class="sec">逐人表現（${esc(selLabel)}）</h3>${wclTable(sel)}`;
+    box.querySelectorAll("[data-wcl-fight]").forEach(el=>el.addEventListener("click",()=>{
+      curBoss=+el.dataset.wclFight;selPlayer=null;
+      document.querySelectorAll("#bossChips .chip").forEach(c=>
+        c.classList.toggle("active",+c.dataset.boss===curBoss));
+      renderSub();
+    }));
+  }else if(curSub==="damage"){
+    const dmg=wclAgg(sel,"damage","dps");
+    box.innerHTML=wclSourceNote()
+      +`<h3 class="sec">Damage / DPS 排名（${esc(selLabel)}）</h3>${wclBars(dmg.totals,dmg.dur,"dps","")}`;
+  }else if(curSub==="healing"){
+    const heal=wclAgg(sel,"healing","hps");
+    box.innerHTML=wclSourceNote()
+      +`<h3 class="sec">Healing / HPS 排名（${esc(selLabel)}）</h3>${wclBars(heal.totals,heal.dur,"hps","heal")}`;
+  }else if(curSub==="deaths"){
+    const groups=sel.map(f=>({f,deaths:Array.isArray(f.deaths)?f.deaths:[]})).filter(g=>g.deaths.length);
+    box.innerHTML=wclSourceNote()+(groups.length
+      ?groups.map(g=>`<h3 class="sec">${esc(g.f.boss||"Boss")} ${wclResultLabel(g.f)} · ${mmss(Math.max(0,+g.f.durationSec||0))}</h3>`
+        +g.deaths.map(d=>`<div class="card"><b>${esc(d.name||"")}</b> <span class="muted">`
+          +`${d.time?esc(d.time)+" 死亡":"死亡"}${d.ability?" · "+esc(d.ability):""}</span></div>`).join("")).join("")
+      :'<div class="card"><b>0 死亡</b><p class="muted">呢個選擇範圍冇死亡記錄。</p></div>');
+  }
+}
+/* WCL-END */
 
 function mergeEncs(encs){
   const m={dmg:{},heal:{},taken:{},deaths:{},interrupts:{},dispels:{},abilities:{},healAbilities:{},
@@ -391,6 +544,9 @@ function renderSubInner(){
   stopReplay();
   if(curSub==="analysis"){
     renderAnalysis(box);
+    return;
+  }else if(wclMode()){
+    renderWclSub(box);
     return;
   }else if(curSub==="overview"){
     const totalDmg=Object.values(e.dmg).reduce((a,v)=>a+v,0);
@@ -516,12 +672,48 @@ function renderReplay(box){
     ev.target.textContent=replaySpeed+"x";};
 }
 
+function detailShellHTML(){
+  const useWcl=wclMode(),fights=useWcl?wclFights():[];
+  const bossChips=[`<button class="chip active" data-boss="-1">全部</button>`]
+    .concat(useWcl
+      ?fights.map((f,i)=>`<button class="chip" data-boss="${i}">${esc(f.boss||"Boss")} ${mmss(Math.max(0,+f.durationSec||0))} ${wclResultLabel(f)}</button>`)
+      :curData.encs.map((e,i)=>`<button class="chip" data-boss="${i}">${esc(e.name)} ${mmss(e.dur)} ${e.success==="1"?'<span class="kill">KILL</span>':'<span class="wipe">WIPE</span>'}</button>`)).join("");
+  const bossCount=useWcl?fights.length:curData.encs.length;
+  return `
+      <button class="btn" id="backBtn">← 返回 Runs</button>
+      <div class="card"><h3 style="margin:0 0 6px;font-size:20px">${esc(curSess.zone||curSess.encounters[0]||"Dungeon run")}</h3>
+      <div class="muted">${esc(String(curSess.startAt||"").replace("T"," "))} · ${bossCount} 個 boss${useWcl?" · 數據來源："+esc(curWcl.source||"Warcraft Logs"):""}
+      ${curSess.members.size?`<br>隊員：${esc([...curSess.members].join(", "))}`:""}</div>
+      <div class="chips" id="bossChips">${bossChips}</div>
+      <nav class="subtabs" id="subTabs">
+        ${[["analysis","分析"],["overview","總覽"],["damage","Damage"],["healing","Healing"],["deaths","死亡"],["replay","Replay"]]
+          .map(([k,label])=>`<button class="subtab ${k==="analysis"?"active":""}" data-sub="${k}">${label}</button>`).join("")}
+      </nav>
+      <div id="subContent"></div></div>`;
+}
+function bindDetail(){
+  const list=document.getElementById("sessionList"),detail=document.getElementById("detail");
+  document.getElementById("backBtn").onclick=()=>{
+    stopReplay();detail.classList.add("hidden");list.classList.remove("hidden");};
+  document.getElementById("bossChips").addEventListener("click",ev=>{
+    const b=ev.target.closest("[data-boss]");if(!b)return;
+    curBoss=+b.dataset.boss;selPlayer=null;
+    document.querySelectorAll("#bossChips .chip").forEach(c=>c.classList.toggle("active",c===b));
+    renderSub();});
+  document.getElementById("subTabs").addEventListener("click",ev=>{
+    const b=ev.target.closest("[data-sub]");if(!b)return;
+    curSub=b.dataset.sub;
+    document.querySelectorAll("#subTabs .subtab").forEach(c=>c.classList.toggle("active",c===b));
+    renderSub();});
+  renderSub();
+}
 async function openSession(idx){
-  curSess=SESSIONS[idx];curBoss=-1;curSub="analysis";selPlayer=null;stopReplay();
+  curSess=SESSIONS[idx];curBoss=-1;curSub="analysis";selPlayer=null;curWcl=null;stopReplay();
   const list=document.getElementById("sessionList"),detail=document.getElementById("detail");
   list.classList.add("hidden");detail.classList.remove("hidden");
   detail.innerHTML='<p class="muted">解析緊 log…</p>';window.scrollTo(0,0);
   let stage="下載 log";
+  const wclPromise=loadWcl(); // parallel; missing file resolves {} silently
   try{
     let text="";
     for(const r of curSess.runs){
@@ -541,35 +733,21 @@ async function openSession(idx){
     }
     stage="解析 log";
     curData=await parseLog(text);text="";
+    // WCL fallback data (missing file = silently no entry)
+    curWcl=wclEntryFor(curSess,await wclPromise);
     stage="顯示分析";
-    const bossChips=[`<button class="chip active" data-boss="-1">全部</button>`]
-      .concat(curData.encs.map((e,i)=>`<button class="chip" data-boss="${i}">${esc(e.name)} ${mmss(e.dur)} ${e.success==="1"?'<span class="kill">KILL</span>':'<span class="wipe">WIPE</span>'}</button>`)).join("");
-    detail.innerHTML=`
-      <button class="btn" id="backBtn">← 返回 Runs</button>
-      <div class="card"><h3 style="margin:0 0 6px;font-size:20px">${esc(curSess.zone||curSess.encounters[0]||"Dungeon run")}</h3>
-      <div class="muted">${esc(String(curSess.startAt||"").replace("T"," "))} · ${curData.encs.length} 個 boss
-      ${curSess.members.size?`<br>隊員：${esc([...curSess.members].join(", "))}`:""}</div>
-      <div class="chips" id="bossChips">${bossChips}</div>
-      <nav class="subtabs" id="subTabs">
-        ${[["analysis","分析"],["overview","總覽"],["damage","Damage"],["healing","Healing"],["deaths","死亡"],["replay","Replay"]]
-          .map(([k,label])=>`<button class="subtab ${k==="analysis"?"active":""}" data-sub="${k}">${label}</button>`).join("")}
-      </nav>
-      <div id="subContent"></div></div>`;
-    document.getElementById("backBtn").onclick=()=>{
-      stopReplay();detail.classList.add("hidden");list.classList.remove("hidden");};
-    document.getElementById("bossChips").addEventListener("click",ev=>{
-      const b=ev.target.closest("[data-boss]");if(!b)return;
-      curBoss=+b.dataset.boss;selPlayer=null;
-      document.querySelectorAll("#bossChips .chip").forEach(c=>c.classList.toggle("active",c===b));
-      renderSub();});
-    document.getElementById("subTabs").addEventListener("click",ev=>{
-      const b=ev.target.closest("[data-sub]");if(!b)return;
-      curSub=b.dataset.sub;
-      document.querySelectorAll("#subTabs .subtab").forEach(c=>c.classList.toggle("active",c===b));
-      renderSub();});
-    renderSub();
+    detail.innerHTML=detailShellHTML();
+    bindDetail();
   }catch(err){
     stopReplay();
+    // Raw log unreachable but captured WCL data exists: show that instead.
+    try{curWcl=wclEntryFor(curSess,await wclPromise);}catch(e){curWcl=null;}
+    if(curWcl){
+      curData={encs:[],all:{dmg:{}}};
+      detail.innerHTML=detailShellHTML();
+      bindDetail();
+      return;
+    }
     detail.innerHTML=`<button class="btn" id="backBtn2">← 返回 Runs</button>
       <div class="card"><b>開唔到呢場（${esc(stage)}嗰陣出錯）</b>
       <p class="muted">${esc((err&&err.name?err.name+": ":"")+((err&&err.message)||err))}</p>

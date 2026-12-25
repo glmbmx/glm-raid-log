@@ -1,0 +1,1453 @@
+{
+ "c3bf8373babb84c1": {
+  "source": "Warcraft Logs",
+  "url": "https://forever.warcraftlogs.com/reports/PzyVJM1mTfXRF7G4",
+  "fights": [
+   {
+    "boss": "Chillhowl",
+    "kill": false,
+    "pct": 99,
+    "durationSec": 67,
+    "damage": [
+     {
+      "name": "Skydawnstar Gonson",
+      "total": 1018,
+      "dps": 15.2
+     },
+     {
+      "name": "Curry Fishball",
+      "total": 181,
+      "dps": 2.7
+     },
+     {
+      "name": "Curry Supersaiyan",
+      "total": 34,
+      "dps": 0.5
+     }
+    ],
+    "healing": [
+     {
+      "name": "Archuma Gie",
+      "total": 13836,
+      "hps": 206.5
+     },
+     {
+      "name": "Nick Hk",
+      "total": 11598,
+      "hps": 173.1
+     },
+     {
+      "name": "Skydawnstar Gonson",
+      "total": 10298,
+      "hps": 153.7
+     },
+     {
+      "name": "Dying Sufferer",
+      "total": 1997,
+      "hps": 29.8
+     },
+     {
+      "name": "Curry Fishball",
+      "total": 87,
+      "hps": 1.3
+     }
+    ],
+    "deaths": [
+     {
+      "name": "Skydawnstar Gonson",
+      "time": "0:47",
+      "ability": "Rime Slam"
+     },
+     {
+      "name": "Curry Fishball",
+      "time": "0:49",
+      "ability": "Melee"
+     },
+     {
+      "name": "Dying Sufferer",
+      "time": "1:01",
+      "ability": "Melee"
+     },
+     {
+      "name": "Nick Hk",
+      "time": "1:02",
+      "ability": "Stalagmite Upheaval"
+     },
+     {
+      "name": "Curry Supersaiyan",
+      "time": "1:06",
+      "ability": "Melee"
+     }
+    ]
+   },
+   {
+    "boss": "Chillhowl",
+    "kill": false,
+    "pct": 1.3,
+    "durationSec": 216,
+    "damage": [
+     {
+      "name": "Leung Kaho",
+      "total": 143770,
+      "dps": 665.6
+     },
+     {
+      "name": "Noisaro Oldeye",
+      "total": 81907,
+      "dps": 379.2
+     },
+     {
+      "name": "Crea Forever",
+      "total": 73246,
+      "dps": 339.1
+     },
+     {
+      "name": "Curry Supersaiyan",
+      "total": 63677,
+      "dps": 294.8
+     },
+     {
+      "name": "Derek San",
+      "total": 56462,
+      "dps": 261.4
+     },
+     {
+      "name": "Curry Fishball",
+      "total": 44064,
+      "dps": 204.0
+     },
+     {
+      "name": "Skydawnstar Gonson",
+      "total": 37951,
+      "dps": 175.7
+     },
+     {
+      "name": "Dying Sufferer",
+      "total": 24624,
+      "dps": 114.0
+     }
+    ],
+    "healing": [
+     {
+      "name": "Archuma Gie",
+      "total": 87653,
+      "hps": 405.8
+     },
+     {
+      "name": "Nick Hk",
+      "total": 41299,
+      "hps": 191.2
+     },
+     {
+      "name": "Skydawnstar Gonson",
+      "total": 10433,
+      "hps": 48.3
+     },
+     {
+      "name": "Leung Kaho",
+      "total": 7495,
+      "hps": 34.7
+     },
+     {
+      "name": "Dying Sufferer",
+      "total": 6545,
+      "hps": 30.3
+     },
+     {
+      "name": "Crea Forever",
+      "total": 3974,
+      "hps": 18.4
+     },
+     {
+      "name": "Noisaro Oldeye",
+      "total": 3434,
+      "hps": 15.9
+     },
+     {
+      "name": "Curry Fishball",
+      "total": 3326,
+      "hps": 15.4
+     },
+     {
+      "name": "Derek San",
+      "total": 2938,
+      "hps": 13.6
+     },
+     {
+      "name": "Curry Supersaiyan",
+      "total": 1836,
+      "hps": 8.5
+     }
+    ],
+    "deaths": [
+     {
+      "name": "Dying Sufferer",
+      "time": "2:56",
+      "ability": "Rime Slam"
+     },
+     {
+      "name": "Skydawnstar Gonson",
+      "time": "3:01",
+      "ability": "Rime Slam"
+     },
+     {
+      "name": "Derek San",
+      "time": "3:11",
+      "ability": "Melee"
+     },
+     {
+      "name": "Curry Fishball",
+      "time": "3:12",
+      "ability": "Melee"
+     },
+     {
+      "name": "Archuma Gie",
+      "time": "3:14",
+      "ability": "Melee"
+     },
+     {
+      "name": "Nick Hk",
+      "time": "3:17",
+      "ability": "Rime Slam"
+     },
+     {
+      "name": "Leung Kaho",
+      "time": "3:27",
+      "ability": "Stalagmite Upheaval"
+     },
+     {
+      "name": "Crea Forever",
+      "time": "3:31",
+      "ability": "Melee"
+     },
+     {
+      "name": "Noisaro Oldeye",
+      "time": "3:34",
+      "ability": "Melee"
+     },
+     {
+      "name": "Curry Supersaiyan",
+      "time": "3:35",
+      "ability": "Melee"
+     }
+    ]
+   },
+   {
+    "boss": "Chillhowl",
+    "kill": false,
+    "pct": 21,
+    "durationSec": 251,
+    "damage": [
+     {
+      "name": "Leung Kaho",
+      "total": 130997,
+      "dps": 521.9
+     },
+     {
+      "name": "Noisaro Oldeye",
+      "total": 72263,
+      "dps": 287.9
+     },
+     {
+      "name": "Curry Fishball",
+      "total": 59587,
+      "dps": 237.4
+     },
+     {
+      "name": "Curry Supersaiyan",
+      "total": 46234,
+      "dps": 184.2
+     },
+     {
+      "name": "Derek San",
+      "total": 42896,
+      "dps": 170.9
+     },
+     {
+      "name": "Skydawnstar Gonson",
+      "total": 32680,
+      "dps": 130.2
+     },
+     {
+      "name": "Dying Sufferer",
+      "total": 26054,
+      "dps": 103.8
+     },
+     {
+      "name": "Crea Forever",
+      "total": 8735,
+      "dps": 34.8
+     }
+    ],
+    "healing": [
+     {
+      "name": "Archuma Gie",
+      "total": 102232,
+      "hps": 407.3
+     },
+     {
+      "name": "Nick Hk",
+      "total": 65862,
+      "hps": 262.4
+     },
+     {
+      "name": "Dying Sufferer",
+      "total": 11044,
+      "hps": 44.0
+     },
+     {
+      "name": "Curry Fishball",
+      "total": 4920,
+      "hps": 19.6
+     },
+     {
+      "name": "Leung Kaho",
+      "total": 4920,
+      "hps": 19.6
+     },
+     {
+      "name": "Noisaro Oldeye",
+      "total": 3890,
+      "hps": 15.5
+     },
+     {
+      "name": "Curry Supersaiyan",
+      "total": 1531,
+      "hps": 6.1
+     },
+     {
+      "name": "Derek San",
+      "total": 1255,
+      "hps": 5.0
+     }
+    ],
+    "deaths": [
+     {
+      "name": "Skydawnstar Gonson",
+      "time": "0:39",
+      "ability": "Rime Slam"
+     },
+     {
+      "name": "Crea Forever",
+      "time": "2:47",
+      "ability": "Rime Slam"
+     },
+     {
+      "name": "Curry Supersaiyan",
+      "time": "3:36",
+      "ability": "Rime Slam"
+     },
+     {
+      "name": "Curry Fishball",
+      "time": "3:44",
+      "ability": "Rime Slam"
+     },
+     {
+      "name": "Leung Kaho",
+      "time": "3:45",
+      "ability": "Melee"
+     },
+     {
+      "name": "Derek San",
+      "time": "3:45",
+      "ability": "Rime Slam"
+     },
+     {
+      "name": "Archuma Gie",
+      "time": "3:54",
+      "ability": "Melee"
+     },
+     {
+      "name": "Dying Sufferer",
+      "time": "4:01",
+      "ability": "Rime Slam"
+     },
+     {
+      "name": "Nick Hk",
+      "time": "4:05",
+      "ability": "Melee"
+     },
+     {
+      "name": "Noisaro Oldeye",
+      "time": "4:09",
+      "ability": "Melee"
+     }
+    ]
+   },
+   {
+    "boss": "Chillhowl",
+    "kill": true,
+    "pct": 0,
+    "durationSec": 178,
+    "damage": [
+     {
+      "name": "Leung Kaho",
+      "total": 164881,
+      "dps": 926.3
+     },
+     {
+      "name": "Noisaro Oldeye",
+      "total": 95319,
+      "dps": 535.5
+     },
+     {
+      "name": "Crea Forever",
+      "total": 78569,
+      "dps": 441.4
+     },
+     {
+      "name": "Curry Fishball",
+      "total": 62834,
+      "dps": 353.0
+     },
+     {
+      "name": "Curry Supersaiyan",
+      "total": 58562,
+      "dps": 329.0
+     },
+     {
+      "name": "Derek San",
+      "total": 53970,
+      "dps": 303.2
+     },
+     {
+      "name": "Skydawnstar Gonson",
+      "total": 35600,
+      "dps": 200.0
+     },
+     {
+      "name": "Dying Sufferer",
+      "total": 27786,
+      "dps": 156.1
+     },
+     {
+      "name": "Archuma Gie",
+      "total": 2029,
+      "dps": 11.4
+     }
+    ],
+    "healing": [
+     {
+      "name": "Archuma Gie",
+      "total": 101816,
+      "hps": 572.0
+     },
+     {
+      "name": "Nick Hk",
+      "total": 63493,
+      "hps": 356.7
+     },
+     {
+      "name": "Derek San",
+      "total": 5109,
+      "hps": 28.7
+     },
+     {
+      "name": "Leung Kaho",
+      "total": 3774,
+      "hps": 21.2
+     },
+     {
+      "name": "Dying Sufferer",
+      "total": 2670,
+      "hps": 15.0
+     },
+     {
+      "name": "Curry Fishball",
+      "total": 1513,
+      "hps": 8.5
+     },
+     {
+      "name": "Crea Forever",
+      "total": 623,
+      "hps": 3.5
+     }
+    ],
+    "deaths": []
+   },
+   {
+    "boss": "Khalith the Dreadspinner",
+    "kill": false,
+    "pct": 34,
+    "durationSec": 244,
+    "damage": [
+     {
+      "name": "Leung Kaho",
+      "total": 147913,
+      "dps": 606.2
+     },
+     {
+      "name": "Crea Forever",
+      "total": 81813,
+      "dps": 335.3
+     },
+     {
+      "name": "Noisaro Oldeye",
+      "total": 74810,
+      "dps": 306.6
+     },
+     {
+      "name": "Curry Fishball",
+      "total": 74200,
+      "dps": 304.1
+     },
+     {
+      "name": "Derek San",
+      "total": 52021,
+      "dps": 213.2
+     },
+     {
+      "name": "Dying Sufferer",
+      "total": 51630,
+      "dps": 211.6
+     },
+     {
+      "name": "Curry Supersaiyan",
+      "total": 35429,
+      "dps": 145.2
+     }
+    ],
+    "healing": [
+     {
+      "name": "Archuma Gie",
+      "total": 105432,
+      "hps": 432.1
+     },
+     {
+      "name": "Skydawnstar Gonson",
+      "total": 62562,
+      "hps": 256.4
+     },
+     {
+      "name": "Nick Hk",
+      "total": 62098,
+      "hps": 254.5
+     },
+     {
+      "name": "Dying Sufferer",
+      "total": 7832,
+      "hps": 32.1
+     },
+     {
+      "name": "Noisaro Oldeye",
+      "total": 6710,
+      "hps": 27.5
+     },
+     {
+      "name": "Leung Kaho",
+      "total": 5588,
+      "hps": 22.9
+     },
+     {
+      "name": "Crea Forever",
+      "total": 4636,
+      "hps": 19.0
+     },
+     {
+      "name": "Derek San",
+      "total": 1903,
+      "hps": 7.8
+     },
+     {
+      "name": "Curry Fishball",
+      "total": 903,
+      "hps": 3.7
+     }
+    ],
+    "deaths": [
+     {
+      "name": "Skydawnstar Gonson",
+      "time": "1:17",
+      "ability": "Dreadful Pierce"
+     },
+     {
+      "name": "Curry Supersaiyan",
+      "time": "3:02",
+      "ability": "Melee"
+     },
+     {
+      "name": "Dying Sufferer",
+      "time": "3:06",
+      "ability": "Ruinous Blight"
+     },
+     {
+      "name": "Crea Forever",
+      "time": "3:08",
+      "ability": "Melee"
+     },
+     {
+      "name": "Derek San",
+      "time": "3:23",
+      "ability": "Ruinous Blight"
+     },
+     {
+      "name": "Curry Fishball",
+      "time": "3:28",
+      "ability": "Ruinous Blight"
+     },
+     {
+      "name": "Nick Hk",
+      "time": "3:33",
+      "ability": "Ruinous Blight"
+     },
+     {
+      "name": "Archuma Gie",
+      "time": "3:47",
+      "ability": "Ruinous Blight"
+     },
+     {
+      "name": "Noisaro Oldeye",
+      "time": "4:03",
+      "ability": "Ruinous Blight"
+     }
+    ]
+   },
+   {
+    "boss": "Khalith the Dreadspinner",
+    "kill": false,
+    "pct": 16,
+    "durationSec": 308,
+    "damage": [
+     {
+      "name": "Leung Kaho",
+      "total": 174636,
+      "dps": 567.0
+     },
+     {
+      "name": "Crea Forever",
+      "total": 115993,
+      "dps": 376.6
+     },
+     {
+      "name": "Noisaro Oldeye",
+      "total": 81281,
+      "dps": 263.9
+     },
+     {
+      "name": "Curry Fishball",
+      "total": 76538,
+      "dps": 248.5
+     },
+     {
+      "name": "Derek San",
+      "total": 76353,
+      "dps": 247.9
+     },
+     {
+      "name": "Dying Sufferer",
+      "total": 58828,
+      "dps": 191.0
+     },
+     {
+      "name": "Curry Supersaiyan",
+      "total": 58274,
+      "dps": 189.2
+     },
+     {
+      "name": "Archuma Gie",
+      "total": 1355,
+      "dps": 4.4
+     }
+    ],
+    "healing": [
+     {
+      "name": "Archuma Gie",
+      "total": 146392,
+      "hps": 475.3
+     },
+     {
+      "name": "Skydawnstar Gonson",
+      "total": 91137,
+      "hps": 295.9
+     },
+     {
+      "name": "Nick Hk",
+      "total": 75552,
+      "hps": 245.3
+     },
+     {
+      "name": "Dying Sufferer",
+      "total": 8193,
+      "hps": 26.6
+     },
+     {
+      "name": "Derek San",
+      "total": 4528,
+      "hps": 14.7
+     },
+     {
+      "name": "Noisaro Oldeye",
+      "total": 4528,
+      "hps": 14.7
+     },
+     {
+      "name": "Leung Kaho",
+      "total": 4066,
+      "hps": 13.2
+     },
+     {
+      "name": "Curry Fishball",
+      "total": 2556,
+      "hps": 8.3
+     },
+     {
+      "name": "Crea Forever",
+      "total": 2464,
+      "hps": 8.0
+     }
+    ],
+    "deaths": [
+     {
+      "name": "Curry Fishball",
+      "time": "0:12",
+      "ability": "Dreadful Pierce"
+     },
+     {
+      "name": "Dying Sufferer",
+      "time": "4:19",
+      "ability": "Dreadful Pierce"
+     },
+     {
+      "name": "Curry Fishball",
+      "time": "4:20",
+      "ability": "Melee"
+     },
+     {
+      "name": "Crea Forever",
+      "time": "4:28",
+      "ability": "Melee"
+     },
+     {
+      "name": "Archuma Gie",
+      "time": "4:35",
+      "ability": "Dreadful Pierce"
+     },
+     {
+      "name": "Nick Hk",
+      "time": "4:36",
+      "ability": "Ruinous Blight"
+     },
+     {
+      "name": "Skydawnstar Gonson",
+      "time": "4:52",
+      "ability": "Melee"
+     },
+     {
+      "name": "Curry Supersaiyan",
+      "time": "4:58",
+      "ability": "Melee"
+     },
+     {
+      "name": "Noisaro Oldeye",
+      "time": "5:02",
+      "ability": "Ruinous Blight"
+     },
+     {
+      "name": "Leung Kaho",
+      "time": "5:02",
+      "ability": "Ruinous Blight"
+     },
+     {
+      "name": "Derek San",
+      "time": "5:07",
+      "ability": "Melee"
+     }
+    ]
+   },
+   {
+    "boss": "Khalith the Dreadspinner",
+    "kill": false,
+    "pct": 57,
+    "durationSec": 163,
+    "damage": [
+     {
+      "name": "Leung Kaho",
+      "total": 95616,
+      "dps": 586.6
+     },
+     {
+      "name": "Crea Forever",
+      "total": 59723,
+      "dps": 366.4
+     },
+     {
+      "name": "Skydawnstar Gonson",
+      "total": 39870,
+      "dps": 244.6
+     },
+     {
+      "name": "Noisaro Oldeye",
+      "total": 39707,
+      "dps": 243.6
+     },
+     {
+      "name": "Dying Sufferer",
+      "total": 35208,
+      "dps": 216.0
+     },
+     {
+      "name": "Derek San",
+      "total": 30302,
+      "dps": 185.9
+     },
+     {
+      "name": "Curry Supersaiyan",
+      "total": 20685,
+      "dps": 126.9
+     },
+     {
+      "name": "Curry Fishball",
+      "total": 10285,
+      "dps": 63.1
+     }
+    ],
+    "healing": [
+     {
+      "name": "Archuma Gie",
+      "total": 74491,
+      "hps": 457.0
+     },
+     {
+      "name": "Nick Hk",
+      "total": 43602,
+      "hps": 267.5
+     },
+     {
+      "name": "Dying Sufferer",
+      "total": 5607,
+      "hps": 34.4
+     },
+     {
+      "name": "Noisaro Oldeye",
+      "total": 4499,
+      "hps": 27.6
+     },
+     {
+      "name": "Leung Kaho",
+      "total": 3879,
+      "hps": 23.8
+     },
+     {
+      "name": "Crea Forever",
+      "total": 1174,
+      "hps": 7.2
+     },
+     {
+      "name": "Derek San",
+      "total": 913,
+      "hps": 5.6
+     },
+     {
+      "name": "Skydawnstar Gonson",
+      "total": 750,
+      "hps": 4.6
+     },
+     {
+      "name": "Curry Fishball",
+      "total": 130,
+      "hps": 0.8
+     }
+    ],
+    "deaths": [
+     {
+      "name": "Curry Fishball",
+      "time": "0:47",
+      "ability": "Ruinous Blight"
+     },
+     {
+      "name": "Derek San",
+      "time": "2:07",
+      "ability": "Ruinous Blight"
+     },
+     {
+      "name": "Archuma Gie",
+      "time": "2:12",
+      "ability": ""
+     },
+     {
+      "name": "Dying Sufferer",
+      "time": "2:28",
+      "ability": "Dreadful Pierce"
+     },
+     {
+      "name": "Curry Supersaiyan",
+      "time": "2:29",
+      "ability": "Ruinous Blight"
+     },
+     {
+      "name": "Crea Forever",
+      "time": "2:30",
+      "ability": "Ruinous Blight"
+     },
+     {
+      "name": "Nick Hk",
+      "time": "2:34",
+      "ability": "Ruinous Blight"
+     },
+     {
+      "name": "Skydawnstar Gonson",
+      "time": "2:43",
+      "ability": "Melee"
+     }
+    ]
+   },
+   {
+    "boss": "Khalith the Dreadspinner",
+    "kill": false,
+    "pct": 20,
+    "durationSec": 226,
+    "damage": [
+     {
+      "name": "Leung Kaho",
+      "total": 149250,
+      "dps": 660.4
+     },
+     {
+      "name": "Crea Forever",
+      "total": 94332,
+      "dps": 417.4
+     },
+     {
+      "name": "Noisaro Oldeye",
+      "total": 89202,
+      "dps": 394.7
+     },
+     {
+      "name": "Curry Fishball",
+      "total": 78671,
+      "dps": 348.1
+     },
+     {
+      "name": "Curry Supersaiyan",
+      "total": 54963,
+      "dps": 243.2
+     },
+     {
+      "name": "Dying Sufferer",
+      "total": 52635,
+      "dps": 232.9
+     },
+     {
+      "name": "Derek San",
+      "total": 50511,
+      "dps": 223.5
+     },
+     {
+      "name": "Skydawnstar Gonson",
+      "total": 42917,
+      "dps": 189.9
+     },
+     {
+      "name": "Archuma Gie",
+      "total": 1582,
+      "dps": 7.0
+     }
+    ],
+    "healing": [
+     {
+      "name": "Archuma Gie",
+      "total": 110695,
+      "hps": 489.8
+     },
+     {
+      "name": "Skydawnstar Gonson",
+      "total": 80343,
+      "hps": 355.5
+     },
+     {
+      "name": "Nick Hk",
+      "total": 46963,
+      "hps": 207.8
+     },
+     {
+      "name": "Dying Sufferer",
+      "total": 7526,
+      "hps": 33.3
+     },
+     {
+      "name": "Leung Kaho",
+      "total": 5786,
+      "hps": 25.6
+     },
+     {
+      "name": "Noisaro Oldeye",
+      "total": 4610,
+      "hps": 20.4
+     },
+     {
+      "name": "Derek San",
+      "total": 3684,
+      "hps": 16.3
+     },
+     {
+      "name": "Curry Fishball",
+      "total": 1831,
+      "hps": 8.1
+     },
+     {
+      "name": "Crea Forever",
+      "total": 1379,
+      "hps": 6.1
+     },
+     {
+      "name": "Curry Supersaiyan",
+      "total": 1085,
+      "hps": 4.8
+     }
+    ],
+    "deaths": [
+     {
+      "name": "Derek San",
+      "time": "2:54",
+      "ability": "Ruinous Blight"
+     },
+     {
+      "name": "Archuma Gie",
+      "time": "3:21",
+      "ability": ""
+     },
+     {
+      "name": "Dying Sufferer",
+      "time": "3:22",
+      "ability": "Melee"
+     },
+     {
+      "name": "Skydawnstar Gonson",
+      "time": "3:27",
+      "ability": ""
+     },
+     {
+      "name": "Leung Kaho",
+      "time": "3:28",
+      "ability": "Ruinous Blight"
+     },
+     {
+      "name": "Curry Fishball",
+      "time": "3:29",
+      "ability": "Melee"
+     },
+     {
+      "name": "Crea Forever",
+      "time": "3:31",
+      "ability": "Melee"
+     },
+     {
+      "name": "Curry Supersaiyan",
+      "time": "3:31",
+      "ability": "Dreadful Pierce"
+     },
+     {
+      "name": "Nick Hk",
+      "time": "3:45",
+      "ability": "Melee"
+     }
+    ]
+   },
+   {
+    "boss": "Amethrax",
+    "kill": false,
+    "pct": 31,
+    "durationSec": 223,
+    "damage": [
+     {
+      "name": "Leung Kaho",
+      "total": 130410,
+      "dps": 584.8
+     },
+     {
+      "name": "Crea Forever",
+      "total": 91475,
+      "dps": 410.2
+     },
+     {
+      "name": "Curry Fishball",
+      "total": 61771,
+      "dps": 277.0
+     },
+     {
+      "name": "Noisaro Oldeye",
+      "total": 60611,
+      "dps": 271.8
+     },
+     {
+      "name": "Derek San",
+      "total": 58538,
+      "dps": 262.5
+     },
+     {
+      "name": "Dying Sufferer",
+      "total": 55482,
+      "dps": 248.8
+     },
+     {
+      "name": "Curry Supersaiyan",
+      "total": 43507,
+      "dps": 195.1
+     },
+     {
+      "name": "Skydawnstar Gonson",
+      "total": 31153,
+      "dps": 139.7
+     },
+     {
+      "name": "Archuma Gie",
+      "total": 4616,
+      "dps": 20.7
+     }
+    ],
+    "healing": [
+     {
+      "name": "Archuma Gie",
+      "total": 92902,
+      "hps": 416.6
+     },
+     {
+      "name": "Nick Hk",
+      "total": 64224,
+      "hps": 288.0
+     },
+     {
+      "name": "Dying Sufferer",
+      "total": 5151,
+      "hps": 23.1
+     },
+     {
+      "name": "Leung Kaho",
+      "total": 4861,
+      "hps": 21.8
+     },
+     {
+      "name": "Noisaro Oldeye",
+      "total": 3880,
+      "hps": 17.4
+     },
+     {
+      "name": "Crea Forever",
+      "total": 3791,
+      "hps": 17.0
+     },
+     {
+      "name": "Skydawnstar Gonson",
+      "total": 2564,
+      "hps": 11.5
+     },
+     {
+      "name": "Derek San",
+      "total": 1427,
+      "hps": 6.4
+     },
+     {
+      "name": "Curry Supersaiyan",
+      "total": 1427,
+      "hps": 6.4
+     },
+     {
+      "name": "Curry Fishball",
+      "total": 580,
+      "hps": 2.6
+     }
+    ],
+    "deaths": [
+     {
+      "name": "Skydawnstar Gonson",
+      "time": "2:13",
+      "ability": "Unstable Amethyst"
+     },
+     {
+      "name": "Leung Kaho",
+      "time": "3:01",
+      "ability": "Crystal Breaker"
+     },
+     {
+      "name": "Nick Hk",
+      "time": "3:01",
+      "ability": "Crystal Breaker"
+     },
+     {
+      "name": "Archuma Gie",
+      "time": "3:01",
+      "ability": "Crystal Breaker"
+     },
+     {
+      "name": "Crea Forever",
+      "time": "3:10",
+      "ability": "Melee"
+     },
+     {
+      "name": "Curry Fishball",
+      "time": "3:16",
+      "ability": "Melee"
+     },
+     {
+      "name": "Curry Supersaiyan",
+      "time": "3:20",
+      "ability": "Melee"
+     },
+     {
+      "name": "Derek San",
+      "time": "3:22",
+      "ability": "Melee"
+     },
+     {
+      "name": "Dying Sufferer",
+      "time": "3:43",
+      "ability": "Crystal Breaker"
+     }
+    ]
+   },
+   {
+    "boss": "Amethrax",
+    "kill": false,
+    "pct": 50,
+    "durationSec": 169,
+    "damage": [
+     {
+      "name": "Leung Kaho",
+      "total": 100504,
+      "dps": 594.7
+     },
+     {
+      "name": "Crea Forever",
+      "total": 69374,
+      "dps": 410.5
+     },
+     {
+      "name": "Noisaro Oldeye",
+      "total": 49416,
+      "dps": 292.4
+     },
+     {
+      "name": "Dying Sufferer",
+      "total": 43213,
+      "dps": 255.7
+     },
+     {
+      "name": "Derek San",
+      "total": 42487,
+      "dps": 251.4
+     },
+     {
+      "name": "Curry Fishball",
+      "total": 39952,
+      "dps": 236.4
+     },
+     {
+      "name": "Skydawnstar Gonson",
+      "total": 29119,
+      "dps": 172.3
+     },
+     {
+      "name": "Curry Supersaiyan",
+      "total": 15109,
+      "dps": 89.4
+     },
+     {
+      "name": "Archuma Gie",
+      "total": 1234,
+      "dps": 7.3
+     },
+     {
+      "name": "Nick Hk",
+      "total": 135,
+      "dps": 0.8
+     }
+    ],
+    "healing": [
+     {
+      "name": "Archuma Gie",
+      "total": 73921,
+      "hps": 437.4
+     },
+     {
+      "name": "Nick Hk",
+      "total": 42740,
+      "hps": 252.9
+     },
+     {
+      "name": "Skydawnstar Gonson",
+      "total": 14889,
+      "hps": 88.1
+     },
+     {
+      "name": "Dying Sufferer",
+      "total": 2974,
+      "hps": 17.6
+     },
+     {
+      "name": "Leung Kaho",
+      "total": 2518,
+      "hps": 14.9
+     },
+     {
+      "name": "Crea Forever",
+      "total": 2045,
+      "hps": 12.1
+     },
+     {
+      "name": "Curry Fishball",
+      "total": 1386,
+      "hps": 8.2
+     },
+     {
+      "name": "Derek San",
+      "total": 710,
+      "hps": 4.2
+     }
+    ],
+    "deaths": [
+     {
+      "name": "Crea Forever",
+      "time": "1:43",
+      "ability": "Crystal Breaker"
+     },
+     {
+      "name": "Archuma Gie",
+      "time": "1:43",
+      "ability": "Crystal Breaker"
+     },
+     {
+      "name": "Curry Fishball",
+      "time": "1:46",
+      "ability": "Melee"
+     },
+     {
+      "name": "Curry Supersaiyan",
+      "time": "1:56",
+      "ability": "Melee"
+     },
+     {
+      "name": "Nick Hk",
+      "time": "2:00",
+      "ability": "Melee"
+     },
+     {
+      "name": "Derek San",
+      "time": "2:18",
+      "ability": "Melee"
+     },
+     {
+      "name": "Leung Kaho",
+      "time": "2:24",
+      "ability": "Geode Pulse"
+     },
+     {
+      "name": "Dying Sufferer",
+      "time": "2:39",
+      "ability": "Melee"
+     },
+     {
+      "name": "Skydawnstar Gonson",
+      "time": "2:48",
+      "ability": "Melee"
+     }
+    ]
+   },
+   {
+    "boss": "Amethrax",
+    "kill": true,
+    "pct": 0,
+    "durationSec": 228,
+    "damage": [
+     {
+      "name": "Leung Kaho",
+      "total": 160808,
+      "dps": 705.3
+     },
+     {
+      "name": "Noisaro Oldeye",
+      "total": 126517,
+      "dps": 554.9
+     },
+     {
+      "name": "Crea Forever",
+      "total": 89900,
+      "dps": 394.3
+     },
+     {
+      "name": "Derek San",
+      "total": 81077,
+      "dps": 355.6
+     },
+     {
+      "name": "Curry Fishball",
+      "total": 75331,
+      "dps": 330.4
+     },
+     {
+      "name": "Curry Supersaiyan",
+      "total": 71592,
+      "dps": 314.0
+     },
+     {
+      "name": "Skydawnstar Gonson",
+      "total": 39946,
+      "dps": 175.2
+     },
+     {
+      "name": "Dying Sufferer",
+      "total": 37802,
+      "dps": 165.8
+     },
+     {
+      "name": "Archuma Gie",
+      "total": 866,
+      "dps": 3.8
+     }
+    ],
+    "healing": [
+     {
+      "name": "Archuma Gie",
+      "total": 100867,
+      "hps": 442.4
+     },
+     {
+      "name": "Nick Hk",
+      "total": 76654,
+      "hps": 336.2
+     },
+     {
+      "name": "Skydawnstar Gonson",
+      "total": 20087,
+      "hps": 88.1
+     },
+     {
+      "name": "Dying Sufferer",
+      "total": 8117,
+      "hps": 35.6
+     },
+     {
+      "name": "Leung Kaho",
+      "total": 4902,
+      "hps": 21.5
+     },
+     {
+      "name": "Noisaro Oldeye",
+      "total": 3352,
+      "hps": 14.7
+     },
+     {
+      "name": "Crea Forever",
+      "total": 2668,
+      "hps": 11.7
+     },
+     {
+      "name": "Derek San",
+      "total": 1892,
+      "hps": 8.3
+     },
+     {
+      "name": "Curry Fishball",
+      "total": 1573,
+      "hps": 6.9
+     },
+     {
+      "name": "Curry Supersaiyan",
+      "total": 1368,
+      "hps": 6.0
+     }
+    ],
+    "deaths": []
+   }
+  ]
+ }
+}
