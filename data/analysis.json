@@ -295,5 +295,50 @@
     ]
    }
   ]
+ },
+ "62941cdca0152fb7": {
+  "title": "Barrow Deeps 25-12 — Khalith / Well of Sorrow / Elder Tangleclaw 三隻全 kill",
+  "updated": "2026-12-26",
+  "sections": [
+   {
+    "h": "做得好",
+    "items": [
+     "三隻 boss 同一晚全過：Khalith 第 3 pull kill（4:20，零死亡）、Well of Sorrow 第 3 pull kill（4:27）、Elder Tangleclaw 第 9 pull kill（4:36，只死 tank 一個）。尋晚卡住嘅 Khalith 今晚過咗。",
+     "Khalith dispel 分工修好：kill 嗰場 Nick dispel 30 次、Dying 27 次，唔再係尋晚 tank 一人包 20 幾次。Ruinous Blight 仍然佔食傷最大份（187k），但零死亡過關，證明分工就係嗰一刀。",
+     "Potion 用返：Khalith kill 有 4 人用 potion/healthstone，Well kill Curry 用咗 2 次。尋晚全團 0 potion 嘅免費收益今晚攞返。",
+     "Tangleclaw kill 嗰場係全晚最長一 pull（4:36）但只死 Dying 一個（3:54），healer 兩個都生存到尾。之前八次 wipe 有六次 Nick 或 Archuma 喺尾段先死，kill 嗰次守得住 healer 就過到。",
+     "Well of Sorrow kill raid DPS 4,447 係全晚最高，Curry 561 DPS 排第 3，Power Overwhelming 食傷 182k 之下仲打到呢個數，尾段先開始死人（3:38 之後）。"
+    ]
+   },
+   {
+    "h": "要改善",
+    "items": [
+     "Tangleclaw 八次 wipe 全部停喺 boss 約 20-25% 血，死人集中喺 3:00-4:00 尾段，Nick 喺其中五次 wipe 係頭兩個死嘅人之一。尾段 totem 全出嗰陣 healer 生存係成場嘅勝負手：Water bubble（Crushing Waters）困住 healer 要 ranged 即刻打爆，Fire totem 優先殺，唔好俾 Flame Nova 同 Chain Lightning 一齊壓 healer。Kill 嗰場 Flame Nova 食傷 39k、Chain Lightning 46k，唔係冇壓力，係 healer 冇死。",
+     "Khalith 第 2 pull 係災難 pull：27 秒 Leung 同 Fishball 先後死，56 秒全團滅，boss 仲有 96% 血，dispel 零次。呢種 pull 應該早 call wipe reset，唔好浪費 potion 同時間救。",
+     "Khalith 第 1 pull 打到 boss 剩 2.5% 先滅，死人全部喺 4:08 之後 20 秒內連環倒，tank Dying 第一個死。尾段 tank 大招/external 要留俾最後 10%，嗰 20 秒守得住就係 kill。",
+     "Well of Sorrow 頭兩 pull healer/tank 早死：pull 1 Nick 41 秒死、pull 2 尾段 tank 先死跟住連環滅。Power Overwhelming 疊層同 Merciless Flood 之前要清層同預先 top 血，唔好等 flood 先救。",
+     "全晚 15 場 interrupt 記錄係零。Tangleclaw Chain Lightning 食傷每場 27k-82k，如果有可斷嘅 cast 要指定人斷，唔好全團冇人負責。"
+    ]
+   },
+   {
+    "h": "個人（Curry）",
+    "items": [
+     "三個 kill：Khalith 258 DPS 排第 7（utility 全包：Hamstring 22、Thunder Clap 15、切 stance 23 次，同尋晚一樣拉低輸出）、Well 561 DPS 排第 3、Tangleclaw 325 DPS 排第 3。唔使包 utility 嗰兩場即刻上到頭三，差距唔係 gear，係分工。",
+     "Bloodthirst 仍然唔夠密：Well kill 267 秒打 25 下、Tangleclaw kill 276 秒 25 下，平均約 11 秒一下，6 秒 CD 理論可以接近雙倍。Heroic Strike 反而打到 37-40 下，怒氣俾 HS 食晒。優先序 BT 一好就撳，HS 只係怒氣多到瀉先 dump。",
+     "Battle Shout 每場只 cast 1-2 次。就算天賦加長到 2 分鐘，4 分幾鐘嘅 fight 都要補第 3 次，尾段 Execute 之前記得檢查，目標 uptime 95% 以上。",
+     "Khalith 第 2 pull 你成場只 cast 咗 3 下 Sunder，DPS 13。嗰 pull 27 秒已經死兩個 DPS，你好似冇入到戰鬥狀態；開 pull 前確認企位同目標，唔好俾一場災難 pull 連自己嗰份都冇。",
+     "全晚死 8 次／15 場，但三個 kill 入面只死 Well 一次（4:02 尾段）。Tangleclaw 你食傷主要係 Chain Lightning 同 Flame Nova，企位已經唔差，尾段血量低嗰陣早啲用 Healing Potion，唔好留到死。"
+    ]
+   },
+   {
+    "h": "逐 Boss 數字",
+    "items": [
+     "Khalith the Dreadspinner：wipe 2.5%（4:29，raid DPS 2,771）、wipe 96%（0:57 早崩）、kill 4:20（raid DPS 2,958，零死亡）。Kill 頭五：Leung 598、Fishball 459、Noisaro 378、Derek 361、Crea 352；Curry 258。治療 Archuma 458 HPS、Nick 314。Dispel Nick 30、Dying 27。",
+     "Well of Sorrow：wipe 69%（1:44）、wipe 56%（2:15）、kill 4:27（raid DPS 4,447，死 6 個）。Kill 頭五：Leung 1,165、Fishball 565、Curry 561、Crea 491、Noisaro 489。治療 Nick 645 HPS、Archuma 588。食傷 Power Overwhelming 182k、Melee 110k、Merciless Flood 81k。",
+     "Elder Tangleclaw：八次 wipe boss 剩 20-25%（3:26-4:17），第 9 pull kill 4:36（raid DPS 2,994，只死 tank）。Kill 頭五：Leung 828、Fishball 521、Curry 325、Noisaro 312、Crea 285。治療 Nick 396 HPS、Archuma 234。食傷 Melee 102k、Chain Lightning 46k、Flame Nova 39k、Crushing Waters 18k。",
+     "數據嚟自 Curry 本機 rescued raw log（15 場完整記錄），換走之前 uploader bug 嗰 15 段空殼 segment。"
+    ]
+   }
+  ]
  }
 }
