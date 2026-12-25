@@ -21,6 +21,55 @@
 #   3. Run: powershell -ExecutionPolicy Bypass -File GLM-AutoUploader.ps1
 #      First push may pop a GitHub login window; after that it is silent.
 
+# --- Single instance + self-restart on update ---------------------------
+# A running PowerShell keeps the code it started with in memory, so an
+# uploader started before an update keeps uploading with the old logic
+# even after setup pulls new code, and two instances race on the shared
+# state file / repo. Kill any older instance at startup, and restart
+# self when this script file changes on disk.
+$script:ScriptPath = if ($PSCommandPath) { $PSCommandPath } else { Join-Path $PSScriptRoot "GLM-AutoUploader.ps1" }
+$script:ScriptMtimeAtStart = $null
+try { $script:ScriptMtimeAtStart = (Get-Item $script:ScriptPath).LastWriteTime } catch { }
+$script:LastSelfCheck = Get-Date
+
+function Stop-OtherUploaders {
+    try {
+        $others = Get-CimInstance Win32_Process -Filter "Name='powershell.exe' OR Name='pwsh.exe'" |
+            Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -and $_.CommandLine -like "*GLM-AutoUploader.ps1*" }
+        foreach ($proc in @($others)) {
+            Write-Host "Stopping older uploader process $($proc.ProcessId) (single instance)."
+            Stop-Process -Id $proc.ProcessId -Force -ErrorAction SilentlyContinue
+        }
+    } catch {
+        Write-Host "Single-instance check failed (continuing): $($_.Exception.Message)"
+    }
+}
+
+function Test-ScriptUpdated {
+    # Throttled to ~30s. Only restarts when the file is newer than it was
+    # at startup, so the fresh process (which records the new mtime)
+    # does not restart again - no restart loop.
+    if (((Get-Date) - $script:LastSelfCheck).TotalSeconds -lt 30) { return }
+    $script:LastSelfCheck = Get-Date
+    if (-not $script:ScriptMtimeAtStart) { return }
+    try {
+        $mtime = (Get-Item $script:ScriptPath).LastWriteTime
+        if ($mtime -gt $script:ScriptMtimeAtStart) {
+            Write-Host "Uploader script updated on disk ($mtime) - restarting into the new version..."
+            $started = Start-Process powershell.exe -WindowStyle Minimized -PassThru -ArgumentList @(
+                "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "`"$($script:ScriptPath)`"")
+            if ($started) { exit 0 }
+            Write-Host "Restart failed to start a new process; staying on current version."
+            $script:ScriptMtimeAtStart = $mtime
+        }
+    } catch {
+        Write-Host "Self-update check failed (continuing): $($_.Exception.Message)"
+    }
+}
+
+Write-Host "GLM Auto-Uploader v1.3 (ENCOUNTER_END boundary)"
+Stop-OtherUploaders
+
 $ConfigPath = Join-Path $PSScriptRoot "glm-uploader.config.json"
 if (-not (Test-Path $ConfigPath)) {
     Write-Host "Missing glm-uploader.config.json - copy the example and edit it."
@@ -133,6 +182,7 @@ function Sync-Loot {
 $lastSize = -1; $stableSince = $null; $lastUploadedSize = -1
 while ($true) {
     Start-Sleep -Seconds 2
+    Test-ScriptUpdated
     Sync-Loot
     # WoW Forever writes timestamped logs: WoWCombatLog-MMDDYY_HHMMSS.txt
     $logItem = Get-ChildItem $cfg.wowLogsFolder -Filter "WoWCombatLog*.txt" -ErrorAction SilentlyContinue |
