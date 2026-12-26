@@ -691,7 +691,7 @@ function detailShellHTML(){
   const bossCount=useWcl?fights.length:curData.encs.length;
   return `
       <button class="btn" id="backBtn">← 返回 Runs</button>
-      <div class="card"><h3 style="margin:0 0 6px;font-size:20px">${esc(curSess.zone||curSess.encounters[0]||"Dungeon run")}</h3>
+      <div class="card"><h3 style="margin:0 0 6px;font-size:20px">${esc(zoneLabel(curSess))}</h3>
       <div class="muted">${esc(String(curSess.startAt||"").replace("T"," "))} · ${bossCount} 個 boss${useWcl?" · 數據來源："+esc(curWcl.source||"Warcraft Logs"):""}
       ${curSess.members.size?`<br>隊員：${esc([...curSess.members].join(", "))}`:""}</div>
       <div class="chips" id="bossChips">${bossChips}</div>
@@ -769,6 +769,12 @@ async function openSession(idx){
   }
 }
 
+const MH_BOSSES=new Set(["Bandalar, Summit Guardian","Old Gloomlurker","Gharalis the Abyssal","Kathris the Haunted","Ancient of Decay","Time-Lost Battalion","Sylvestris and Stormwraith","Priestess of the Eclipse","The Restoration of Ala'ro"]);
+function zoneLabel(sess){
+  if(sess&&sess.zone)return sess.zone;
+  if(sess&&(sess.encounters||[]).some(e=>MH_BOSSES.has(e)))return "Hyjal Summit (MH)";
+  return (sess&&sess.encounters&&sess.encounters[0])||"Dungeon run";
+}
 /* ---------- Main: manifest + grouping + loot ---------- */
 async function main(){
   let manifest=null;
@@ -803,7 +809,11 @@ async function main(){
   for(const r of runList){
     const last=sessions[sessions.length-1];
     const gap=last?(new Date(r.uploadedAt)-new Date(last.endAt))/60000:9999;
-    if(last&&gap<90&&(!r.zone||!last.zone||r.zone===last.zone)){
+    const members=r.members||[];
+    const overlap=(last&&members.length&&last.members.size)
+      ?members.filter(m=>last.members.has(m)).length/Math.max(members.length,last.members.size):0;
+    const sameZone=!!(r.zone&&last&&last.zone&&r.zone===last.zone);
+    if(last&&gap<90&&(sameZone||overlap>=0.5)&&(!r.zone||!last.zone||r.zone===last.zone)){
       last.runs.push(r);last.endAt=r.uploadedAt;
       last.encounters.push(...(r.encounters||[]));last.loot+=(r.lootEntries||0);
       for(const c of r.contributors)last.contributors.add(c);
@@ -816,7 +826,7 @@ async function main(){
   sessions.reverse();SESSIONS=sessions;
   document.getElementById("sessionList").innerHTML=sessions.length?sessions.map((sess,i)=>
     `<div class="card session" data-session="${i}">
-      <h3>${esc(sess.zone||sess.encounters[0]||"Dungeon run")}</h3>
+      <h3>${esc(zoneLabel(sess))}</h3>
       <div class="muted">${esc(sess.encounters.join(" · "))}<br>
       ${esc(String(sess.startAt||"").replace("T"," "))} · ${sess.encounters.length} 個 boss · 上傳者：${esc([...sess.contributors].join(", "))} · loot ${sess.loot} 件
       ${sess.members.size?`<br>隊員：${esc([...sess.members].join(", "))}`:""}</div>

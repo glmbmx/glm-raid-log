@@ -340,5 +340,65 @@
     ]
    }
   ]
+ },
+ "7ff7f50aa8a3441f": {
+  "title": "Hyjal Summit (MH) 26-12 — 7 boss kill，Restoration of Ala'ro 未過",
+  "updated": "2026-12-27",
+  "sections": [
+   {
+    "h": "數據說明",
+    "items": [
+     "今晚 log 有 22 段 segment：Bandalar 嗰段喺 ENCOUNTER_START 後 1 秒就截斷，嗰場結果 log 冇記錄（22:19 開打，下一段已經係 22:32 Gloomlurker），以下唔估 Bandalar 結果。其餘 21 場完整，冇重疊 double-count。",
+     "Loot 仍然係 0 件記錄，係 capture 問題，唔係冇跌 loot（Curry 今晚明明拎咗 Seed of Eternity）。Loot 分頁唔好當真。",
+     "陣容實際運作同 signup 唔同：Jimothy（394 HPS）同 Nick（323 HPS）先係主力 healer，Archuma 204、Jerry 136，Arleo 係 shadow（298 DPS 之餘奶 107 HPS）。即係 4 healer + shadow，唔係原定 3 healer。"
+    ]
+   },
+   {
+    "h": "做得好",
+    "items": [
+     "一晚 kill 7 隻：Old Gloomlurker、Gharalis、Kathris、Ancient of Decay、Time-Lost Battalion、Sylvestris and Stormwraith、Priestess of the Eclipse。Priestess wipe 7 次（其中 1 次 4 秒 false pull）都堅持到 kill，唔係一 wipe 就散嗰種團。",
+     "Sylvestris 係全晚最好一場：3:48 kill、只死 1 個、raid DPS 8,688 全晚最高，Curry 384 DPS、Battle Shout uptime 87%。呢場證明陣容同分組（sogun MT、gonson OT、Curry Fury）係行得通。",
+     "Kathris Shriek 打斷有做：wipe 嗰場 Shriek cast 8 次斷咗 6 次，kill 嗰場 cast 9 次斷咗 7 次，Km Earth Shock 兩場斷 9 次，Fishball kill 場 Pummel 斷 3 次。Shriek 一成功就係全團 4,075 傷害加打斷施法，斷到就係救命。",
+     "Dispel 分工今晚普遍做得好：全晚 Arleo dispel 74 次、Jimothy 34 次、So 26 次。Ancient of Decay Mycosis 佔食傷 192k，Arleo 一個人 dispel 34 次頂住；Priestess kill 場 Arleo 14 次、So 7 次。",
+     "Consumable 用得足，唔再係 BD 嗰晚 0 potion：boss 戰 potion/healthstone 合共用咗約 99 次，Flask of the Titans 有 Curry、Leung、Gonson、So 四個人開，Mongoose elixir 九個人有飲。叫大家買 flask 補品嗰句 message 有用。"
+    ]
+   },
+   {
+    "h": "要改善",
+    "items": [
+     "死亡太多：21 場 boss 戰合共死約 146 人次，Ericc 死 12 次、Fishball 同 Crea 各 10 次、Curry 同 Hellos 各 9 次。Gharalis 一 pull kill 但死 14 個，Kathris kill 死 17 個——kill 到唔等於打得好，呢種死法去到 Restoration 就過唔到。",
+     "Restoration of Ala'ro 四次 wipe 係今晚真正嘅牆：Druid of the Talon 嘅 Debilitate 一直 channel 喺 Ala'ro 身上（每場 84k-135k 傷害），Ala'ro 血每場都跌到約 1%。最後一 pull 打到 Aelandra 死、Sylandris 剩 3.5%，但 Ala'ro 守唔住。改善方向：Druid of the Talon 一出即刻集火/打斷 Debilitate，指定一個 healer 專門睇 Ala'ro 血，唔好等佢殘先救；Lunar Rage 嗰下全團散開，頭兩 pull 都係 Lunar Rage 一次過掃死 3-4 個。",
+     "Priestess 頭幾 pull 死因好集中：Lunar Mark 疊層 tick 死人（每場食傷 38k-86k 排第一），Curry 喺頭兩 pull 都係俾 Lunar Mark tick 死。Mark 層數高嗰陣要提早叫 healer 集中奶或者自己開保命，唔好等殘血先出聲。Kill 場只死 4 個，證明機制學識咗，係頭幾 pull 交學費交得貴。",
+     "Gharalis Boiling Scream 佔全團食傷 275k，Curry 開打 56 秒就死，Ericc 17 秒就死。呢隻 boss 嘅站位/距離要全團統一，melee 同 ranged 唔好企埋一齊食 scream。",
+     "Healer 分工要寫明邊個主力邊個 flex：今晚 Jimothy、Nick 實際做咗主力 healer，但 signup 寫嘅係 Balance/Elemental。開打前講明邊個奶邊個 DPS，唔好打到一半先發現邊個喺度奶。"
+    ]
+   },
+   {
+    "h": "個人（Curry）",
+    "items": [
+     "全晚 boss 戰合共 215 DPS 排第 14（20 人），kill 場入面：Gloomlurker 384、Kathris 346、Sylvestris 384、Priestess 291，排 11-14 名。輸俾 Leung（全晚 526）、Meme（487）好多，差距主要係死亡同轉 tank，唔係單純 rotation。",
+     "死 9 次係最大問題：Gharalis 開打 56 秒死、Ancient 俾 Spore Explosion + Rotting Breath 一齊打死、Priestess 頭幾 pull 俾 Lunar Mark tick 死。Fury 死咗 DPS 就係零，企位同保命（Death Wish 期間尤其）要排喺輸出之前。",
+     "Bloodthirst 頻率有改善但未夠：Sylvestris 228 秒打 21 下、Priestess kill 209 秒 16 下、Gloomlurker 220 秒 17 下，約 4.6-5.5 次/分鐘，比 24/12 BD 嗰陣約一半 CD 好咗，但 6 秒 CD 上限係 10 次/分鐘，仲有大段距離。Whirlwind 約 2.4 次/分鐘同樣偏疏。",
+     "Battle Shout uptime 有進步：Sylvestris 87%、Priestess kill 85%、Restoration 88-89%，比 BD 嗰陣 61-79% 好；但 Gloomlurker 得 53%、Kathris kill 得 56%，開打前 shout 咗就唔好等甩晒先補，目標全場 95%。",
+     "Heroic Strike queue 保持到（全晚 111 下，佔傷害 6.3%），Execute 127 下尾段做得好。但 Sunder 27 下、Thunder Clap 34 下、切 stance 50 幾次，utility 又開始食 GCD——Battalion 嗰場你直頭轉咗 tank（BT 0 下、Shield Slam 有打），嗰場唔計，但其他場 utility 要分俾 Dying/Mereum 兩個 Ret，唔好自己全包。",
+     "下次目標好具體：唔好早死（頭 1 分鐘唔死）、BT 撳到 6 次/分鐘以上、Battle Shout 全場 95%、utility 交俾 Ret。做到呢四樣，你 DPS 自然上返頭十，唔使換 gear。"
+    ]
+   },
+   {
+    "h": "逐 Boss 數字",
+    "items": [
+     "Bandalar：log 截斷，結果冇記錄。",
+     "Old Gloomlurker：2 次 false pull（2 秒、4 秒）後 kill 3:40，零死亡，raid DPS 6,757。",
+     "Gharalis the Abyssal：1 pull kill 5:34，死 14 個，raid DPS 6,971 / HPS 1,733。",
+     "Kathris the Haunted：wipe 3:53（boss 剩 7%）、kill 4:11，kill 場死 17 個，raid DPS 6,513。",
+     "Ancient of Decay：1 pull kill 3:05，死 5 個，raid DPS 6,586。",
+     "Time-Lost Battalion：1 pull kill 4:08，死 4 個，raid DPS 6,453。",
+     "Sylvestris and Stormwraith：1 pull kill 3:48，死 1 個，raid DPS 8,688（全晚最高）。",
+     "Priestess of the Eclipse（Anara Chillwind）：7 次 wipe（最好一次 boss 剩 14.2%）後 kill 3:29，kill 場死 4 個，raid DPS 5,608 / HPS 1,663。",
+     "The Restoration of Ala'ro：4 次 wipe 未過，最後一 pull 3:56 打死 Aelandra、Sylandris 剩 3.5%，但 Ala'ro 俾 Debilitate 打到約 1% 血。下次主攻呢隻。",
+     "全晚 boss 戰合計：raid DPS 約 5,613、HPS 約 1,375；DPS 頭三 Leung 526、Meme 487、Ericc 453；HPS 頭三 Jimothy 394、Nick 323、Archuma 204。"
+    ]
+   }
+  ]
  }
 }
