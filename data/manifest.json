@@ -1144,6 +1144,39 @@
                      "fingerprint":  "7ff7f50aa8a3441f",
                      "path":  "data/inbox/CurrySupersaiyan/7ff7f50aa8a3441f/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "",
+                     "members":  [
+                                     "Hellos-Udd",
+                                     "Leung-Kaho",
+                                     "Km-Dd",
+                                     "Jimothy-Pointy",
+                                     "Curry-Supersaiyan",
+                                     "Noisaro-Oldeye",
+                                     "Nick-Hk",
+                                     "Crea-Forever",
+                                     "Arleo-Oo",
+                                     "So-Gun",
+                                     "Curry-Fishball",
+                                     "Archuma-Gie",
+                                     "Ericc-Wind",
+                                     "Mereum-Ex",
+                                     "Dying-Sufferer",
+                                     "Skydawnstar-Gonson",
+                                     "Jerry-Shing",
+                                     "Born-Dire",
+                                     "Cetus-Pally"
+                                 ],
+                     "logBytes":  123802,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Old Gloomlurker"
+                                    ],
+                     "uploadedAt":  "2026-12-26T22:33:05",
+                     "fingerprint":  "b861a1a2dcf9edb0",
+                     "path":  "data/inbox/CurrySupersaiyan/b861a1a2dcf9edb0/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
