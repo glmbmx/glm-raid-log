@@ -1787,6 +1787,40 @@
                      "fingerprint":  "250a62a1b7a9e7a0",
                      "path":  "data/inbox/CurrySupersaiyan/250a62a1b7a9e7a0/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "",
+                     "members":  [
+                                     "Hellos-Udd",
+                                     "Leung-Kaho",
+                                     "Km-Dd",
+                                     "Jimothy-Pointy",
+                                     "Curry-Supersaiyan",
+                                     "Noisaro-Oldeye",
+                                     "Nick-Hk",
+                                     "Meme-Mormor",
+                                     "Crea-Forever",
+                                     "Arleo-Oo",
+                                     "So-Gun",
+                                     "Curry-Fishball",
+                                     "Archuma-Gie",
+                                     "Ericc-Wind",
+                                     "Mereum-Ex",
+                                     "Dying-Sufferer",
+                                     "Skydawnstar-Gonson",
+                                     "Jerry-Shing",
+                                     "Born-Dire",
+                                     "Cetus-Pally"
+                                 ],
+                     "logBytes":  1924677,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "The Restoration of Ala\u0027ro"
+                                    ],
+                     "uploadedAt":  "2026-12-27T01:45:13",
+                     "fingerprint":  "08a4fbbec3fbe84c",
+                     "path":  "data/inbox/CurrySupersaiyan/08a4fbbec3fbe84c/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
