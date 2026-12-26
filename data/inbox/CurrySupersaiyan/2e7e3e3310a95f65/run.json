@@ -1,0 +1,19 @@
+{
+    "zone":  "Scholomance",
+    "members":  [
+                    "Hellos-Udd",
+                    "Curry-Supersaiyan",
+                    "Kuroro-Lucilfer",
+                    "Archuma-Gie",
+                    "Derek-San"
+                ],
+    "logBytes":  233952,
+    "lootEntries":  0,
+    "encounters":  [
+                       "Kirtonos"
+                   ],
+    "uploadedAt":  "2026-12-26T15:19:33",
+    "fingerprint":  "2e7e3e3310a95f65",
+    "path":  "data/inbox/CurrySupersaiyan/2e7e3e3310a95f65/WoWCombatLog.txt.gz.b64",
+    "account":  "CurrySupersaiyan"
+}
