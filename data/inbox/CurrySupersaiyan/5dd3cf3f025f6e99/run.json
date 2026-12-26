@@ -1,0 +1,19 @@
+{
+    "zone":  "Scholomance",
+    "members":  [
+                    "Hellos-Udd",
+                    "Curry-Supersaiyan",
+                    "Kuroro-Lucilfer",
+                    "Archuma-Gie",
+                    "Derek-San"
+                ],
+    "logBytes":  263063,
+    "lootEntries":  0,
+    "encounters":  [
+                       "Lady Illucia Barov"
+                   ],
+    "uploadedAt":  "2026-12-26T15:45:29",
+    "fingerprint":  "5dd3cf3f025f6e99",
+    "path":  "data/inbox/CurrySupersaiyan/5dd3cf3f025f6e99/WoWCombatLog.txt.gz.b64",
+    "account":  "CurrySupersaiyan"
+}
