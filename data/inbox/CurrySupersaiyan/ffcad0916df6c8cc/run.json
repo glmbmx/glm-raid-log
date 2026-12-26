@@ -1,0 +1,19 @@
+{
+    "zone":  "Scholomance",
+    "members":  [
+                    "Hellos-Udd",
+                    "Curry-Supersaiyan",
+                    "Kuroro-Lucilfer",
+                    "Archuma-Gie",
+                    "Derek-San"
+                ],
+    "logBytes":  506908,
+    "lootEntries":  0,
+    "encounters":  [
+                       "Lorekeeper Polkelt"
+                   ],
+    "uploadedAt":  "2026-12-26T15:38:46",
+    "fingerprint":  "ffcad0916df6c8cc",
+    "path":  "data/inbox/CurrySupersaiyan/ffcad0916df6c8cc/WoWCombatLog.txt.gz.b64",
+    "account":  "CurrySupersaiyan"
+}
