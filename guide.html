@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lv60 Guide — GLM Guild Hub</title>
+<style>
+:root{--bg:#0d0f14;--panel:#161a22;--panel2:#1c212c;--line:#2a3040;--text:#e8eaf0;--muted:#9aa3b5;--accent:#e0a458;--accent2:#5aa9e6;--red:#e66a6a;--green:#7fc97f}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(1200px 500px at 50% -100px,#1d2436,var(--bg));color:var(--text);margin:0;min-height:100vh}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:26px;margin:0} h1 .glm{color:var(--accent)}
+.sub{color:var(--muted);font-size:13px;margin:4px 0 16px;line-height:1.6}
+.hubnav{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:14px;position:sticky;top:0;background:var(--bg);z-index:20;padding-top:8px;overflow-x:auto}
+.hubnav a{color:var(--muted);font-size:16px;padding:10px 18px;text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.hubnav a.active{color:var(--text);border-bottom-color:var(--accent);font-weight:700}
+.hubnav a:hover{color:var(--text)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px}
+.toc a{color:var(--accent2);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;background:var(--panel2)}
+.toc a:hover{border-color:var(--accent2)}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.card h2{margin:0 0 6px;font-size:21px;color:var(--accent)}
+.card h3{margin:20px 0 8px;font-size:16px}
+.card p,.card li{font-size:14.5px;line-height:1.75}
+.card p{margin:8px 0}
+.card ul,.card ol{margin:8px 0;padding-left:22px}
+.card li{margin:5px 0}
+.muted{color:var(--muted);font-size:13px;line-height:1.65}
+.warn{border-left:3px solid var(--red);padding:8px 12px;background:rgba(230,106,106,.07);border-radius:0 10px 10px 0;margin:12px 0}
+.tip{border-left:3px solid var(--green);padding:8px 12px;background:rgba(127,201,127,.07);border-radius:0 10px 10px 0;margin:12px 0}
+.warn p,.tip p{margin:4px 0}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.55}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+tr:last-child td{border-bottom:none}
+.coord{color:var(--accent2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stepnum{display:inline-block;background:var(--accent);color:#1a1206;font-weight:700;border-radius:999px;min-width:24px;text-align:center;padding:1px 7px;margin-right:6px;font-size:13px}
+footer{margin-top:32px;color:var(--muted);font-size:12px;line-height:1.7}
+a.ext{color:var(--accent2)}
+@media(max-width:640px){.wrap{padding:14px 10px 40px}h1{font-size:21px}.hubnav a{padding:10px 12px;font-size:15px}.card{padding:14px}table{min-width:460px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1><span class="glm">GLM</span> Lv60 Guide</h1></header>
+<p class="sub">Lv60 之後應該做咩 — attunement、Tier 0.5、pre-raid farm、keys、聲望同屬性目標。所有職業適用，Horde 路線。</p>
+<nav class="hubnav">
+  <a href="index.html">首頁</a>
+  <a href="log.html">Raid Log 分析</a>
+  <a href="guide.html" class="active">Lv60 Guide</a>
+</nav>
+<div class="toc">
+  <a href="#checklist">優先次序</a><a href="#onyxia">Onyxia Attunement</a><a href="#t05">Tier 0.5 全鏈</a><a href="#farm">Pre-Raid Farm</a><a href="#keys">Dungeon Keys</a><a href="#rep">聲望</a><a href="#stats">屬性目標</a>
+</div>
+
+<section class="card" id="checklist">
+<h2>Lv60 後優先次序</h2>
+<p>唔使一次過做晒，按呢個次序逐樣清。邊項剔唔到，嗰項就係你下一步。</p>
+<ol>
+<li><b>學齊技能、洗好天賦。</b>去 trainer 買 Lv60 技能 rank，raid spec 唔好用 leveling 天賦入團。有 dual spec 嘅 tank／healer 諗定 off-spec。</li>
+<li><b>開 Onyxia attunement。</b>三個 raid 入面得 Onyxia 要 attunement（Barrow Deeps 10 人、Hyjal Summit 20 人 Lv60 直接入得），但條 chain 要走 LBRS、UBRS 三次同四條野外龍，唔係一晚搞得掂，越早開始越好。詳細步驟睇下面 <a class="ext" href="#onyxia">Onyxia Attunement</a>。</li>
+<li><b>攞齊 dungeon keys。</b>最緊要 Seal of Ascension（入 UBRS，一隊要一個人有）同 Skeleton Key（入 Scholomance）。其餘係捷徑，見 <a class="ext" href="#keys">Dungeon Keys</a>。</li>
+<li><b>每星期 Pix Xizzix。</b>Booty Bay <span class="coord">(28.4, 75.8)</span> 嘅 Pix Xizzix 有 weekly quest（交三隻指定 boss 物品，換 10–100g 嘅 Undermine Satchel），同埋用 Tarnished Undermine Reals 換固定 pre-raid 裝（戒指、披風、飾品等，50–125 Reals 一件）。Reals 係 Lv55+ dungeon boss 每日掉一次，上限 165，滿之前買嘢，唔好浪費。</li>
+<li><b>刷 pre-raid 裝同 Tier 0。</b>UBRS／LBRS、Stratholme、Scholomance、Dire Maul、BRD，加埋 Forever 新 dungeon Blackmaw Hold（Azshara）同 Shaper's Terrace（Un'Goro）。邊度刷咩見 <a class="ext" href="#farm">Pre-Raid Farm</a>。Tier 0 唔好賣／分解，Tier 0.5 要逐件交返上去。</li>
+<li><b>戴 Argent Dawn Commission 刷聲望。</b>Lv50 就可以喺 Bulwark 攞免費 trinket，之後打 Plaguelands／Stratholme／Scholomance 嘅 undead 都戴住。Tier 0.5 最後階段要 Argent Dawn <b>Honored</b> 買 Hallowed Brazier（120g），早啲開始儲，唔好去到最後先發現差聲望。見 <a class="ext" href="#rep">聲望</a>。</li>
+<li><b>Lv58 起做 Tier 0.5 chain。</b>四個階段逐件升級 Tier 0，唔使齊一套先開始；有邊件 Tier 0 就交邊個階段。成條 chain 連材料大約要預 220g 固定費用加材料錢，見 <a class="ext" href="#t05">Tier 0.5 全鏈</a>。</li>
+<li><b>Enchant 同 consumables 執齊。</b>平價 enchant 先（唔好用貴 enchant 落好快換嘅裝），raid 前準備食物、藥水、elixir／flask、磨刀石／wizard oil。Forever 嘅 Windfury Totem 係 <b>raid-wide</b>（唔係 Classic 嘅 party-only），melee 主手照落 sharpening stone，唔會同 Windfury 撞。</li>
+<li><b>儲錢買 100% mount。</b>未有嘅話，呢個通常排喺貴價 crafting／flask 之前。跑 attunement 同 farm 嗰陣，順路做 quest 賺金，唔好專登買貴材料衝專業。</li>
+<li><b>Legacy Points。</b>開 Legacy 面板（Y 鍵）睇下有咩點數同獎勵，Tier 0.5 做完成條 chain 本身都俾 +1 Legacy Point。</li>
+</ol>
+<div class="tip"><p><b>慳錢原則：</b>固定費用（attunement、Tier 0.5 嘅 brazier／flask）遲早要俾，但唔使第一日俾晒。先做唔使錢嘅步驟（刷裝、刷聲望、執材料），錢留返 mount 同 raid consumables。</p></div>
+</section>
+
+<section class="card" id="onyxia">
+<h2>Onyxia Attunement（Horde）</h2>
+<p>入 Onyxia's Lair 每個人都要有 <b>Drakefire Amulet</b> 放喺袋入面（唔使戴，唔好放銀行）。條 chain Lv55 接得，要打 LBRS 一次、UBRS 三次、四條野外精英龍，組 guild 隊一齊做最快。</p>
+<ol>
+<li><span class="stepnum">1</span><b>Warlord's Command</b> — Badlands Kargath 塔頂搵 Warlord Goretooth <span class="coord">(5.8, 47.6)</span> 接 quest。去 <b>LBRS</b> 殺 Highlord Omokk、War Master Voone、Overlord Wyrmthalak，順手執 <b>Important Blackrock Documents</b>（喺 boss 附近地下出，位置唔固定，殺完每個 boss 都望下地下先走）。返 Kargath 交。</li>
+<li><span class="stepnum">2</span><b>Eitrigg's Wisdom → For The Horde!</b> — Orgrimmar Grommash Hold 搵 Eitrigg 聽故仔，再搵 Thrall 接 For The Horde!。去 <b>UBRS</b> 殺 Warchief Rend Blackhand，執佢個頭，返去交 Thrall。交完聽 What the Wind Carries，接 <b>The Champion of the Horde</b>。</li>
+<li><span class="stepnum">3</span><b>搵 Rexxar</b> — Rexxar 喺 Desolace 大路巡邏（Shadowprey Village 一路向 Feralas 方向），沿大路搵。佢俾 <b>The Testament of Rexxar</b>，拎去 Western Plaguelands Sorrow Hill <span class="coord">(50.8, 77.8)</span>（Andorhal 南邊）交 Myranda the Hag。</li>
+<li><span class="stepnum">4</span><b>Oculus Illusions</b> — Myranda 要 <b>20 Black Dragonspawn Eyes</b>，去 UBRS 殺黑龍人（Rookery 嗰邊最多）。每個人要自己 20 隻，多人一齊做要打多幾轉，loot 互相讓。交完攞 <b>Amulet of Draconic Subversion</b>，接 Emberstrife quest。</li>
+<li><span class="stepnum">5</span><b>Emberstrife</b> — Dustwallow Marsh 南邊 Wyrmbog 山洞（入口 <span class="coord">55.0, 84.0</span>）。<b>入洞之前用 Amulet of Draconic Subversion 變身</b>，唔變身 Emberstrife 會打你。洞底 <span class="coord">(56.8, 87.4)</span> 同佢傾，接三個 Test of Skulls。</li>
+<li><span class="stepnum">6</span><b>The Test of Skulls</b> — 先殺三條龍（要組隊），執晒頭骨返去交 Emberstrife，先出到第四條 Axtroz，唔好跳步：
+<ul>
+<li><b>Chronalis</b>：Tanaris，Caverns of Time 門口 <span class="coord">(64.6, 50.6)</span></li>
+<li><b>Scryer</b>：Winterspring Mazthoril 山洞（入口 <span class="coord">59.0, 59.0</span>，佢喺洞底約 <span class="coord">53.6, 55.8</span>，沿路有精英龍人）</li>
+<li><b>Somnus</b>：Swamp of Sorrows 東南邊，Sunken Temple 附近巡邏（約 <span class="coord">80.6, 60.4</span> 附近開始搵）</li>
+<li>交晒三個頭骨，接 <b>Axtroz</b>：Wetlands 東邊 Grim Batol 條路巡邏（約 <span class="coord">83.0, 48.6</span> 附近搵）。殺完執頭骨，返 Emberstrife 交（記得變身先入洞）。</li>
+</ul></li>
+<li><span class="stepnum">7</span><b>Ascension... → Blood of the Black Dragon Champion</b> — Emberstrife 俾 Dull Drakefire Amulet，拎去 Desolace 搵 Rexxar，接最後一步。去 UBRS 殺尾王 <b>General Drakkisath</b>，執 Blood of the Black Dragon Champion，返 Rexxar 交，攞 <b>Drakefire Amulet</b>，完成。</li>
+</ol>
+<div class="warn"><p><b>常見中伏位：</b>未接 quest 之前殺龍／執眼唔計數，動手前 check quest log 有嗰個 quest；Important Blackrock Documents 唔執就走要再打一轉 LBRS；Axtroz 要交晒頭三個頭骨、接咗 quest 先殺先計；個 amulet +15 Fire Resistance，打 Onyxia 戴住佢都得。</p></div>
+<p class="muted">入 UBRS 要隊入面有人有 Seal of Ascension 開門，見下面 Dungeon Keys。順路安排：LBRS 嗰轉同時刷 UBRS key 嘅三粒 gemstone；UBRS 三轉分別係 Rend、20 眼、Drakkisath，唔同進度嘅 guildmate 可以夾埋一齊打。</p>
+</section>
+
+<section class="card" id="t05">
+<h2>Tier 0.5（Dungeon Set 2）全鏈</h2>
+<p>將你套 Tier 0 逐件升級做更強嘅 Tier 0.5，Lv58 接得，Horde 搵 Orgrimmar Grommash Hold 嘅 <b>Mokvar</b>。四個階段，每階段交嗰幾件 Tier 0（交咗就冇，換返升級版），唔使齊一套先開始。有啲職業每階段可以揀 spec 版本（例如 Warrior 分 tank／DPS 版），交嗰陣睇清楚先揀，揀錯好難返轉頭。</p>
+<div class="tblwrap"><table>
+<tr><th>職業</th><th>Tier 0（交）</th><th>Tier 0.5（攞）</th></tr>
+<tr><td>Warrior</td><td>Battlegear of Valor</td><td>Battlegear of Heroism</td></tr>
+<tr><td>Paladin</td><td>Lightforge Armor</td><td>Soulforge Armor</td></tr>
+<tr><td>Hunter</td><td>Beaststalker Armor</td><td>Beastmaster Armor</td></tr>
+<tr><td>Rogue</td><td>Shadowcraft Armor</td><td>Darkmantle Armor</td></tr>
+<tr><td>Priest</td><td>Vestments of the Devout</td><td>Vestments of the Virtuous</td></tr>
+<tr><td>Shaman</td><td>The Elements</td><td>The Five Thunders</td></tr>
+<tr><td>Mage</td><td>Magister's Regalia</td><td>Sorcerer's Regalia</td></tr>
+<tr><td>Warlock</td><td>Dreadmist Raiment</td><td>Deathmist Raiment</td></tr>
+<tr><td>Druid</td><td>Wildheart Raiment</td><td>Feralheart Raiment</td></tr>
+</table></div>
+<h3>Tier 0 邊度出</h3>
+<div class="tblwrap"><table>
+<tr><th>部位</th><th>出處</th><th>階段</th></tr>
+<tr><td>Bracers</td><td>LBRS／Scholomance 雜兵（BoE，可以 AH 買）</td><td>1</td></tr>
+<tr><td>Belt</td><td>LBRS／Stratholme 雜兵（BoE，可以 AH 買）</td><td>2</td></tr>
+<tr><td>Gauntlets</td><td>Ramstein the Gorger，Stratholme 亡靈區</td><td>2</td></tr>
+<tr><td>Boots</td><td>Kirtonos the Herald，Scholomance</td><td>3</td></tr>
+<tr><td>Legs</td><td>Baron Rivendare，Stratholme 亡靈區尾王</td><td>3</td></tr>
+<tr><td>Shoulders</td><td>Warchief Rend Blackhand，UBRS</td><td>3</td></tr>
+<tr><td>Helm</td><td>Darkmaster Gandling，Scholomance 尾王</td><td>4</td></tr>
+<tr><td>Chest</td><td>General Drakkisath，UBRS 尾王</td><td>4</td></tr>
+</table></div>
+<p class="muted">Helm、Chest、Legs 三件係全職業同一隻 boss 出，競爭最大，預咗要刷多幾轉。BoE 嗰三件（bracers／belt／部分 gauntlets）AH 有平就買，唔好為咗佢哋專登刷。</p>
+
+<h3>Stage 1：Bracers</h3>
+<ul>
+<li><b>An Earnest Proposition</b>（Mokvar）：交 Tier 0 bracers + <b>20g</b> + <b>15 Silithus Venom Samples</b>（Silithus 殺蜘蛛／蠍子）。換 Tier 0.5 bracers。</li>
+</ul>
+<h3>Stage 2：Belt + Gloves</h3>
+<ul>
+<li><b>A Supernatural Device</b>：拎住 sealed container 去 Gadgetzan（Tanaris）搵 <b>Mux Manascrambler</b> <span class="coord">(52.4, 27.3)</span>。</li>
+<li><b>The Ectoplasmic Distiller</b>：交 1 Delicate Arcanite Converter、4 Greater Eternal Essence、10 Stonescale Oil、25 Volcanic Ash（Burning Steppes 地下執）、<b>40g</b>。攞到 Ectoplasmic Distiller 同 Goblin Rocket Fuel。</li>
+<li><b>Hunting for Ectoplasm</b>：三種各 12 個 — Scorched（Silithus Southwind Village 嘅 Tortured Druid／Sentinel）、Frozen（Winterspring Lake Kel'Theril 嘅 Anguished／Suffering Highborne）、Stable（Eastern Plaguelands 嘅 banshee／shade）。放低 Distiller，喺佢 20 碼入面殺啱嘅怪先有 ectoplasm；Distiller 燒 1 支 fuel 行 5 分鐘，俾 8 支你，唔夠可以 AH 買或者 Alchemy 整，帶定後備。</li>
+<li><b>A Portable Power Source</b>：Burning Steppes 殺 Magma Lord Bokk（非精英，Pillar of Ash 西邊熔岩一帶）執 Magma Core。</li>
+<li><b>A Shifty Merchant</b>：Winterspring Darkwhisper Gorge 山洞搵 imp <b>Vi'el</b> 買 <b>Fel Elemental Rod（40g）</b>，交返 Mux。</li>
+<li>Mux 俾 <b>Extra-Dimensional Ghost Revealer</b>（之後 Stage 3、4 見 Anthion 同 Bodley 都要用，<b>千祈唔好掉</b>），返 Mokvar 交 Tier 0 belt + gloves，換升級版。</li>
+</ul>
+<h3>Stage 3：Boots + Legs + Shoulders</h3>
+<ul>
+<li><b>In Search of Anthion</b>：Stratholme 正門外（Eastern Plaguelands，約 <span class="coord">26.0, 11.5</span>）用 Ghost Revealer 見 <b>Anthion Harmon</b>。</li>
+<li><b>Dead Man's Plea</b>：Stratholme 亡靈區限時 run — 開閘起計 <b>45 分鐘</b>內殺 Baron Rivendare，救 Ysida Harmon，執 Ysida's Locket 交返 Anthion（Proof of Life）。組隊打，唔好貪清雜兵。</li>
+<li><b>Anthion's Strange Request</b>：交 3 Dark Iron Bar、20 Enchanted Leather、3 Mooncloth、4 Cured Rugged Hide。Mooncloth 同 Cured Rugged Hide 有專業 cooldown，早啲訂／買。攞 Incomplete Banner of Provocation。</li>
+<li><b>Anthion's Old Friend</b>：拎 banner 去 Dire Maul North 圖書館搵 <b>Falrin Treeshaper</b>（隊要有人有 Crescent Key 入 DM North，見 Keys）。</li>
+<li><b>Falrin's Vendetta</b>：25 Ogre Warbeads（Dire Maul 嘅 Gordok ogre 掉）。獎勵揀 Beads of Ogre Might（近戰）或者 Beads of Ogre Mojo（法系），按你 spec 揀。</li>
+<li><b>The Instigator's Enchantment</b>：1 Jeering Spectre's Essence（Dire Maul West 嘅幽靈掉）、4 Dark Rune（Scholomance）、8 Large Brilliant Shard。</li>
+<li><b>The Challenge</b>：BRD Ring of Law（競技場），Grimstone 宣判嗰陣即刻插 Banner of Provocation，殺 Theldren 一隊人，執 Top Piece of Lord Valthalak's Amulet。先殺 healer，佢哋唔食仇恨會打你哋 healer。</li>
+<li><b>Anthion's Parting Words</b>：返 Anthion 交 Top Piece，再返 Mokvar 交 Tier 0 boots + legs + shoulders，換升級版。</li>
+</ul>
+</section>
+
+<h3>Stage 4：Helm + Chest</h3>
+<ul>
+<li><b>Bodley's Unfortunate Fate</b>：Blackrock Mountain 入面 UBRS 入口外面 balcony，用 Ghost Revealer 見 <b>Bodley</b>。成個 Stage 4 跟佢。</li>
+<li><b>Three Kings of Flame</b>，四樣一齊交：
+<ul>
+<li>Incendicite of Incendius — Lord Incendius，BRD</li>
+<li>Ember of Emberseer — Pyroguard Emberseer，UBRS</li>
+<li>Ash of Asharell — Burning Steppes 南邊山洞（約 <span class="coord">74, 66</span>）撳 Forgotten Brazier 召喚 Executor Asharell，62 級精英，組隊打</li>
+<li><b>Hallowed Brazier</b> — Argent Dawn <b>Honored</b> 先買到，<b>120g</b>。Horde 去 Bulwark 搵 Argent Quartermaster Hasana（Light's Hope Chapel 嘅 Miranda Breechlock 都得）</li>
+</ul></li>
+<li><b>Components of Importance</b>：Bodley 隨機俾四個 relic quest 其中一個，交完就去對應副本用 Brazier of Beckoning 召喚 boss，攞 <b>Left Piece of Lord Valthalak's Amulet</b>：
+<div class="tblwrap"><table>
+<tr><th>Relic 點嚟</th><th>召喚邊個</th><th>喺邊召</th></tr>
+<tr><td>Brilliant Sword of Zealotry（EPL 刷 Scarlet Praetorian）</td><td>Jarien &amp; Sothos</td><td>Stratholme 活人區 Balnazzar 房</td></tr>
+<tr><td>Soul Ashes of the Banished（Purgation Isle，Hillsbrad 西南島）</td><td>Kormok</td><td>Scholomance</td></tr>
+<tr><td>Druidical Remains（Silithus Hive'Regal 精英蟲）</td><td>Mor Grayhoof</td><td>LBRS War Master Voone 房</td></tr>
+<tr><td>Starbreeze Village Relic（Winterspring Frostmaul 一帶）</td><td>Isalien</td><td>Dire Maul East</td></tr>
+</table></div></li>
+<li><b>I See Alcaz Island In Your Future...</b>：Dustwallow Marsh 嘅 Alcaz Island 刷 <b>20 Bloodkelp</b>（naga 精英，帶兩三個人）。</li>
+<li><b>More Components of Importance</b>：再抽一個唔同嘅 relic，再召一個 boss 攞 <b>Right Piece</b>。</li>
+<li><b>Final Preparations</b>：交 <b>1 Flask of Supreme Power</b> + <b>40 Blackrock Bracers</b>（LBRS／UBRS 嘅 orc 掉）。Flask 要 Black Lotus，唔平，唔好臨急先買。</li>
+<li><b>Mea Culpa, Lord Valthalak</b>：UBRS The Beast 房用 Brazier of Beckoning 召喚 Lord Valthalak，殺完<b>即刻用 amulet 撳佢屍體</b>叫靈魂出嚟對話先好走。同隊有人做緊呢步嘅，每個人都要撳自己個 amulet，唔撳就要再召過。</li>
+<li>返 Bodley 攞 Brazier of Invocation（之後可以再召嗰啲 boss），再返 Mokvar 交 <b>Tier 0 helm + chest</b>（除低放返入袋先交到），換 Helm + Chest 升級版，成套完成，<b>+1 Legacy Point</b>。</li>
+</ul>
+<div class="warn"><p><b>錢銀預算：</b>固定費用約 220g（Stage 1 20g + Distiller 40g + Fel Elemental Rod 40g + Hallowed Brazier 120g），未計材料（Arcanite Converter、Mooncloth、Dark Iron Bar、Flask of Supreme Power 等）同 BoE 部位。未買 100% mount 嘅，先做唔使錢嘅部分：刷 Tier 0、刷聲望、執 Three Kings 三件 remains、40 Blackrock Bracers、Bloodkelp 全部儲定，brazier 同 flask 最後先買。</p></div>
+<p class="muted">邊啲部位值得做？睇你職業同 spec，唔係每一件都贏晒其他 pre-raid 裝；但 set bonus（2 件 +8 全抗性，之後有 spec 技能 bonus）同埋成條 chain 順路刷到嘅裝，令佢對大多數人嚟講值得做。唔肯定就問 guild 入面同職業嘅人，唔好盲目燒錢。</p>
+</section>
+
+<section class="card" id="farm">
+<h2>Pre-Raid Farm：邊度刷咩</h2>
+<p>原則：唔好漫無目的刷。先定目標（邊件裝、邊個 quest、邊條聲望），再揀副本；一轉盡量同時做幾樣嘢（Tier 0 + quest + 聲望 + Reals）。</p>
+<div class="tblwrap"><table>
+<tr><th>副本</th><th>主要刷咩</th><th>備註</th></tr>
+<tr><td>UBRS（10 人）</td><td>Tier 0 chest（Drakkisath）、shoulders（Rend）、Onyxia chain 三轉、Blackrock Bracers、pre-raid 武器／飾品</td><td>要有人有 Seal of Ascension 開門</td></tr>
+<tr><td>LBRS</td><td>Tier 0 bracers／belt（雜兵 BoE）、UBRS key 三粒 gemstone、Warlord's Command</td><td>gemstone 唔係必掉，預多幾轉</td></tr>
+<tr><td>Stratholme 亡靈區</td><td>Tier 0 legs（Baron）、gauntlets（Ramstein）、Argent Dawn 聲望、45 分鐘限時 run（Tier 0.5 Stage 3）</td><td>Key to the City 開後門快好多</td></tr>
+<tr><td>Stratholme 活人區</td><td>Key to the City（Magistrate Barthilas）、Righteous Orb、Argent Dawn 聲望、Jarien／Sothos 召喚（Tier 0.5）</td><td>同亡靈區夾埋一轉做晒兩邊 quest</td></tr>
+<tr><td>Scholomance</td><td>Tier 0 helm（Gandling）、boots（Kirtonos）、Dark Rune、Argent Dawn 聲望、Kormok 召喚（Tier 0.5）</td><td>要 Skeleton Key 開門</td></tr>
+<tr><td>Dire Maul East</td><td>Crescent Key（Pusillin）、Isalien 召喚（Tier 0.5）、pre-raid 裝</td><td>先打 East 攞 key，先入到 West／North</td></tr>
+<tr><td>Dire Maul West</td><td>Libram of Protection 交任務（圖書館 Lorekeeper Lydros）、Jeering Spectre's Essence、pre-raid 裝</td><td>要 Crescent Key</td></tr>
+<tr><td>Dire Maul North</td><td>Falrin（Tier 0.5 Stage 3）、Ogre Warbeads、Tribute run 獎勵</td><td>要 Crescent Key</td></tr>
+<tr><td>BRD</td><td>The Challenge（Ring of Law）、Incendius（Tier 0.5 Stage 4）、Dark Iron 相關、pre-raid 裝</td><td>Shadowforge Key 開捷徑</td></tr>
+<tr><td>Blackmaw Hold（新，Azshara）</td><td>Forever 新 pre-raid 裝、Timbermaw 聲望、Barrow Deeps 其中一個入口</td><td>唔使 key；入口 contested，組隊去</td></tr>
+<tr><td>Shaper's Terrace（新，Un'Goro）</td><td>Forever 新 pre-raid 裝（高 iLvl 藍裝）</td><td>唔使 key；召喚 boss 要 Un'Goro power crystal，帶定入去</td></tr>
+</table></div>
+<h3>其他裝備來源</h3>
+<ul>
+<li><b>Pix Xizzix Reals 裝</b>：固定部位、唔使睇運氣，邊件最補你短板就換邊件，唔好儲到爆 165 上限。</li>
+<li><b>Crafting</b>：各專業都有 pre-raid 級裝備／附魔材料。買成品之前計清楚材料價，自己 farm 材料通常平好多。</li>
+<li><b>PvP／戰場聲望</b>：Darkspear Raiders（Darkspear Islands 戰場）Honored 有戒指／頸鏈／披風，Exalted 有 epic 肩／手；Arathi Basin 嘅 Defilers 都有腰帶／肩／披風。鍾意 PvP 嘅可以當另一條 gearing 路線。</li>
+<li><b>Quest 獎勵</b>：Mount Hyjal 等 Lv60 區域 quest、職業 quest、dungeon quest 都有唔錯嘅藍裝，順路做埋。</li>
+</ul>
+<div class="tip"><p><b>組隊貼士：</b>喺 guild chat 開團嗰陣講明打邊度、刷咩、要唔要邊件裝，夾到同進度嘅人一齊做 attunement／Tier 0.5 步驟，成團快好多。Loot 規則開打前講清楚。</p></div>
+</section>
+
+<section class="card" id="keys">
+<h2>Dungeon Keys</h2>
+<p>大部份 key 一隊有一個人有就夠開門，但自己有齊就唔使等人。Rogue 開鎖同工程炸藥可以代替部份門。</p>
+<div class="tblwrap"><table>
+<tr><th>Key</th><th>開邊度</th><th>點攞</th></tr>
+<tr><td>Seal of Ascension</td><td>UBRS 大門（必需）</td><td>LBRS 執 Unadorned Seal of Ascension（雜兵掉，AH 都有），搵 LBRS 入面嘅 Vaelan（Scarshield Infiltrator）接 quest；殺 Omokk、Voone、Wyrmthalak 執三粒 gemstone（唔係必掉）；去 Dustwallow Emberstrife 山洞，按 quest 指示用佢嘅火鍛造；返 Vaelan 交。Gemstone 要 5 人 party 刷，raid group 唔計 quest。</td></tr>
+<tr><td>Skeleton Key</td><td>Scholomance 大門（必需）</td><td>Horde 喺 Bulwark（Western Plaguelands 入口）接 chain（Scarlet Diversions 開始），一路做 The Key to Scholomance。條 chain 跨大陸，預一個晚上。</td></tr>
+<tr><td>Crescent Key</td><td>Dire Maul West／North</td><td>Dire Maul East 追打 imp Pusillin，佢掉。先打 East 攞 key。</td></tr>
+<tr><td>Key to the City</td><td>Stratholme 亡靈區後門捷徑</td><td>Stratholme 活人區 Magistrate Barthilas 掉，執一次永久用。</td></tr>
+<tr><td>Shadowforge Key</td><td>BRD 入面啲閘捷徑</td><td>Blackrock Mountain 入面搵幽靈 Franclorn Forgewright 接 Dark Iron Legacy chain。</td></tr>
+</table></div>
+<p class="muted">Blackmaw Hold 同 Shaper's Terrace 唔使 key。Skeleton Key chain 喺 Forever 嘅個別步驟有玩家報告同 Classic 有出入，做嗰陣以 quest log 指示為準，卡住就喺 guild chat 問。</p>
+</section>
+
+<section class="card" id="rep">
+<h2>聲望：邊啲值得刷</h2>
+<div class="tblwrap"><table>
+<tr><th>勢力</th><th>點解要</th><th>點刷</th></tr>
+<tr><td>Argent Dawn</td><td><b>Honored 必需</b>：買 Hallowed Brazier（Tier 0.5 Stage 4）；仲有配方／附魔</td><td>Lv50 喺 Bulwark 攞 Argent Dawn Commission 戴住，打 Plaguelands、Stratholme、Scholomance 嘅 undead；Scourgestone 儲起，殺怪唔再俾聲望先交；Darrowshire 等 Plaguelands quest 都俾唔少</td></tr>
+<tr><td>The Watchers</td><td>Honored 買 Intricate Filigree，做 Brooch of the Wardens 開 Barrow Deeps 最後三隻 boss</td><td>Barrow Deeps 入面刷；trash 俾到 Friendly，之後靠 boss 同 quest 物品</td></tr>
+<tr><td>Darkspear Raiders</td><td>戰場裝：Honored 戒指／頸鏈／披風，Revered 武器，Exalted epic 肩／手</td><td>Darkspear Islands 戰場</td></tr>
+<tr><td>Timbermaw Hold</td><td>Exalted 飾品 Defender of the Timbermaw、專業圖紙；Blackmaw Hold quest 要聲望</td><td>Felwood／Winterspring furbolg 區 quest 同怪；Blackmaw Hold 都俾</td></tr>
+<tr><td>Thorium Brotherhood</td><td>專業圖紙（包括 epic 武器 Nightfall 圖紙，Exalted）；火抗裝相關</td><td>交材料俾 Brotherhood；BRD 相關</td></tr>
+<tr><td>Shen'dralar</td><td>Dire Maul 圖書館附魔／Libram 相關（視職業需要）</td><td>Dire Maul West 圖書館交物品</td></tr>
+</table></div>
+<p class="muted">優先次序：Argent Dawn Honored 係硬性要求，先做；The Watchers 跟 raid 進度自然升；其餘按你職業／專業需要先刷，唔好為刷而刷。</p>
+</section>
+
+<section class="card" id="stats">
+<h2>屬性目標（打 Lv63 raid boss）</h2>
+<p>Forever 嘅 Hit 係統一屬性：近戰、遠程、法術共用，10 Hit Rating = 1%。下面係現時 guide 共識目標，Blizzard 未公佈官方 cap 數字，以遊戲內 character sheet 同實戰 miss 率為準。</p>
+<div class="tblwrap"><table>
+<tr><th>角色</th><th>目標</th><th>之後堆咩</th></tr>
+<tr><td>近戰／Hunter DPS</td><td>Hit 約 <b>8%</b>（技能唔 miss）；Expertise 約 6.5%（企 boss 背後唔俾 dodge）</td><td>Strength／Agility、Crit、Attack Power；武器 DPS 好重要</td></tr>
+<tr><td>法系 DPS</td><td>Hit 約 <b>17%</b>（計埋天賦俾嘅 hit，唔夠就盡量貼近）</td><td>Spell Power、Crit</td></tr>
+<tr><td>Tank</td><td>Defense <b>440</b>（boss 唔出 crit）；Hit 向 8% 靠；唔好為 Defense 犧牲晒血量同仇恨屬性，440 係目標唔係入場券</td><td>Stamina、Hit、Expertise、護甲／迴避</td></tr>
+<tr><td>Healer</td><td>唔使 Hit</td><td>Healing、Intellect、Mana per 5 sec</td></tr>
+</table></div>
+<h3>Onyxia 火抗（Fire Resistance）</h3>
+<ul>
+<li><b>Main Tank</b>：裝備自己湊約 <b>75 FR</b>（未計 raid buff），加 Fire Resistance Totem／Aura +60 同 Mark of the Wild +27，總數約 160。唔使湊到 200+，換走太多 Stamina／Defense／Hit 反而危險。</li>
+<li><b>DPS／Healer</b>：自己約 <b>30 FR</b> 就夠，唔好犧牲 Hit 同主屬性換火抗裝。</li>
+<li>平價來源：Drakefire Amulet +15（打 Onyxia 戴住）、後備披風 + Greater Fire Resistance enchant +15、Lesser Arcanum of Resilience +20（貼後備頭／褲）、Juju Ember +15。</li>
+<li>火抗只係幫你捱 Flame Breath 同 Fireball；企喺 Deep Breath 條路中間，幾多火抗都救唔到，Phase 2 睇佢飛邊邊就離開中線。Greater Fire Protection Potion 留返 Phase 3（fear + lava）先飲。</li>
+</ul>
+<h3>Consumables 基本盤</h3>
+<ul>
+<li>食物 buff、主屬性 elixir、healing／mana potion 係基本；progression 夜先用 flask 同貴價嘢。</li>
+<li>近戰：sharpening stone／weightstone 兩把武器都落（Windfury raid-wide，唔撞）；法系：wizard oil。</li>
+<li>Forever 新嘅 Natural flask 喺 Barrow Deeps／Hyjal 有額外效果，買之前睇 tooltip 啱唔啱你 spec 同嗰晚打邊度。</li>
+<li>修理、彈藥／施法材料、ankh／soul shard 呢啲開團前執齊，唔好要全團等你。</li>
+</ul>
+</section>
+
+<footer>GLM — WoW Forever US PvP Horde。內容 2026-12-26 按 Forever guide／資料庫核對（座標、費用、材料以至少兩個來源對過）；標明未確認嘅地方以遊戲內 quest log／tooltip 為準。發現有錯或者更新，喺 guild chat 講聲，呢頁會跟住改。</footer>
+</div>
+</body>
+</html>
