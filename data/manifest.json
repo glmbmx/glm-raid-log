@@ -864,6 +864,25 @@
                      "fingerprint":  "71afc02d616912e1",
                      "path":  "data/inbox/CurrySupersaiyan/71afc02d616912e1/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Scholomance",
+                     "members":  [
+                                     "Hellos-Udd",
+                                     "Curry-Supersaiyan",
+                                     "Kuroro-Lucilfer",
+                                     "Archuma-Gie",
+                                     "Derek-San"
+                                 ],
+                     "logBytes":  305728,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Instructor Malicia"
+                                    ],
+                     "uploadedAt":  "2026-12-26T15:43:46",
+                     "fingerprint":  "e2d5b154e1ebe661",
+                     "path":  "data/inbox/CurrySupersaiyan/e2d5b154e1ebe661/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
