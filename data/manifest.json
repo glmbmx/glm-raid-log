@@ -1054,6 +1054,25 @@
                      "fingerprint":  "87d5292183317d80",
                      "path":  "data/inbox/CurrySupersaiyan/87d5292183317d80/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Blackrock Spire",
+                     "members":  [
+                                     "Km-Dd",
+                                     "Curry-Supersaiyan",
+                                     "Betta-Yt",
+                                     "Maldini-Immortal",
+                                     "Jerry-Shing"
+                                 ],
+                     "logBytes":  333635,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Halycon"
+                                    ],
+                     "uploadedAt":  "2026-12-26T20:53:10",
+                     "fingerprint":  "68f8b98a75ed806e",
+                     "path":  "data/inbox/CurrySupersaiyan/68f8b98a75ed806e/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
