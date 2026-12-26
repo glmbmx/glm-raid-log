@@ -1035,6 +1035,25 @@
                      "fingerprint":  "72e92519f8136e41",
                      "path":  "data/inbox/CurrySupersaiyan/72e92519f8136e41/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Blackrock Spire",
+                     "members":  [
+                                     "Km-Dd",
+                                     "Curry-Supersaiyan",
+                                     "Betta-Yt",
+                                     "Maldini-Immortal",
+                                     "Jerry-Shing"
+                                 ],
+                     "logBytes":  587907,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Quartermaster Zigris"
+                                    ],
+                     "uploadedAt":  "2026-12-26T20:51:59",
+                     "fingerprint":  "87d5292183317d80",
+                     "path":  "data/inbox/CurrySupersaiyan/87d5292183317d80/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
