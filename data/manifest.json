@@ -1685,6 +1685,40 @@
                      "fingerprint":  "460cb4fc741132c5",
                      "path":  "data/inbox/CurrySupersaiyan/460cb4fc741132c5/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "",
+                     "members":  [
+                                     "Hellos-Udd",
+                                     "Leung-Kaho",
+                                     "Km-Dd",
+                                     "Jimothy-Pointy",
+                                     "Curry-Supersaiyan",
+                                     "Noisaro-Oldeye",
+                                     "Nick-Hk",
+                                     "Meme-Mormor",
+                                     "Crea-Forever",
+                                     "Arleo-Oo",
+                                     "So-Gun",
+                                     "Curry-Fishball",
+                                     "Archuma-Gie",
+                                     "Ericc-Wind",
+                                     "Mereum-Ex",
+                                     "Dying-Sufferer",
+                                     "Skydawnstar-Gonson",
+                                     "Jerry-Shing",
+                                     "Born-Dire",
+                                     "Cetus-Pally"
+                                 ],
+                     "logBytes":  4943739,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Priestess of the Eclipse"
+                                    ],
+                     "uploadedAt":  "2026-12-27T01:12:11",
+                     "fingerprint":  "75622fa5309a3c96",
+                     "path":  "data/inbox/CurrySupersaiyan/75622fa5309a3c96/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
