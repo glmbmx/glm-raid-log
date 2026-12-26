@@ -1111,6 +1111,39 @@
                      "fingerprint":  "4849e9231e684dfc",
                      "path":  "data/inbox/CurrySupersaiyan/4849e9231e684dfc/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "",
+                     "members":  [
+                                     "Hellos-Udd",
+                                     "Leung-Kaho",
+                                     "Km-Dd",
+                                     "Jimothy-Pointy",
+                                     "Curry-Supersaiyan",
+                                     "Noisaro-Oldeye",
+                                     "Nick-Hk",
+                                     "Crea-Forever",
+                                     "Arleo-Oo",
+                                     "So-Gun",
+                                     "Curry-Fishball",
+                                     "Archuma-Gie",
+                                     "Ericc-Wind",
+                                     "Mereum-Ex",
+                                     "Dying-Sufferer",
+                                     "Skydawnstar-Gonson",
+                                     "Jerry-Shing",
+                                     "Born-Dire",
+                                     "Cetus-Pally"
+                                 ],
+                     "logBytes":  128947,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Bandalar, Summit Guardian"
+                                    ],
+                     "uploadedAt":  "2026-12-26T22:24:20",
+                     "fingerprint":  "7ff7f50aa8a3441f",
+                     "path":  "data/inbox/CurrySupersaiyan/7ff7f50aa8a3441f/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
