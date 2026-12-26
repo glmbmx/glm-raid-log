@@ -959,6 +959,25 @@
                      "fingerprint":  "1dc978de9c8e70a7",
                      "path":  "data/inbox/CurrySupersaiyan/1dc978de9c8e70a7/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Blackrock Spire",
+                     "members":  [
+                                     "Km-Dd",
+                                     "Curry-Supersaiyan",
+                                     "Betta-Yt",
+                                     "Maldini-Immortal",
+                                     "Jerry-Shing"
+                                 ],
+                     "logBytes":  417267,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Highlord Omokk"
+                                    ],
+                     "uploadedAt":  "2026-12-26T20:27:45",
+                     "fingerprint":  "c9861f8260391db5",
+                     "path":  "data/inbox/CurrySupersaiyan/c9861f8260391db5/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
