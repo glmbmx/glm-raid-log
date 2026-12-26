@@ -1277,6 +1277,40 @@
                      "fingerprint":  "dc2f0a9a994b66ce",
                      "path":  "data/inbox/CurrySupersaiyan/dc2f0a9a994b66ce/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "",
+                     "members":  [
+                                     "Hellos-Udd",
+                                     "Leung-Kaho",
+                                     "Km-Dd",
+                                     "Jimothy-Pointy",
+                                     "Curry-Supersaiyan",
+                                     "Noisaro-Oldeye",
+                                     "Nick-Hk",
+                                     "Meme-Mormor",
+                                     "Crea-Forever",
+                                     "Arleo-Oo",
+                                     "So-Gun",
+                                     "Curry-Fishball",
+                                     "Archuma-Gie",
+                                     "Ericc-Wind",
+                                     "Mereum-Ex",
+                                     "Dying-Sufferer",
+                                     "Skydawnstar-Gonson",
+                                     "Jerry-Shing",
+                                     "Born-Dire",
+                                     "Cetus-Pally"
+                                 ],
+                     "logBytes":  4627551,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Kathris the Haunted"
+                                    ],
+                     "uploadedAt":  "2026-12-26T23:17:00",
+                     "fingerprint":  "9408b73d78212e34",
+                     "path":  "data/inbox/CurrySupersaiyan/9408b73d78212e34/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
