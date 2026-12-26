@@ -902,6 +902,25 @@
                      "fingerprint":  "5dd3cf3f025f6e99",
                      "path":  "data/inbox/CurrySupersaiyan/5dd3cf3f025f6e99/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Scholomance",
+                     "members":  [
+                                     "Hellos-Udd",
+                                     "Curry-Supersaiyan",
+                                     "Kuroro-Lucilfer",
+                                     "Archuma-Gie",
+                                     "Derek-San"
+                                 ],
+                     "logBytes":  316391,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Lord Alexei Barov"
+                                    ],
+                     "uploadedAt":  "2026-12-26T15:47:28",
+                     "fingerprint":  "4511a53f55083670",
+                     "path":  "data/inbox/CurrySupersaiyan/4511a53f55083670/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
