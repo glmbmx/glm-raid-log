@@ -807,6 +807,25 @@
                      "fingerprint":  "c71a2fefad4eebb0",
                      "path":  "data/inbox/CurrySupersaiyan/c71a2fefad4eebb0/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Scholomance",
+                     "members":  [
+                                     "Hellos-Udd",
+                                     "Curry-Supersaiyan",
+                                     "Kuroro-Lucilfer",
+                                     "Archuma-Gie",
+                                     "Derek-San"
+                                 ],
+                     "logBytes":  402383,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Ras Frostwhisperer"
+                                    ],
+                     "uploadedAt":  "2026-12-26T15:34:24",
+                     "fingerprint":  "580f3aa8fd5d6a72",
+                     "path":  "data/inbox/CurrySupersaiyan/580f3aa8fd5d6a72/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
