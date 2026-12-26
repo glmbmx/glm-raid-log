@@ -1,0 +1,19 @@
+{
+    "zone":  "Scholomance",
+    "members":  [
+                    "Hellos-Udd",
+                    "Curry-Supersaiyan",
+                    "Kuroro-Lucilfer",
+                    "Archuma-Gie",
+                    "Derek-San"
+                ],
+    "logBytes":  308292,
+    "lootEntries":  0,
+    "encounters":  [
+                       "Doctor Theolen Krastinov"
+                   ],
+    "uploadedAt":  "2026-12-26T15:41:01",
+    "fingerprint":  "71afc02d616912e1",
+    "path":  "data/inbox/CurrySupersaiyan/71afc02d616912e1/WoWCombatLog.txt.gz.b64",
+    "account":  "CurrySupersaiyan"
+}
