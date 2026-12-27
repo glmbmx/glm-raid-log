@@ -2161,6 +2161,25 @@
                      "fingerprint":  "c3c8f05a0bf1a22d",
                      "path":  "data/inbox/CurrySupersaiyan/c3c8f05a0bf1a22d/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Scholomance",
+                     "members":  [
+                                     "Prayers-Punk",
+                                     "Curry-Supersaiyan",
+                                     "Yefung-Yefung",
+                                     "Jerry-Shing",
+                                     "Cetus-Pally"
+                                 ],
+                     "logBytes":  539165,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Darkmaster Gandling"
+                                    ],
+                     "uploadedAt":  "2026-12-27T18:08:20",
+                     "fingerprint":  "e647e66a724ff103",
+                     "path":  "data/inbox/CurrySupersaiyan/e647e66a724ff103/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
