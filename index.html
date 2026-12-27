@@ -792,8 +792,8 @@ async function main(){
 
 // Boss -> instance inference: zone is often blank/wrong in uploads, so
 // grouping and titles use the bosses actually fought.
-const BOSS_INSTANCE={};
-function mapBosses(inst,names){for(const n of names)BOSS_INSTANCE[n]=inst;}
+const BOSS_INSTANCE={};const BOSS_ORDER={};
+function mapBosses(inst,names){names.forEach((n,i)=>{BOSS_INSTANCE[n]=inst;BOSS_ORDER[n]=i;});}
 mapBosses("Upper Blackrock Spire",["Pyroguard Emberseer","Warchief Rend Blackhand","The Beast","General Drakkisath","Lord Valthalak","Gyth","Solakar Flamewreath","Jed Runewatcher","Goraluk Anvilcrack"]);
 mapBosses("Blackrock Spire",["Highlord Omokk","Shadow Hunter Vosh'gajin","War Master Voone","Mother Smolderweb","Urok Doomhowl","Quartermaster Zigris","Gizrul the Slavener","Halycon","Overlord Wyrmthalak"]);
 mapBosses("Hyjal Summit",["Bandalar","Bandalar, Summit Guardian","Old Gloomlurker","Gharalis the Abyssal","Kathris the Haunted","Ancient of Decay","Time-Lost Battalion","Sylvestris and Stormwraith","Sylvestris","Stormwraith","Priestess of the Eclipse","The Restoration of Ala'ro","Restoration of Ala'ro","Aelandra","Sylandris","Rage Winterchill","Anetheron","Kaz'rogal","Azgalor","Archimonde"]);
@@ -821,7 +821,16 @@ function inferInstance(encounters){
     // 90 min and even when zone is blank: UBRS then MH same evening
     // must not merge. Unknown bosses never force a split.
     const instClash=!!(last&&rInst&&last.instance&&rInst!==last.instance);
-    if(last&&!instClash&&gap<90&&(!r.zone||!last.zone||r.zone===last.zone||rInst)){
+    // Same instance, but boss order restarted (e.g. Beast again after
+    // Valthalak) with a long gap or mostly new roster = a second run
+    // of the same dungeon, not a continuation. Wipe repeats of the
+    // same boss keep order equal, so they stay in the session.
+    const firstBoss=(r.encounters||[])[0];
+    const firstOrder=BOSS_ORDER[firstBoss];
+    const sessMaxOrder=last?Math.max(-1,...last.encounters.map(e=>BOSS_ORDER[e]??-1)):-1;
+    const rosterOverlap=(last&&r.members&&r.members.length)?r.members.filter(m=>last.members.has(m)).length/r.members.length:1;
+    const restarted=!!(last&&rInst&&rInst===last.instance&&firstOrder!==undefined&&firstOrder<sessMaxOrder&&(gap>30||rosterOverlap<0.5));
+    if(last&&!instClash&&!restarted&&gap<90&&(!r.zone||!last.zone||r.zone===last.zone||rInst)){
       last.runs.push(r);last.endAt=r.uploadedAt;
       last.encounters.push(...(r.encounters||[]));last.loot+=(r.lootEntries||0);
       for(const c of r.contributors)last.contributors.add(c);
