@@ -1,0 +1,24 @@
+{
+    "zone":  "Upper Blackrock Spire",
+    "members":  [
+                    "Hellos-Udd",
+                    "Km-Dd",
+                    "Prayers-Punk",
+                    "Curry-Supersaiyan",
+                    "So-Gun",
+                    "Myfate-Spirit",
+                    "Rebird-Roga",
+                    "Skydawnstar-Gonson",
+                    "Jerry-Shing",
+                    "Cetus-Pally"
+                ],
+    "logBytes":  698015,
+    "lootEntries":  0,
+    "encounters":  [
+                       "Warchief Rend Blackhand"
+                   ],
+    "uploadedAt":  "2026-12-27T15:17:17",
+    "fingerprint":  "44d398f606d5eb47",
+    "path":  "data/inbox/CurrySupersaiyan/44d398f606d5eb47/WoWCombatLog.txt.gz.b64",
+    "account":  "CurrySupersaiyan"
+}
