@@ -2047,6 +2047,25 @@
                      "fingerprint":  "9a851538e9791cb4",
                      "path":  "data/inbox/CurrySupersaiyan/9a851538e9791cb4/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Scholomance",
+                     "members":  [
+                                     "Prayers-Punk",
+                                     "Curry-Supersaiyan",
+                                     "Yefung-Yefung",
+                                     "Jerry-Shing",
+                                     "Cetus-Pally"
+                                 ],
+                     "logBytes":  464824,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Lorekeeper Polkelt"
+                                    ],
+                     "uploadedAt":  "2026-12-27T17:51:44",
+                     "fingerprint":  "62535edeb5eee00f",
+                     "path":  "data/inbox/CurrySupersaiyan/62535edeb5eee00f/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
