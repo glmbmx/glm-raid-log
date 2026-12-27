@@ -2375,6 +2375,30 @@
                      "fingerprint":  "70719949edcf62c3",
                      "path":  "data/inbox/CurrySupersaiyan/70719949edcf62c3/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Blackrock Spire",
+                     "members":  [
+                                     "Leung-Kaho",
+                                     "Km-Dd",
+                                     "Curry-Supersaiyan",
+                                     "Smjwater-Sliverskin",
+                                     "Meme-Mormor",
+                                     "Betta-Yt",
+                                     "Ericc-Wind",
+                                     "Skydawnstar-Gonson",
+                                     "Calvintkc-Warrior",
+                                     "Jerry-Shing"
+                                 ],
+                     "logBytes":  877831,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "The Beast"
+                                    ],
+                     "uploadedAt":  "2026-12-27T23:17:19",
+                     "fingerprint":  "d44101402d944db9",
+                     "path":  "data/inbox/CurrySupersaiyan/d44101402d944db9/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
