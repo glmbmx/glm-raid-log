@@ -2085,6 +2085,25 @@
                      "fingerprint":  "5321828647ce4eaf",
                      "path":  "data/inbox/CurrySupersaiyan/5321828647ce4eaf/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Scholomance",
+                     "members":  [
+                                     "Prayers-Punk",
+                                     "Curry-Supersaiyan",
+                                     "Yefung-Yefung",
+                                     "Jerry-Shing",
+                                     "Cetus-Pally"
+                                 ],
+                     "logBytes":  509489,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Instructor Malicia"
+                                    ],
+                     "uploadedAt":  "2026-12-27T17:58:26",
+                     "fingerprint":  "bec30a8e685b7c07",
+                     "path":  "data/inbox/CurrySupersaiyan/bec30a8e685b7c07/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
