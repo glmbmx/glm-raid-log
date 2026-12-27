@@ -1,0 +1,19 @@
+{
+    "zone":  "Scholomance",
+    "members":  [
+                    "Prayers-Punk",
+                    "Curry-Supersaiyan",
+                    "Yefung-Yefung",
+                    "Jerry-Shing",
+                    "Cetus-Pally"
+                ],
+    "logBytes":  935305,
+    "lootEntries":  0,
+    "encounters":  [
+                       "Kormok"
+                   ],
+    "uploadedAt":  "2026-12-27T18:14:06",
+    "fingerprint":  "f74522047dec2dd4",
+    "path":  "data/inbox/CurrySupersaiyan/f74522047dec2dd4/WoWCombatLog.txt.gz.b64",
+    "account":  "CurrySupersaiyan"
+}
