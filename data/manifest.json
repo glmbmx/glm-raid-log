@@ -2104,6 +2104,25 @@
                      "fingerprint":  "bec30a8e685b7c07",
                      "path":  "data/inbox/CurrySupersaiyan/bec30a8e685b7c07/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Scholomance",
+                     "members":  [
+                                     "Prayers-Punk",
+                                     "Curry-Supersaiyan",
+                                     "Yefung-Yefung",
+                                     "Jerry-Shing",
+                                     "Cetus-Pally"
+                                 ],
+                     "logBytes":  411061,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Lady Illucia Barov"
+                                    ],
+                     "uploadedAt":  "2026-12-27T18:01:13",
+                     "fingerprint":  "92f371874f64ca47",
+                     "path":  "data/inbox/CurrySupersaiyan/92f371874f64ca47/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
