@@ -2066,6 +2066,25 @@
                      "fingerprint":  "62535edeb5eee00f",
                      "path":  "data/inbox/CurrySupersaiyan/62535edeb5eee00f/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Scholomance",
+                     "members":  [
+                                     "Prayers-Punk",
+                                     "Curry-Supersaiyan",
+                                     "Yefung-Yefung",
+                                     "Jerry-Shing",
+                                     "Cetus-Pally"
+                                 ],
+                     "logBytes":  393267,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Doctor Theolen Krastinov"
+                                    ],
+                     "uploadedAt":  "2026-12-27T17:54:28",
+                     "fingerprint":  "5321828647ce4eaf",
+                     "path":  "data/inbox/CurrySupersaiyan/5321828647ce4eaf/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
