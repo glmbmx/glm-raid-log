@@ -1990,6 +1990,25 @@
                      "fingerprint":  "092c6c88ea4159f1",
                      "path":  "data/inbox/CurrySupersaiyan/092c6c88ea4159f1/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Scholomance",
+                     "members":  [
+                                     "Prayers-Punk",
+                                     "Curry-Supersaiyan",
+                                     "Yefung-Yefung",
+                                     "Jerry-Shing",
+                                     "Cetus-Pally"
+                                 ],
+                     "logBytes":  491580,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Rattlegore"
+                                    ],
+                     "uploadedAt":  "2026-12-27T17:33:21",
+                     "fingerprint":  "e533a2271483142e",
+                     "path":  "data/inbox/CurrySupersaiyan/e533a2271483142e/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
