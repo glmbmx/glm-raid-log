@@ -406,6 +406,31 @@
      "The Restoration of Ala'ro：4 次 wipe 未過，最後一 pull 3:56 打死 Aelandra、Sylandris 剩 3.5%，但 Ala'ro 俾 Debilitate 打到約 1% 血。下次主攻呢隻。",
      "全晚 boss 戰合計：raid DPS 約 5,613、HPS 約 1,375；DPS 頭三 Leung 526、Meme 487、Ericc 453；HPS 頭三 Jimothy 394、Nick 323、Archuma 204。"
     ]
+   },
+   {
+    "h": "逐人分析",
+    "items": [
+     "So-Gun（MT）：Kill 食傷 329 DTPS 佔全團 19.3%，死 1 次，dispel 11 次，消耗品 8 次。最穩嘅 tank，坦之餘仲做支援。改善：冇明顯短板，保持。",
+     "Skydawnstar-Gonson（OT）：Kill 154 DTPS 死 1 次正常，但全晚死 8 次，wipe 場承傷急升。改善：亂戰時要 external 支援，唔好俾 adds 圍死。",
+     "Nick-Hk（Healer）：Kill 398 HPS 第一，overheal 只 17%，Chain Heal 佔 60%，效率最高。改善：全晚零藥水零 Healthstone，長場要帶齊消耗品。",
+     "Jimothy-Pointy（Healer）：Kill 374 HPS、全晚 394 HPS，dispel 34 次 healer 最多。改善：overheal 36% 偏高，HoT 覆蓋減少浪費。",
+     "Archuma-Gie（Healer）：234 HPS，Power Word: Shield 307 次、Penance 220 次，盾同救場價值唔可以用 HPS 排名衡量。改善：dispel 全晚 17 次可以再主動啲分擔 Arleo。",
+     "Jerry-Shing（Healer）：177 HPS 第四 healer，Priestess wipe 兩次早死令治療斷層，kill 場治療量接近 Archuma。改善：企位同保命優先，唔係輸出問題。",
+     "Leung-Kaho（DPS）：603 Kill DPS 第一，Hemorrhage 約每 4.5 秒一下，消耗品用 17 次最多。改善：kill 死 3 次，衝位收少少就完美。",
+     "Born-Dire（DPS）：582 DPS 第二，filler 密度高，dispel 7 次。改善：保持，冇明顯短板。",
+     "Km-Dd（DPS）：558 DPS，boss interrupt 9 次全團第一，Kathris Shriek 主要靠佢。改善：Earth Shock 成功率，cast 過百次成功斷 9 次，時機再準。",
+     "Meme-Mormor（DPS）：542 DPS，DoT 三件套佔 80%。改善：缺席 Gloomlurker kill；Life Tap 60 次、Shadow Bolt 只 43 次，filler 加返。",
+     "Ericc-Wind（DPS）：540 DPS，kill 真死 2 次（假死唔計），第一個死 0 次，頭三 DPS 兼生存合格。改善：零消耗品，帶返藥水 Healthstone。",
+     "Cetus-Pally（DPS）：522 DPS，paladin DPS 第一，Holy Shock 同 Judgement 密度高。改善：保持穩定輸出。",
+     "Noisaro-Oldeye（DPS）：462 DPS，kill 真死 1 次，生存好。改善：同 Ericc 嘅 DPS 差距主要係輸出節奏，Auto Shot 次數可以再密。",
+     "Mereum-Ex（DPS）：447 DPS，dispel 有幫手。改善：2 次第一個死，開場企位留意。",
+     "Arleo-Oo（DPS/支援）：405 DPS + 78 HPS，dispel 53 次（kill）佔全團大半，wipe 場仲 off-heal。價值唔可以只睇 DPS。改善：要第二 dispel 負責人分擔，佢一死就斷層。",
+     "Crea-Forever（DPS）：403 DPS，火法 rotation 同 Hellos 接近，dispel 4 次。改善：kill 死 3 次、2 次第一個死，企位。",
+     "Hellos-Udd（DPS）：384 DPS，kill 死 4 次，零消耗品。改善：生存同藥水，rotation 本身冇問題。",
+     "Dying-Sufferer（DPS）：356 DPS，kill 只死 1 次生存最好，dispel 13 次（全晚）。改善：輸出再推高就係全能型。",
+     "Curry-Fishball（DPS）：344 DPS，BT 約每 11.3 秒一下係 warrior 基準，boss interrupt 3 次。改善：DTPS 係 DPS 最高、死 10 次，melee 企位食傷太多，靠 Healthstone 撐。",
+     "Curry-Supersaiyan（DPS/OT）：250 DPS 受兩場拉低（Gharalis 早死、Time-Lost OT 坦 adds），正常 Fury 場 327 vs Fishball 335 接近打平。改善：每下傷害（AP/gear）、Flurry uptime 37% vs 62%、企位 dodge 45 vs 16 要企得再後，Battle Shout 要有人分擔。"
+    ]
    }
   ]
  }
