@@ -682,7 +682,7 @@ function detailShellHTML(){
   const bossCount=useWcl?fights.length:curData.encs.length;
   return `
       <button class="btn" id="backBtn">← 返回 Runs</button>
-      <div class="card"><h3 style="margin:0 0 6px;font-size:20px">${esc(curSess.zone||curSess.encounters[0]||"Dungeon run")}</h3>
+      <div class="card"><h3 style="margin:0 0 6px;font-size:20px">${esc(curSess.instance||curSess.zone||curSess.encounters[0]||"Dungeon run")}</h3>
       <div class="muted">${esc(String(curSess.startAt||"").replace("T"," "))} · ${bossCount} 個 boss${useWcl?" · 數據來源："+esc(curWcl.source||"Warcraft Logs"):""}
       ${curSess.members.size?`<br>隊員：${esc([...curSess.members].join(", "))}`:""}</div>
       <div class="chips" id="bossChips">${bossChips}</div>
@@ -789,25 +789,54 @@ async function main(){
       if((meta.logBytes||0)>(run.logBytes||0))Object.assign(run,meta,{contributors:run.contributors});
     }catch(e){}
   }
+
+// Boss -> instance inference: zone is often blank/wrong in uploads, so
+// grouping and titles use the bosses actually fought.
+const BOSS_INSTANCE={};
+function mapBosses(inst,names){for(const n of names)BOSS_INSTANCE[n]=inst;}
+mapBosses("Upper Blackrock Spire",["Pyroguard Emberseer","Warchief Rend Blackhand","The Beast","General Drakkisath","Lord Valthalak","Gyth","Solakar Flamewreath","Jed Runewatcher","Goraluk Anvilcrack"]);
+mapBosses("Blackrock Spire",["Highlord Omokk","Shadow Hunter Vosh'gajin","War Master Voone","Mother Smolderweb","Urok Doomhowl","Quartermaster Zigris","Gizrul the Slavener","Halycon","Overlord Wyrmthalak"]);
+mapBosses("Hyjal Summit",["Bandalar","Old Gloomlurker","Gharalis the Abyssal","Kathris the Haunted","Ancient of Decay","Time-Lost Battalion","Sylvestris and Stormwraith","Sylvestris","Stormwraith","Priestess of the Eclipse","The Restoration of Ala'ro","Restoration of Ala'ro","Aelandra","Sylandris","Rage Winterchill","Anetheron","Kaz'rogal","Azgalor","Archimonde"]);
+mapBosses("Barrow Deeps",["Chillhowl","Khalith the Dreadspinner","Amethrax","Elder Tangleclaw","Well of Sorrow"]);
+mapBosses("Scholomance",["Kirtonos the Herald","Jandice Barov","Rattlegore","Marduk Blackpool","Vectus","Ras Frostwhisper","Instructor Malicia","Doctor Theolen Krastinov","Lorekeeper Polkelt","The Ravenian","Lord Alexei Barov","Lady Illucia Barov","Darkmaster Gandling"]);
+mapBosses("Stratholme",["Baron Rivendare","Magistrate Barthilas","Nerub'enkan","Maleki the Pallid","Ramstein the Gorger","Baroness Anastari","Black Guard Swordsmith","Timmy the Cruel","Cannon Master Willey","Archivist Galford","Balnazzar","Grand Crusader Dathrohan","Hearthsinger Forresten","The Unforgiven","Postmaster Malown","Fras Siabi","Skul","Stonespine"]);
+mapBosses("Dire Maul",["Illyanna Ravenoak","Immol'thar","Prince Tortheldrin","Zevrim Thornhoof","Hydrospawn","Lethtendris","Pimgib","Alzzin the Wildshaper","Isalien","Tsu'zee","King Gordok","Captain Kromcrush","Cho'Rush the Observer","Guard Mol'dar","Guard Fengus","Guard Slip'kik","Stomper Kreeg","Lethendris"]);
+mapBosses("Blackrock Depths",["Ring of Law","The Seven","Emperor Dagran Thaurissan","General Angerforge","Ambassador Flamelash","Golem Lord Argelmach","High Interrogator Gerstahn","Lord Incendius","Bael'Gar","General Angerforge","Houndmaster Grebmar","Pyromancer Loregrain","Warder Stilgiss","Verek","Fineous Darkvire","Lord Roccor","Magmus","Princess Moira Bronzebeard","Plugger Spazzring","Hurley Blackbreath","Ribbly Screwspigot","Phalanx"]);
+mapBosses("Onyxia's Lair",["Onyxia"]);
+function inferInstance(encounters){
+  const counts={};
+  for(const e of (encounters||[])){const inst=BOSS_INSTANCE[e];if(inst)counts[inst]=(counts[inst]||0)+1;}
+  let best="",bestN=0;
+  for(const inst in counts)if(counts[inst]>bestN){best=inst;bestN=counts[inst];}
+  return best;
+}
+
   const runList=[...runs.values()].sort((a,b)=>String(a.uploadedAt).localeCompare(String(b.uploadedAt)));
   const sessions=[];
   for(const r of runList){
     const last=sessions[sessions.length-1];
     const gap=last?(new Date(r.uploadedAt)-new Date(last.endAt))/60000:9999;
-    if(last&&gap<90&&(!r.zone||!last.zone||r.zone===last.zone)){
+    const rInst=inferInstance(r.encounters);
+    // Different known instance always starts a new card, even within
+    // 90 min and even when zone is blank: UBRS then MH same evening
+    // must not merge. Unknown bosses never force a split.
+    const instClash=!!(last&&rInst&&last.instance&&rInst!==last.instance);
+    if(last&&!instClash&&gap<90&&(!r.zone||!last.zone||r.zone===last.zone||rInst)){
       last.runs.push(r);last.endAt=r.uploadedAt;
       last.encounters.push(...(r.encounters||[]));last.loot+=(r.lootEntries||0);
       for(const c of r.contributors)last.contributors.add(c);
       for(const m of (r.members||[]))last.members.add(m);
       if(r.zone)last.zone=r.zone;
+      if(rInst)last.instance=rInst;
     }else sessions.push({runs:[r],startAt:r.uploadedAt,endAt:r.uploadedAt,
-      encounters:[...(r.encounters||[])],loot:r.lootEntries||0,
+      encounters:[...(r.encounters||[])],loot:r.lootEntries||0,instance:rInst,
       contributors:new Set(r.contributors),zone:r.zone||"",members:new Set(r.members||[])});
   }
+  for(const sess of sessions){if(!sess.instance)sess.instance=inferInstance(sess.encounters);}
   sessions.reverse();SESSIONS=sessions;
   document.getElementById("sessionList").innerHTML=sessions.length?sessions.map((sess,i)=>
     `<div class="card session" data-session="${i}">
-      <h3>${esc(sess.zone||sess.encounters[0]||"Dungeon run")}</h3>
+      <h3>${esc(sess.instance||sess.zone||sess.encounters[0]||"Dungeon run")}</h3>
       <div class="muted">${esc(sess.encounters.join(" · "))}<br>
       ${esc(String(sess.startAt||"").replace("T"," "))} · ${sess.encounters.length} 個 boss · 上傳者：${esc([...sess.contributors].join(", "))} · loot ${sess.loot} 件
       ${sess.members.size?`<br>隊員：${esc([...sess.members].join(", "))}`:""}</div>
