@@ -1878,6 +1878,29 @@
                      "fingerprint":  "ef59f8dd4aebc5dc",
                      "path":  "data/inbox/CurrySupersaiyan/ef59f8dd4aebc5dc/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Blackrock Spire",
+                     "members":  [
+                                     "Hellos-Udd",
+                                     "Km-Dd",
+                                     "Prayers-Punk",
+                                     "Curry-Supersaiyan",
+                                     "So-Gun",
+                                     "Rebird-Roga",
+                                     "Skydawnstar-Gonson",
+                                     "Jerry-Shing",
+                                     "Cetus-Pally"
+                                 ],
+                     "logBytes":  688143,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Pyroguard Emberseer"
+                                    ],
+                     "uploadedAt":  "2026-12-27T14:55:18",
+                     "fingerprint":  "8462f4b5d33a8729",
+                     "path":  "data/inbox/CurrySupersaiyan/8462f4b5d33a8729/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
