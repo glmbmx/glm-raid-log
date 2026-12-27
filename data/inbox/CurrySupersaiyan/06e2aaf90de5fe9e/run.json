@@ -1,0 +1,24 @@
+{
+    "zone":  "Blackrock Spire",
+    "members":  [
+                    "Tastemyblade-Mk",
+                    "Jimothy-Pointy",
+                    "Curry-Supersaiyan",
+                    "Meme-Mormor",
+                    "Fatball-Healer",
+                    "Gugauhon-Mongmatchat",
+                    "Yefung-Yefung",
+                    "Mereum-Ex",
+                    "Jerry-Shing",
+                    "Cetus-Pally"
+                ],
+    "logBytes":  1400349,
+    "lootEntries":  0,
+    "encounters":  [
+                       "General Drakkisath"
+                   ],
+    "uploadedAt":  "2026-12-28T01:19:48",
+    "fingerprint":  "06e2aaf90de5fe9e",
+    "path":  "data/inbox/CurrySupersaiyan/06e2aaf90de5fe9e/WoWCombatLog.txt.gz.b64",
+    "account":  "CurrySupersaiyan"
+}
