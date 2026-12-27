@@ -433,5 +433,90 @@
     ]
    }
   ]
+ },
+ "375d27b150862b7a": {
+  "title": "Onyxia's Lair (OL) 27-12 — 31 人首殺，Air Phase 係最大瓶頸",
+  "updated": "2026-12-28",
+  "sections": [
+   {
+    "h": "結論",
+    "items": [
+     "3 個 segment：19:41 wipe（7:39，boss 剩約 50%，死 27 人）、20:02 一段殘缺 segment（log 20:04 中斷，約 1:04 食 Breath 大量死亡，唔完整分析）、20:15 kill（11:14，死 11 人）。Curry 報 32 人，log 記錄到 31 人。",
+     "Kill 場 raid DPS 8,371、boss DPS 5,829、HPS 1,671。Phase 時間：P1 約 2:31、Air Phase 約 4:09（2:31–6:40）、P3 約 4:34。成場最長係 Air Phase，唔係地面 phase。",
+     "Kill 唔係靠零失誤，係靠人數同治療頂住：死 11 人仍然過到。下一目標唔係再加人，係縮短 Air Phase 同減少 P3 Lava/Fear 死亡。"
+    ]
+   },
+   {
+    "h": "逐 Pull",
+    "items": [
+     "Pull 1 wipe：P1 2:56 入 Air，兩次 Deep Breath（3:08、4:58），Lair Guard 5:16 同 6:44 先死，boss 剩約 50% 滅。死 27 人，Fireball 同 Whelp 係主要壓力，Guard 死得太慢令 melee 長時間冇得打 boss。",
+     "Pull 2：segment 殘缺，log 中途斷，唔好用呢段排名。只可以確認開場不久大量死亡、約 1:04 有 Breath 命中多人。",
+     "Pull 3 kill：P1 2:31 入 Air，Guard 3:58 同 4:45 死，比 wipe 快約 1–2 分鐘；Deep Breath 只食 1 次（4:28）；6:40 落地，P3 Bellowing Roar 13 次，11:14 kill。Guard 早死係今次過到嘅最大分別。"
+    ]
+   },
+   {
+    "h": "做得好",
+    "items": [
+     "Guard 分 tank + melee 集火一隻：kill 場兩隻 Guard 4:45 前清晒，wipe 場要 6:44，呢個就係勝負手。",
+     "治療量夠頂長場：Sleepy 272、Triipz 260、Gonson 236、Smjwater 193、Unhollowed 186、Fivestar 177 HPS，六個治療分工平均，冇單一 healer 斷層。",
+     "Boss DPS 前列穩定：Devious-Mind boss DPS 505、Rs-Vp 430、Leung 422、Rot-Cheetos 422，Air Phase 都有 ranged 繼續打龍，唔係全團追 adds。",
+     "Whelp 清理量大：kill 場殺 76 隻 whelp，冇俾 whelp 圍死治療，whelp tank 同 AoE 有做嘢。"
+    ]
+   },
+   {
+    "h": "要改善",
+    "items": [
+     "Air Phase 4:09 太長：boss DPS 5,829 對 40 人本嚟講偏低，ranged 要再壓。目標 Air Phase 入 3 分鐘內，少一次 Deep Breath 機會就少一次滅團風險。",
+     "P3 死亡集中喺 Lava Eruption 同 Fear 後走位：Lava 係 P3 最大食傷來源之一，Fear 前要企近牆邊/預先企位，唔好俾 fear 帶入 lava 同龍頭。",
+     "Fireball 食傷最高：Air Phase spread 唔夠，ranged 分散 8–10 碼，唔好疊埋食 splash。",
+     "消耗品仍然少：kill 場只有 11 人用過藥水/Healthstone 類消耗品，Blood-Freenzy 死 2 次、開場 17 秒就死，GFPP 同 Healthstone 要全團帶齊，P3 落地一齊飲。",
+     "Blood-Freenzy 開場 17 秒死亡要查：P1 未入 Air 就死，係企位定 aggro 問題，下次開波前確認。"
+    ]
+   },
+   {
+    "h": "個人（Curry-Supersaiyan）",
+    "items": [
+     "今場你係 tank 位（OT/whelp 支援）：169 DPS、boss DPS 113、食傷 103 DTPS 全團第三，冇死。Sunder Armor 111 次、Shield Slam 43、Thunder Clap 33、Taunt 6，坦 adds 同維持 debuff 有做齊。",
+     "Big-Richerd 係 MT（322 DTPS），Feighn 第二坦（133 DTPS），你第三。分工清晰，冇搶 MT 位。",
+     "改善：Execute 19 次喺 tank 位偏多，P3 如果唔係你坦緊，Execute 搶 threat 有風險，確認 MT threat 穩先 Execute；Battle Shout 今場冇記錄到 cast，坦位都要記得補 shout，或者指定 Fishball 負責。"
+    ]
+   },
+   {
+    "h": "逐人分析",
+    "items": [
+     "Big-Richerd（MT）：171 DPS、食傷 322 DTPS 全團最高、冇死。MT 位穩，成場冇倒坦。改善：保持。",
+     "Feighn-Shatterhorn（OT）：218 DPS、133 DTPS、冇死。Guard tank 位合格。改善：boss DPS 95 偏低，Guard 死後要轉返打龍。",
+     "Curry-Supersaiyan（OT/支援坦）：169 DPS、103 DTPS、冇死，Sunder 111 次。改善：Execute 搶 threat 風險、Battle Shout 要有人負責。",
+     "Thatsbrazy-Forever（whelp 坦/支援）：255 DPS 但 boss DPS 只 72，96 DTPS，係打 adds 為主，whelp 處理有貢獻。改善：adds 清完要轉 boss。",
+     "Sleepy-Ftw（Healer）：272 HPS 第一、冇死。改善：保持，長場治療核心。",
+     "Triipz-Dehealios（Healer）：260 HPS、冇死，後加入即刻跟上節奏。改善：保持。",
+     "Skydawnstar-Gonson（Healer）：236 HPS、冇死，今場轉治療位表現穩。改善：保持。",
+     "Smjwater-Sliverskin（Healer）：193 HPS、冇死。改善：保持。",
+     "Unhollowed-Cinder（Healer）：186 HPS、冇死。改善：保持。",
+     "Fivestar-Priest（Healer）：177 HPS、冇死。改善：保持，六治療平均分工係今場優勢。",
+     "Blood-Freenzy（Healer/支援）：99 HPS、死 2 次、開場 17 秒第一個死。改善：企位同保命優先查，消耗品帶齊。",
+     "Rs-Vp（DPS）：655 DPS 全團第一、boss DPS 430、冇死、消耗品 3 次。改善：保持，今場 DPS 標竿。",
+     "Ericc-Wind（DPS）：649 DPS、boss DPS 306、冇死，adds 清理量大。改善：boss DPS 佔比可以再高，Air Phase 多打龍。",
+     "Leung-Kaho（DPS）：546 DPS、boss DPS 422、冇死。改善：保持穩定。",
+     "Devious-Mind（DPS）：521 DPS、boss DPS 505 全團最高、冇死。Air Phase 打龍最專注。改善：保持。",
+     "Rot-Cheetos（DPS）：518 DPS、boss DPS 422、冇死。改善：保持。",
+     "Nick-Hk（DPS）：424 DPS、boss DPS 263、死 1 次。今場轉 DPS 位。改善：生存，P3 走位。",
+     "Hellos-Udd（DPS）：422 DPS、boss DPS 220、冇死，比 MH 場生存好咗。改善：boss DPS 佔比。",
+     "Curry-Fishball（DPS）：408 DPS、boss DPS 197、冇死，BT 54 次節奏好。改善：adds 打得多，Air Phase melee 打唔到龍係先天限制，P3 要追返 boss DPS。",
+     "Yung-Vino（DPS）：396 DPS、boss DPS 339、冇死。改善：保持。",
+     "Musk-Huntah（DPS）：394 DPS、boss DPS 302、冇死。改善：保持。",
+     "Degen-Maximus（DPS）：389 DPS、boss DPS 221、冇死、消耗品 3 次。改善：boss DPS 佔比。",
+     "Beasty-Boii（DPS）：368 DPS、boss DPS 239、冇死。改善：保持。",
+     "Zingoro-Kegslayer（DPS）：365 DPS 全部打 boss、死 1 次。改善：生存。",
+     "Zeab-Backstab（DPS）：281 DPS、boss DPS 174、死 1 次。改善：melee Air Phase 冇輸出係結構問題，P1/P3 要追，生存留意。",
+     "Daddy-Brick（DPS）：254 DPS 全部打 boss、死 1 次。改善：生存。",
+     "Esrowe-Grimlok（DPS）：247 DPS、boss DPS 161、死 1 次。改善：輸出同生存都要推。",
+     "Binnius-Trashbin（DPS）：203 DPS、boss DPS 143、死 1 次。改善：輸出偏低，查 rotation/企位。",
+     "Ryzztx-Zoomhammer（DPS）：166 DPS 全部打 boss、死 1 次。改善：輸出係全團 DPS 最低一檔，要查 gear/rotation。",
+     "Xsive-Inc（DPS）：165 DPS、boss DPS 128、死 1 次。改善：同上，輸出要推。",
+     "Zepnar-Zepnar（DPS）：115 DPS、boss DPS 87、死 1 次。改善：輸出最低，優先查係咪半場 AFK/死咗冇復活/gear 問題。"
+    ]
+   }
+  ]
  }
 }
