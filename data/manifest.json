@@ -2399,6 +2399,30 @@
                      "fingerprint":  "d44101402d944db9",
                      "path":  "data/inbox/CurrySupersaiyan/d44101402d944db9/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Blackrock Spire",
+                     "members":  [
+                                     "Leung-Kaho",
+                                     "Km-Dd",
+                                     "Curry-Supersaiyan",
+                                     "Smjwater-Sliverskin",
+                                     "Meme-Mormor",
+                                     "Betta-Yt",
+                                     "Ericc-Wind",
+                                     "Skydawnstar-Gonson",
+                                     "Calvintkc-Warrior",
+                                     "Jerry-Shing"
+                                 ],
+                     "logBytes":  1386231,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "General Drakkisath"
+                                    ],
+                     "uploadedAt":  "2026-12-27T23:27:46",
+                     "fingerprint":  "5ac0cc27693fbb24",
+                     "path":  "data/inbox/CurrySupersaiyan/5ac0cc27693fbb24/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
