@@ -2009,6 +2009,25 @@
                      "fingerprint":  "e533a2271483142e",
                      "path":  "data/inbox/CurrySupersaiyan/e533a2271483142e/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Scholomance",
+                     "members":  [
+                                     "Prayers-Punk",
+                                     "Curry-Supersaiyan",
+                                     "Yefung-Yefung",
+                                     "Jerry-Shing",
+                                     "Cetus-Pally"
+                                 ],
+                     "logBytes":  364632,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Ras Frostwhisperer"
+                                    ],
+                     "uploadedAt":  "2026-12-27T17:42:21",
+                     "fingerprint":  "7270b0e3e6d2c26b",
+                     "path":  "data/inbox/CurrySupersaiyan/7270b0e3e6d2c26b/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
