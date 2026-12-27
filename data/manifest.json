@@ -2028,6 +2028,25 @@
                      "fingerprint":  "7270b0e3e6d2c26b",
                      "path":  "data/inbox/CurrySupersaiyan/7270b0e3e6d2c26b/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Scholomance",
+                     "members":  [
+                                     "Prayers-Punk",
+                                     "Curry-Supersaiyan",
+                                     "Yefung-Yefung",
+                                     "Jerry-Shing",
+                                     "Cetus-Pally"
+                                 ],
+                     "logBytes":  954768,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Kormok"
+                                    ],
+                     "uploadedAt":  "2026-12-27T17:44:34",
+                     "fingerprint":  "9a851538e9791cb4",
+                     "path":  "data/inbox/CurrySupersaiyan/9a851538e9791cb4/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
