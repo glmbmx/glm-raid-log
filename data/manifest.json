@@ -2123,6 +2123,25 @@
                      "fingerprint":  "92f371874f64ca47",
                      "path":  "data/inbox/CurrySupersaiyan/92f371874f64ca47/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Scholomance",
+                     "members":  [
+                                     "Prayers-Punk",
+                                     "Curry-Supersaiyan",
+                                     "Yefung-Yefung",
+                                     "Jerry-Shing",
+                                     "Cetus-Pally"
+                                 ],
+                     "logBytes":  333682,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Lord Alexei Barov"
+                                    ],
+                     "uploadedAt":  "2026-12-27T18:03:41",
+                     "fingerprint":  "654c036a7e7ab2b7",
+                     "path":  "data/inbox/CurrySupersaiyan/654c036a7e7ab2b7/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
