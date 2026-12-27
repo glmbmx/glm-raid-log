@@ -2471,6 +2471,30 @@
                      "fingerprint":  "7073535f9b595db6",
                      "path":  "data/inbox/CurrySupersaiyan/7073535f9b595db6/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Blackrock Spire",
+                     "members":  [
+                                     "Tastemyblade-Mk",
+                                     "Jimothy-Pointy",
+                                     "Curry-Supersaiyan",
+                                     "Meme-Mormor",
+                                     "Fatball-Healer",
+                                     "Gugauhon-Mongmatchat",
+                                     "Yefung-Yefung",
+                                     "Mereum-Ex",
+                                     "Jerry-Shing",
+                                     "Cetus-Pally"
+                                 ],
+                     "logBytes":  779479,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "The Beast"
+                                    ],
+                     "uploadedAt":  "2026-12-28T01:09:54",
+                     "fingerprint":  "e284153bda7d891a",
+                     "path":  "data/inbox/CurrySupersaiyan/e284153bda7d891a/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
