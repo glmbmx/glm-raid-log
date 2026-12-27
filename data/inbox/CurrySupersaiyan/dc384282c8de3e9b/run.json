@@ -1,0 +1,24 @@
+{
+    "zone":  "Blackrock Spire",
+    "members":  [
+                    "Hellos-Udd",
+                    "Km-Dd",
+                    "Prayers-Punk",
+                    "Curry-Supersaiyan",
+                    "So-Gun",
+                    "Myfate-Spirit",
+                    "Rebird-Roga",
+                    "Skydawnstar-Gonson",
+                    "Jerry-Shing",
+                    "Cetus-Pally"
+                ],
+    "logBytes":  769620,
+    "lootEntries":  0,
+    "encounters":  [
+                       "The Beast"
+                   ],
+    "uploadedAt":  "2026-12-27T15:23:26",
+    "fingerprint":  "dc384282c8de3e9b",
+    "path":  "data/inbox/CurrySupersaiyan/dc384282c8de3e9b/WoWCombatLog.txt.gz.b64",
+    "account":  "CurrySupersaiyan"
+}
