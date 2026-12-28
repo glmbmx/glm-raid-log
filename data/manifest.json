@@ -2538,6 +2538,25 @@
                      "fingerprint":  "5e4bf46aabbe5b6e",
                      "path":  "data/inbox/CurrySupersaiyan/5e4bf46aabbe5b6e/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Dire Maul",
+                     "members":  [
+                                     "Hellos-Udd",
+                                     "Curry-Supersaiyan",
+                                     "Meme-Mormor",
+                                     "Gugauhon-Mongmatchat",
+                                     "Decayen-Cadaver"
+                                 ],
+                     "logBytes":  173438,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Lethtendris"
+                                    ],
+                     "uploadedAt":  "2026-12-29T01:09:47",
+                     "fingerprint":  "b6c95db7faaf3aa3",
+                     "path":  "data/inbox/CurrySupersaiyan/b6c95db7faaf3aa3/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
