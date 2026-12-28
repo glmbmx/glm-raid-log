@@ -2576,6 +2576,25 @@
                      "fingerprint":  "b114368697e370f8",
                      "path":  "data/inbox/CurrySupersaiyan/b114368697e370f8/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Dire Maul",
+                     "members":  [
+                                     "Hellos-Udd",
+                                     "Curry-Supersaiyan",
+                                     "Meme-Mormor",
+                                     "Gugauhon-Mongmatchat",
+                                     "Decayen-Cadaver"
+                                 ],
+                     "logBytes":  455367,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Alzzin the Wildshaper"
+                                    ],
+                     "uploadedAt":  "2026-12-29T01:21:35",
+                     "fingerprint":  "5efa28ab5bff0973",
+                     "path":  "data/inbox/CurrySupersaiyan/5efa28ab5bff0973/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
