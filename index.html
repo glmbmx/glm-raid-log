@@ -10,12 +10,19 @@
 body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(1200px 500px at 50% -100px,#1d2436,var(--bg));color:var(--text);margin:0;min-height:100vh}
 .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
 header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
-h1{font-size:24px;margin:0;letter-spacing:.3px} h1 .glm{color:var(--accent)}
+h1{font-size:30px;margin:0;letter-spacing:.3px;font-weight:800} h1 .glm{color:var(--accent)}
 .sub{color:var(--muted);font-size:13px;margin:4px 0 16px}
 .tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:16px;position:sticky;top:0;background:var(--bg);z-index:20;padding-top:8px}
 .tab{background:none;border:none;color:var(--muted);font-size:16px;padding:10px 18px;cursor:pointer;border-bottom:3px solid transparent}
 .tab.active{color:var(--text);border-bottom-color:var(--accent);font-weight:600}
-.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+#sessionList{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+#sessionList .card{margin:0}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(224,164,88,.15);color:var(--accent);border:1px solid rgba(224,164,88,.4);margin-right:6px}
+.badge.blue{background:rgba(90,169,230,.12);color:var(--accent2);border-color:rgba(90,169,230,.4)}
+.analysis table td,.analysis table th{white-space:normal}
+.verdict{border-left:4px solid var(--accent);background:rgba(224,164,88,.07);padding:12px 16px;border-radius:0 12px 12px 0;margin:12px 0}
+.up{color:var(--green);font-weight:700}.down{color:var(--red);font-weight:700}
 .session{cursor:pointer;transition:border-color .15s,transform .15s}
 .session:hover{border-color:var(--accent);transform:translateY(-1px)}
 .session h3{margin:0 0 6px;font-size:18px}
@@ -67,8 +74,8 @@ canvas#replay{width:100%;height:auto;display:block;border-radius:10px;background
 </head>
 <body>
 <div class="wrap">
-<header><h1><span class="glm">GLM</span> Raid Log Platform</h1></header>
-<p class="sub">Dungeon / raid 表現分析同 loot records，companion 後台自動 upload。同場多人 upload 會合併成一場。</p>
+<header><h1><span class="glm">GLM</span> Raid Hub</h1></header>
+<p class="sub">Raid 表現分析 · 逐 boss scorecard · 逐人 breakdown · loot records。Companion 後台自動 upload，唔使手動交 log。</p>
 <nav class="tabs">
   <button class="tab active" data-tab="runs">Runs</button>
   <button class="tab" data-tab="loot">Loot</button>
@@ -134,8 +141,13 @@ async function parseLog(text){
     if(ownerOf[guid])return ownerOf[guid];
     return null;};
   const blank=()=>({dmg:{},heal:{},taken:{},deaths:{},interrupts:{},dispels:{},
-    abilities:{},healAbilities:{},deathLog:[],players:new Set(),timeline:{},
+    abilities:{},healAbilities:{},casts:{},misses:{},consumables:{},
+    auraUp:{},sunderUp:0,deathLog:[],players:new Set(),timeline:{},
     ptimeline:{},htimeline:{},bossHp:[],recent:{},recaps:[],positions:{},deathMarks:[]});
+  const auraState={}; // key player|aura -> start tsec (per encounter, reset on start)
+  let sunderSince=null,sunderTargets=new Set();
+  const TRACK_AURAS=new Set(["Battle Shout","Flurry","Holy Strength","Crusader","Death Wish","Recklessness","Enrage","Windfury Totem"]);
+  const CONSUMABLE=/Healthstone|Healing Potion|Mana Potion|Rage Potion|Fire Protection|Restoration Potion|Invulnerability|Firewater|Juju|Elixir|Flask/;
   const encs=[];let cur=null;const all=blank();
   const add=(o,k,v)=>{if(k)o[k]=(o[k]||0)+v;};
   // Rolling death-recap buffer: last ~12s per player, hard-capped
@@ -150,7 +162,8 @@ async function parseLog(text){
   let lastPos={};
   const RELEVANT=new Set(["ENCOUNTER_START","ENCOUNTER_END","SPELL_DAMAGE",
     "SPELL_PERIODIC_DAMAGE","RANGE_DAMAGE","SWING_DAMAGE","SPELL_HEAL",
-    "SPELL_PERIODIC_HEAL","UNIT_DIED","SPELL_INTERRUPT","SPELL_DISPEL","SPELL_CAST_SUCCESS"]);
+    "SPELL_PERIODIC_HEAL","UNIT_DIED","SPELL_INTERRUPT","SPELL_DISPEL","SPELL_CAST_SUCCESS",
+    "SPELL_MISSED","SWING_MISSED","SPELL_AURA_APPLIED","SPELL_AURA_REMOVED","SPELL_AURA_REFRESH"]);
   // Pass 2: events. Irrelevant lines are skipped by event name before CSV split.
   {
     let start=0,n=0;
@@ -164,8 +177,12 @@ async function parseLog(text){
       if(!RELEVANT.has(ev))continue;
       const f=splitCSV(raw.slice(sp+2)),tsec=timeSec(raw);
       if(ev==="ENCOUNTER_START"){cur={name:f[2],start:raw.slice(0,sp),startSec:tsec,...blank()};
-        lastPos={};encs.push(cur);continue;}
+        lastPos={};for(const k in auraState)delete auraState[k];
+        sunderSince=null;sunderTargets=new Set();encs.push(cur);continue;}
       if(ev==="ENCOUNTER_END"){if(cur){cur.end=raw.slice(0,sp);cur.endSec=tsec;cur.success=f[5];
+        if(sunderSince!==null){cur.sunderUp+=tsec-sunderSince;sunderSince=null;}
+        for(const k in auraState){const [pl,au]=k.split("|");
+          cur.auraUp[pl]=cur.auraUp[pl]||{};add(cur.auraUp[pl],au,tsec-auraState[k]);delete auraState[k];}
         cur.recent={};}cur=null;continue;}
       const targets=cur?[all,cur]:[all];
       const srcPlayer=credit(f[1],f[2],ev==="SWING_DAMAGE"?f[10]:f[13]);
@@ -220,6 +237,28 @@ async function parseLog(text){
           cur.deathMarks.push({who:dstPlayer,sec:tsec-cur.startSec,x:p?p.x:null,y:p?p.y:null});}
       }else if(ev==="SPELL_INTERRUPT"){for(const t of targets)add(t.interrupts,srcPlayer,1);}
       else if(ev==="SPELL_DISPEL"){for(const t of targets)add(t.dispels,srcPlayer,1);}
+      else if(ev==="SPELL_CAST_SUCCESS"&&srcPlayer){
+        for(const t of targets){t.casts[srcPlayer]=t.casts[srcPlayer]||{};add(t.casts[srcPlayer],f[10]||ev,1);
+          if(CONSUMABLE.test(f[10]||""))add(t.consumables,srcPlayer,1);}
+      }else if((ev==="SPELL_MISSED"||ev==="SWING_MISSED")&&srcPlayer){
+        const ab=ev==="SWING_MISSED"?"Melee":(f[10]||ev);
+        for(const t of targets){t.misses[srcPlayer]=t.misses[srcPlayer]||{};add(t.misses[srcPlayer],ab,1);}
+      }else if(cur&&(ev==="SPELL_AURA_APPLIED"||ev==="SPELL_AURA_REMOVED"||ev==="SPELL_AURA_REFRESH")){
+        const aura=f[10]||"";
+        if(aura==="Sunder Armor"&&dstPlayer===null){
+          const tgt=f[5];
+          if(ev==="SPELL_AURA_REMOVED"){sunderTargets.delete(tgt);
+            if(!sunderTargets.size&&sunderSince!==null){cur.sunderUp+=tsec-sunderSince;sunderSince=null;}}
+          else{if(!sunderTargets.size)sunderSince=tsec;sunderTargets.add(tgt);}
+        }
+        if(TRACK_AURAS.has(aura)&&dstPlayer){
+          const k=dstPlayer+"|"+aura;
+          if(ev==="SPELL_AURA_REMOVED"){if(auraState[k]!==undefined){
+            cur.auraUp[dstPlayer]=cur.auraUp[dstPlayer]||{};add(cur.auraUp[dstPlayer],aura,tsec-auraState[k]);
+            delete auraState[k];}}
+          else if(auraState[k]===undefined)auraState[k]=tsec;
+        }
+      }
     }
   }
   for(const e of encs){e.dur=Math.max(1,(e.endSec||e.startSec+1)-e.startSec);
@@ -331,8 +370,13 @@ async function renderAnalysis(box){
   box.innerHTML='<div class="analysis">'
     +(entry.title?'<h3 class="sec">'+esc(entry.title)+"</h3>":"")
     +(entry.updated?'<p class="muted">更新：'+esc(entry.updated)+"</p>":"")
-    +entry.sections.map(sec=>'<h3 class="sec">'+esc(sec.h||"")+"</h3><ul>"
-      +(Array.isArray(sec.items)?sec.items:[]).map(it=>"<li>"+esc(it)+"</li>").join("")+"</ul>").join("")
+    +entry.sections.map(sec=>'<h3 class="sec">'+esc(sec.h||"")+"</h3>"
+      +(sec.verdict?'<div class="verdict">'+esc(sec.verdict)+"</div>":"")
+      +(sec.table&&Array.isArray(sec.table.rows)?'<div class="tblwrap"><table><tr>'
+        +(sec.table.head||[]).map(h=>"<th>"+esc(h)+"</th>").join("")+"</tr>"
+        +sec.table.rows.map(r=>"<tr>"+r.map(c=>"<td>"+esc(c)+"</td>").join("")+"</tr>").join("")
+        +"</table></div>":"")
+      +"<ul>"+(Array.isArray(sec.items)?sec.items:[]).map(it=>"<li>"+esc(it)+"</li>").join("")+"</ul>").join("")
     +"</div>";
 }
 let replayTimer=null,replayT=0,replaySpeed=1,replayPlaying=false;
@@ -477,16 +521,18 @@ function renderWclSub(box){
 
 function mergeEncs(encs){
   const m={dmg:{},heal:{},taken:{},deaths:{},interrupts:{},dispels:{},abilities:{},healAbilities:{},
+    casts:{},misses:{},consumables:{},auraUp:{},sunderUp:0,
     players:new Set(),timeline:{},ptimeline:{},htimeline:{},recaps:[],deathLog:[],dur:0,bossHp:[],frames:[],maxSec:0,name:"全部 Boss"};
   const add=(o,k,v)=>{if(k)o[k]=(o[k]||0)+v;};
   let offset=0;
   for(const e of encs){
     m.dur+=e.dur;
     for(const p of e.players)m.players.add(p);
-    for(const k of ["dmg","heal","taken","deaths","interrupts","dispels"])
-      for(const [n,v] of Object.entries(e[k]))add(m[k],n,v);
-    for(const src of ["abilities","healAbilities"])
-      for(const [n,ab] of Object.entries(e[src])){m[src][n]=m[src][n]||{};
+    for(const k of ["dmg","heal","taken","deaths","interrupts","dispels","consumables"])
+      for(const [n,v] of Object.entries(e[k]||{}))add(m[k],n,v);
+    m.sunderUp+=e.sunderUp||0;
+    for(const src of ["abilities","healAbilities","casts","misses","auraUp"])
+      for(const [n,ab] of Object.entries(e[src]||{})){m[src][n]=m[src][n]||{};
         for(const [a,v] of Object.entries(ab))add(m[src][n],a,v);}
     for(const [b,v] of Object.entries(e.timeline))add(m.timeline,+b+offset,v);
     for(const [n,tl] of Object.entries(e.ptimeline)){m.ptimeline[n]=m.ptimeline[n]||{};
@@ -519,9 +565,36 @@ function playerPanel(e,name){
       <div class="stat"><b>${e.interrupts[name]||0}</b><span>斷法</span></div>
       <div class="stat"><b>${e.dispels[name]||0}</b><span>驅散</span></div>
     </div>
+    ${(()=>{const cs=topN(e.casts&&e.casts[name]||{},10);
+      const ms=Object.entries(e.misses&&e.misses[name]||{}).sort((a,b)=>b[1]-a[1]).slice(0,6);
+      const au=Object.entries(e.auraUp&&e.auraUp[name]||{}).sort((a,b)=>b[1]-a[1]);
+      let h="";
+      if(cs.length)h+=`<h3 class="sec">施放次數（casts）</h3><div class="muted">${cs.map(([k,v])=>esc(k)+" ×"+v).join(" · ")}</div>`;
+      if(ms.length)h+=`<h3 class="sec">Miss / Dodge / Parry</h3><div class="muted">${ms.map(([k,v])=>esc(k)+" ×"+v).join(" · ")}</div>`;
+      if(au.length)h+=`<h3 class="sec">Buff 覆蓋率</h3><div class="muted">${au.map(([k,v])=>esc(k)+" "+Math.min(100,v/secs*100).toFixed(0)+"%").join(" · ")}</div>`;
+      h+=`<p class="muted">消耗品使用：${(e.consumables&&e.consumables[name])||0} 次</p>`;
+      return h;})()}
     <h3 class="sec">傷害技能</h3>${abBars(ab,"")}
     ${hab.length?`<h3 class="sec">治療技能</h3>${abBars(hab,"heal")}`:""}
   </div>`;
+}
+function scorecard(){
+  if(!curData||!curData.encs.length)return "";
+  const rows=curData.encs.map((e,i)=>{
+    const td=Object.values(e.dmg).reduce((a,v)=>a+v,0);
+    const th=Object.values(e.heal).reduce((a,v)=>a+v,0);
+    const dd=Object.values(e.deaths).reduce((a,v)=>a+v,0);
+    const top=topN(e.dmg,1)[0],topH=topN(e.heal,1)[0];
+    const sund=e.dur?Math.min(100,(e.sunderUp||0)/e.dur*100):0;
+    return `<tr class="clickable" data-score="${i}"><td>${esc(e.name)}</td>
+      <td>${e.success==="1"?'<span class="kill">KILL</span>':'<span class="wipe">WIPE</span>'}</td>
+      <td>${mmss(e.dur)}</td><td>${fmt(td/e.dur)}</td><td>${fmt(th/e.dur)}</td><td>${dd}</td>
+      <td class="${sund>=80?"up":sund>=40?"":"down"}">${sund.toFixed(0)}%</td>
+      <td>${top?esc(top[0])+" "+fmt(top[1]/e.dur):"-"}</td>
+      <td>${topH?esc(topH[0])+" "+fmt(topH[1]/e.dur):"-"}</td></tr>`;}).join("");
+  return `<h3 class="sec">逐 Boss Scorecard</h3><div class="tblwrap"><table>
+    <tr><th>Boss</th><th>結果</th><th>時間</th><th>團 DPS</th><th>團 HPS</th><th>死</th><th>Sunder</th><th>Top DPS</th><th>Top Heal</th></tr>
+    ${rows}</table></div><p class="muted">Sunder = Sunder Armor 喺目標身上嘅覆蓋率，低過 40% 標紅——物理 DPS 會直接蝕。撳行切換去嗰場。</p>`;
 }
 function ptable(e){
   const names=[...e.players].sort((a,b)=>(e.dmg[b]||0)-(e.dmg[a]||0));
@@ -561,6 +634,7 @@ function renderSubInner(){
       <div class="stat"><b>${Object.values(e.interrupts).reduce((a,v)=>a+v,0)}</b><span>斷法</span></div>
       <div class="stat"><b>${Object.values(e.dispels).reduce((a,v)=>a+v,0)}</b><span>驅散</span></div>
     </div>
+    ${curBoss<0?scorecard():""}
     ${lineChart(e.timeline,"全團 DPS 走勢（每 5 秒）")}
     ${curBoss>=0?bossLine(e):""}
     <div class="grid2"><div>${donut(e.dmg)}</div>
@@ -586,6 +660,10 @@ function renderSubInner(){
     renderReplay(box);
     return;
   }
+  box.querySelectorAll("[data-score]").forEach(el=>el.addEventListener("click",()=>{
+    curBoss=+el.dataset.score;selPlayer=null;
+    document.querySelectorAll("#bossChips .chip").forEach(c=>c.classList.toggle("active",+c.dataset.boss===curBoss));
+    renderSub();}));
   box.querySelectorAll("[data-player]").forEach(el=>el.addEventListener("click",()=>{
     selPlayer=el.dataset.player;
     const pp=document.getElementById("pp");

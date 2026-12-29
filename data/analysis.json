@@ -342,69 +342,135 @@
   ]
  },
  "7ff7f50aa8a3441f": {
-  "title": "Hyjal Summit (MH) 26-12 — 7 boss kill，Restoration of Ala'ro 未過",
-  "updated": "2026-12-27",
+  "title": "Hyjal Summit (MH) 26-12 — 7 boss kill，深度覆盤（29-12 重寫）",
+  "updated": "2026-12-29",
   "sections": [
    {
-    "h": "更正（27-12 重審）",
+    "h": "結論",
+    "verdict": "7 kill 1 未過（Restoration of Ala'ro）。團隊結構問題得三個：Sunder Armor 冇人維持（6/7 場覆蓋 0–42%）、interrupt 冇分工（得 Km/Fishball/Curry 成功斷 boss cast）、dispel 壓喺 Arleo 一個人身上。個人方面以 Curry 為例拆解：同 kill time peer 969 DPS vs 368，差距嚟自附魔、Hit、Cleave、Sunder、消耗品五個可修漏洞，唔係天賦或手法崩。",
     "items": [
-     "Ericc 死亡數字之前計錯：UNIT_DIED 最後一個欄位係 unconscious／Feign Death flag，hunter 假死俾計咗做真死。Ericc 真死係 kill 場 2 次（唔係 6 次）、全晚 6 次（唔係 12 次），第一個死 0 次（唔係 5 次）。之前對佢生存嘅批評撤回：佢係頭三 DPS，生存合格。Noisaro kill 場真死 1 次。Platform parser 已修，之後假死唔再計入死亡。",
-     "Interrupt 數字本身冇計錯，亦冇計 trash：全部成功 interrupt 都係 Kathris Shriek 嘅 boss interrupt，Km 9 次、Fishball 3 次、Curry 1 次。",
-     "Warrior DPS 差距重審：Curry 全晚數字低，主要係 Gharalis 早死同 Time-Lost Battalion 轉 OT 坦 adds，唔係正常 Fury 場打得差。正常 Fury kill 場 Curry 327 DPS 對 Fishball 335 DPS，差距好細；剩低差距主要係每下傷害（AP／gear）、Flurry uptime 37% 對 62%，同企位食 dodge。"
+     "數據口徑：boss fight only，假死唔計死亡，pet/totem 計返主人。Bandalar 我哋段 log 截斷，嗰場數字嚟自 Warcraft Logs report twcFN6mL9WA4fJ1Q，其餘由我哋 raw log 重算，兩邊對得上（例：Sylvestris Sunder 13%、Gloomlurker 84%、Priestess 0%）。",
+     "更正舊版講法：舊版話 Curry 正常場同 Fishball 接近打平，嗰個係團內比較，掩蓋咗兩個人同全服同裝等 Fury 嘅差距。團內排名同 parse/peer 比較係兩回事，之後分析會分開標明。"
     ]
    },
    {
-    "h": "數據說明",
+    "h": "逐 Boss Scorecard（Curry 視角 + 團隊）",
+    "table": {
+     "head": [
+      "Boss",
+      "時間",
+      "Curry DPS",
+      "Parse",
+      "同時間 Peer",
+      "Sunder",
+      "主要漏洞"
+     ],
+     "rows": [
+      [
+       "Bandalar",
+       "4:05",
+       "488",
+       "9%",
+       "1,138",
+       "42%",
+       "Cleave 6 vs peer 49；雙手冇石冇 Crusader"
+      ],
+      [
+       "Old Gloomlurker",
+       "3:39",
+       "375",
+       "11%",
+       "947",
+       "84%",
+       "Cleave 0 vs 54；Battle Shout 53%"
+      ],
+      [
+       "Gharalis",
+       "5:34",
+       "44（0:55 死）",
+       "1%",
+       "—",
+       "52%",
+       "Rotting Spit 早死，冇咗 84% 場"
+      ],
+      [
+       "Kathris",
+       "4:10",
+       "310",
+       "9%",
+       "856",
+       "12%",
+       "Death Wish 得 1 次；Sunder 12%"
+      ],
+      [
+       "Ancient of Decay",
+       "3:05",
+       "98（OT）",
+       "4%",
+       "—",
+       "16%",
+       "臨時 OT 冇講清，2:18 死"
+      ],
+      [
+       "Time-Lost Battalion",
+       "4:08",
+       "157（坦）",
+       "9% 坦",
+       "—",
+       "52%",
+       "全程 Prot 坦，0 死，合格"
+      ],
+      [
+       "Sylvestris",
+       "3:48",
+       "381",
+       "9%",
+       "1,142",
+       "13%",
+       "Cleave 0 vs 27–38；WW 16 vs 26"
+      ],
+      [
+       "Priestess (Anara)",
+       "3:29",
+       "288",
+       "16%",
+       "760",
+       "0%",
+       "Flask/elixir/石全部過期冇補"
+      ]
+     ]
+    },
     "items": [
-     "今晚 log 有 22 段 segment：Bandalar 嗰段喺 ENCOUNTER_START 後 1 秒就截斷，嗰場結果 log 冇記錄（22:19 開打，下一段已經係 22:32 Gloomlurker），以下唔估 Bandalar 結果。其餘 21 場完整，冇重疊 double-count。",
-     "Loot 仍然係 0 件記錄，係 capture 問題，唔係冇跌 loot（Curry 今晚明明拎咗 Seed of Eternity）。Loot 分頁唔好當真。",
-     "陣容實際運作同 signup 唔同：Jimothy（394 HPS）同 Nick（323 HPS）先係主力 healer，Archuma 204、Jerry 136，Arleo 係 shadow（298 DPS 之餘奶 107 HPS）。即係 4 healer + shadow，唔係原定 3 healer。"
+     "Peer = Warcraft Logs Compare 入面 kill time ±2 秒、ilvl 60–62、同一 Fury 天賦嘅玩家。控制咗 kill 速度之後，差距唔可以用「人哋打得快」解釋。"
     ]
    },
    {
-    "h": "做得好",
+    "h": "五個可修漏洞（以 Curry 為例，全團物理 DPS 同病）",
     "items": [
-     "一晚 kill 7 隻：Old Gloomlurker、Gharalis、Kathris、Ancient of Decay、Time-Lost Battalion、Sylvestris and Stormwraith、Priestess of the Eclipse。Priestess wipe 7 次（其中 1 次 4 秒 false pull）都堅持到 kill，唔係一 wipe 就散嗰種團。",
-     "Sylvestris 係全晚最好一場：3:48 kill、只死 1 個、raid DPS 8,688 全晚最高，Curry 384 DPS、Battle Shout uptime 87%。呢場證明陣容同分組（sogun MT、gonson OT、Curry Fury）係行得通。",
-     "Kathris Shriek 打斷有做：wipe 嗰場 Shriek cast 8 次斷咗 6 次，kill 嗰場 cast 9 次斷咗 7 次，Km Earth Shock 兩場斷 9 次，Fishball kill 場 Pummel 斷 3 次。Shriek 一成功就係全團 4,075 傷害加打斷施法，斷到就係救命。",
-     "Dispel 分工今晚普遍做得好：全晚 Arleo dispel 74 次、Jimothy 34 次、So 26 次。Ancient of Decay Mycosis 佔食傷 192k，Arleo 一個人 dispel 34 次頂住；Priestess kill 場 Arleo 14 次、So 7 次。",
-     "Consumable 用得足，唔再係 BD 嗰晚 0 potion：boss 戰 potion/healthstone 合共用咗約 99 次，Flask of the Titans 有 Curry、Leung、Gonson、So 四個人開，Mongoose elixir 九個人有飲。叫大家買 flask 補品嗰句 message 有用。"
+     "1. 附魔：16/17 槽冇附魔，雙手武器冇 Crusader、主手冇磨刀石。Forever 版 Windfury 唔同磨刀石衝突，雙手都要上石。Peer Crusader 覆蓋 53–60%，我哋係 0%。估計 +110–150 DPS。",
+     "2. Hit：黃字技能 miss 11–18%（BT/WW/HS），白字 miss 更高。Lionheart Helm（+2% Hit）+ Devilsaur 兩件（+2% Hit）係標準補法，peer 10/11 有 Lionheart。",
+     "3. Cleave：多目標 boss 幾乎冇用 Cleave（Gloomlurker 0、Sylvestris 0、Bandalar 6），全部用 Heroic Strike 代替。2+ 目標喺 melee 範圍就 queue Cleave 唔好 HS，估計三場 +150–240 DPS。",
+     "4. Sunder Armor：團隊覆蓋 6/7 場得 0–42%，peer 95–99%。MT 係聖騎+熊，冇 Sunder，呢個責任要落喺兩個 Fury 身上：開波各打 2–3 下疊滿 5 層，之後每 25 秒補一次。呢樣係全團物理 +15–20%，唔係個人問題。",
+     "5. 消耗品同 buff 維持：冇食物、冇 Firewater、冇 Mighty Rage Potion，Flask 中途過期到 Priestess 完全冇 buff。Battle Shout 覆蓋 41–87%，peer 98–100%。Wipe 之後要全團 re-buff check。"
     ]
    },
    {
-    "h": "要改善",
+    "h": "團隊結構",
     "items": [
-     "死亡太多：21 場 boss 戰合共真死約 138 人次（假死唔計，見更正），Fishball 同 Crea 各 10 次、Curry 同 Hellos 各 9 次。Gharalis 一 pull kill 但死 14 個，Kathris kill 死 17 個——kill 到唔等於打得好，呢種死法去到 Restoration 就過唔到。",
-     "Restoration of Ala'ro 四次 wipe 係今晚真正嘅牆：Druid of the Talon 嘅 Debilitate 一直 channel 喺 Ala'ro 身上（每場 84k-135k 傷害），Ala'ro 血每場都跌到約 1%。最後一 pull 打到 Aelandra 死、Sylandris 剩 3.5%，但 Ala'ro 守唔住。改善方向：Druid of the Talon 一出即刻集火/打斷 Debilitate，指定一個 healer 專門睇 Ala'ro 血，唔好等佢殘先救；Lunar Rage 嗰下全團散開，頭兩 pull 都係 Lunar Rage 一次過掃死 3-4 個。",
-     "Priestess 頭幾 pull 死因好集中：Lunar Mark 疊層 tick 死人（每場食傷 38k-86k 排第一），Curry 喺頭兩 pull 都係俾 Lunar Mark tick 死。Mark 層數高嗰陣要提早叫 healer 集中奶或者自己開保命，唔好等殘血先出聲。Kill 場只死 4 個，證明機制學識咗，係頭幾 pull 交學費交得貴。",
-     "Gharalis Boiling Scream 佔全團食傷 275k，Curry 開打 56 秒就死。呢隻 boss 嘅站位/距離要全團統一，melee 同 ranged 唔好企埋一齊食 scream。",
-     "Healer 分工要寫明邊個主力邊個 flex：今晚 Jimothy、Nick 實際做咗主力 healer，但 signup 寫嘅係 Balance/Elemental。開打前講明邊個奶邊個 DPS，唔好打到一半先發現邊個喺度奶。"
+     "Interrupt：17 次成功斷法全部喺 Kathris Shriek，Km 9、Fishball 3、Curry 1，其餘 17 人 0。下次寫明 interrupt rotation，唔好靠自覺。",
+     "Dispel：Arleo 一個人做大半（kill 場 53 次），要指定第二 dispel 負責人，Arleo 一死就斷層。",
+     "治療：Nick+Jimothy 係核心，Archuma 盾同救場價值唔可以用 HPS 排名衡量，Jerry 問題係生存唔係輸出。",
+     "Ala'ro 未過係生存/機制問題，唔係 DPS 天花板：保護 Ala'ro、Talon Debilitate 要處理、Lucent Beam 唔可以 dispel 要走出光束。",
+     "早死決定成敗：乾淨 kill 死 0–1 人，亂 kill 死 14–17 人。開波頭 60 秒保護坦同治療。"
     ]
    },
    {
-    "h": "個人（Curry）",
+    "h": "下次 Raid 行動清單",
     "items": [
-     "全晚 boss 戰合共 215 DPS 排第 14（20 人），kill 場入面：Gloomlurker 384、Kathris 346、Sylvestris 384、Priestess 291，排 11-14 名。輸俾 Leung（全晚 526）、Meme（487）好多，差距主要係死亡同轉 tank，唔係單純 rotation。",
-     "死 9 次係最大問題：Gharalis 開打 56 秒死、Ancient 俾 Spore Explosion + Rotting Breath 一齊打死、Priestess 頭幾 pull 俾 Lunar Mark tick 死。Fury 死咗 DPS 就係零，企位同保命（Death Wish 期間尤其）要排喺輸出之前。",
-     "Bloodthirst 頻率有改善但未夠：Sylvestris 228 秒打 21 下、Priestess kill 209 秒 16 下、Gloomlurker 220 秒 17 下，約 4.6-5.5 次/分鐘，比 24/12 BD 嗰陣約一半 CD 好咗，但 6 秒 CD 上限係 10 次/分鐘，仲有大段距離。Whirlwind 約 2.4 次/分鐘同樣偏疏。",
-     "Battle Shout uptime 有進步：Sylvestris 87%、Priestess kill 85%、Restoration 88-89%，比 BD 嗰陣 61-79% 好；但 Gloomlurker 得 53%、Kathris kill 得 56%，開打前 shout 咗就唔好等甩晒先補，目標全場 95%。",
-     "Heroic Strike queue 保持到（全晚 111 下，佔傷害 6.3%），Execute 127 下尾段做得好。但 Sunder 27 下、Thunder Clap 34 下、切 stance 50 幾次，utility 又開始食 GCD——Battalion 嗰場你直頭轉咗 tank（BT 0 下、Shield Slam 有打），嗰場唔計，但其他場 utility 要分俾 Dying/Mereum 兩個 Ret，唔好自己全包。",
-     "下次目標好具體：唔好早死（頭 1 分鐘唔死）、BT 撳到 6 次/分鐘以上、Battle Shout 全場 95%、utility 交俾 Ret。做到呢四樣，你 DPS 自然上返頭十，唔使換 gear。"
-    ]
-   },
-   {
-    "h": "逐 Boss 數字",
-    "items": [
-     "Bandalar：log 截斷，結果冇記錄。",
-     "Old Gloomlurker：2 次 false pull（2 秒、4 秒）後 kill 3:40，零死亡，raid DPS 6,757。",
-     "Gharalis the Abyssal：1 pull kill 5:34，死 14 個，raid DPS 6,971 / HPS 1,733。",
-     "Kathris the Haunted：wipe 3:53（boss 剩 7%）、kill 4:11，kill 場死 17 個，raid DPS 6,513。",
-     "Ancient of Decay：1 pull kill 3:05，死 5 個，raid DPS 6,586。",
-     "Time-Lost Battalion：1 pull kill 4:08，死 4 個，raid DPS 6,453。",
-     "Sylvestris and Stormwraith：1 pull kill 3:48，死 1 個，raid DPS 8,688（全晚最高）。",
-     "Priestess of the Eclipse（Anara Chillwind）：7 次 wipe（最好一次 boss 剩 14.2%）後 kill 3:29，kill 場死 4 個，raid DPS 5,608 / HPS 1,663。",
-     "The Restoration of Ala'ro：4 次 wipe 未過，最後一 pull 3:56 打死 Aelandra、Sylandris 剩 3.5%，但 Ala'ro 俾 Debilitate 打到約 1% 血。下次主攻呢隻。",
-     "全晚 boss 戰合計：raid DPS 約 5,613、HPS 約 1,375；DPS 頭三 Leung 526、Meme 487、Ericc 453；HPS 頭三 Jimothy 394、Nick 323、Archuma 204。"
+     "免費即做：Sunder opener 分工寫明；多目標 Cleave 代替 HS；Berserker Rage/Reckless Swings on CD；停 Demoralizing Shout/Thunder Clap（熊 Demo Roar + 聖騎 Vindication 已覆蓋）；Death Wish 開波 0:05 用，第二次啱 Execute。",
+     "附魔消耗品：雙手 Crusader + 雙手磨刀石；核心裝備附魔補齊；食物+Firewater+Mighty Rage；wipe 後 re-buff。",
+     "裝備：Blackhand's Breadth（UBRS quest，免費）換 Barov Peasant Caller；Mark of Fordring 換坦頸；Lionheart Helm 補 Hit。",
+     "開波前 check：雙手有石？re-buff 齊？Battle Shout 100%？Sunder 分工？Cleave 掣就位？冷卻排好？"
     ]
    },
    {
@@ -428,8 +494,8 @@
      "Crea-Forever（DPS）：403 DPS，火法 rotation 同 Hellos 接近，dispel 4 次。改善：kill 死 3 次、2 次第一個死，企位。",
      "Hellos-Udd（DPS）：384 DPS，kill 死 4 次，零消耗品。改善：生存同藥水，rotation 本身冇問題。",
      "Dying-Sufferer（DPS）：356 DPS，kill 只死 1 次生存最好，dispel 13 次（全晚）。改善：輸出再推高就係全能型。",
-     "Curry-Fishball（DPS）：344 DPS，BT 約每 11.3 秒一下係 warrior 基準，boss interrupt 3 次。改善：DTPS 係 DPS 最高、死 10 次，melee 企位食傷太多，靠 Healthstone 撐。",
-     "Curry-Supersaiyan（DPS/OT）：250 DPS 受兩場拉低（Gharalis 早死、Time-Lost OT 坦 adds），正常 Fury 場 327 vs Fishball 335 接近打平。改善：每下傷害（AP/gear）、Flurry uptime 37% vs 62%、企位 dodge 45 vs 16 要企得再後，Battle Shout 要有人分擔。"
+     "Curry-Fishball（DPS）：344 DPS，BT 節奏係 warrior 基準，boss interrupt 3 次。改善：同 Curry 一樣要孭 Sunder opener（兩人各 2–3 下開波疊滿 5 層），DTPS 係 DPS 最高、死 10 次，melee 企位食傷太多。",
+     "Curry-Supersaiyan（DPS/OT）：kill aggregate 250 DPS 受早死+OT 場拉低；5 場生存 DPS boss 平均 368 DPS、parse 約 11%。同 kill time、同 ilvl Fury peer 平均 969 DPS，差距唔係手法崩，係五個可修漏洞：16/17 槽冇附魔（雙手冇 Crusader、MH 冇磨刀石）、Hit 唔夠黃字 miss 11–18%、多目標 boss Cleave 幾乎 0（Gloomlurker/Sylvestris 都係 0）、Sunder 冇人維持、Battle Shout 覆蓋 41–87%。修好呢五樣先再談 rotation。"
     ]
    }
   ]
