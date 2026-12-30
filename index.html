@@ -586,12 +586,13 @@ function scorecard(){
     const dd=Object.values(e.deaths).reduce((a,v)=>a+v,0);
     const top=topN(e.dmg,1)[0],topH=topN(e.heal,1)[0];
     const sund=e.dur?Math.min(100,(e.sunderUp||0)/e.dur*100):0;
+    const trunc=e.dur<=2;
     return `<tr class="clickable" data-score="${i}"><td>${esc(e.name)}</td>
-      <td>${e.success==="1"?'<span class="kill">KILL</span>':'<span class="wipe">WIPE</span>'}</td>
-      <td>${mmss(e.dur)}</td><td>${fmt(td/e.dur)}</td><td>${fmt(th/e.dur)}</td><td>${dd}</td>
-      <td class="${sund>=80?"up":sund>=40?"":"down"}">${sund.toFixed(0)}%</td>
-      <td>${top?esc(top[0])+" "+fmt(top[1]/e.dur):"-"}</td>
-      <td>${topH?esc(topH[0])+" "+fmt(topH[1]/e.dur):"-"}</td></tr>`;}).join("");
+      <td>${trunc?'<span class="muted">截斷</span>':e.success==="1"?'<span class="kill">KILL</span>':'<span class="wipe">WIPE</span>'}</td>
+      <td>${trunc?"—":mmss(e.dur)}</td><td>${trunc?"—":fmt(td/e.dur)}</td><td>${trunc?"—":fmt(th/e.dur)}</td><td>${trunc?"—":dd}</td>
+      <td class="${sund>=80?"up":sund>=40?"":"down"}">${trunc?"—":sund.toFixed(0)+"%"}</td>
+      <td>${!trunc&&top?esc(top[0])+" "+fmt(top[1]/e.dur):"-"}</td>
+      <td>${!trunc&&topH?esc(topH[0])+" "+fmt(topH[1]/e.dur):"-"}</td></tr>`;}).join("");
   return `<h3 class="sec">逐 Boss Scorecard</h3><div class="tblwrap"><table>
     <tr><th>Boss</th><th>結果</th><th>時間</th><th>團 DPS</th><th>團 HPS</th><th>死</th><th>Sunder</th><th>Top DPS</th><th>Top Heal</th></tr>
     ${rows}</table></div><p class="muted">Sunder = Sunder Armor 喺目標身上嘅覆蓋率，低過 40% 標紅——物理 DPS 會直接蝕。撳行切換去嗰場。</p>`;
