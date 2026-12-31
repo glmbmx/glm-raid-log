@@ -2811,6 +2811,30 @@
                      "fingerprint":  "1597c1b49c8478ec",
                      "path":  "data/inbox/CurrySupersaiyan/1597c1b49c8478ec/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "",
+                     "members":  [
+                                     "Hellos-Udd",
+                                     "Leung-Kaho",
+                                     "Curry-Supersaiyan",
+                                     "Noisaro-Oldeye",
+                                     "Zeta-Zeta",
+                                     "Nick-Hk",
+                                     "Crea-Forever",
+                                     "Cattlefish-Keroppi",
+                                     "Dying-Sufferer",
+                                     "Jerry-Shing"
+                                 ],
+                     "logBytes":  2514915,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Amethrax"
+                                    ],
+                     "uploadedAt":  "2026-12-31T23:48:22",
+                     "fingerprint":  "36543ec891cba066",
+                     "path":  "data/inbox/CurrySupersaiyan/36543ec891cba066/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
