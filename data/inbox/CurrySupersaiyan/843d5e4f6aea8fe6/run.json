@@ -1,0 +1,19 @@
+{
+    "zone":  "Dire Maul",
+    "members":  [
+                    "Yagami-Leitox",
+                    "Cat-Qt",
+                    "Curry-Supersaiyan",
+                    "Reiko-Forever",
+                    "Mage-Icien"
+                ],
+    "logBytes":  325847,
+    "lootEntries":  0,
+    "encounters":  [
+                       "Immol\u0027thar"
+                   ],
+    "uploadedAt":  "2027-01-01T02:52:25",
+    "fingerprint":  "843d5e4f6aea8fe6",
+    "path":  "data/inbox/CurrySupersaiyan/843d5e4f6aea8fe6/WoWCombatLog.txt.gz.b64",
+    "account":  "CurrySupersaiyan"
+}
