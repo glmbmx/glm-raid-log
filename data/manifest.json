@@ -2835,6 +2835,30 @@
                      "fingerprint":  "36543ec891cba066",
                      "path":  "data/inbox/CurrySupersaiyan/36543ec891cba066/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "",
+                     "members":  [
+                                     "Hellos-Udd",
+                                     "Leung-Kaho",
+                                     "Curry-Supersaiyan",
+                                     "Noisaro-Oldeye",
+                                     "Zeta-Zeta",
+                                     "Nick-Hk",
+                                     "Crea-Forever",
+                                     "Cattlefish-Keroppi",
+                                     "Dying-Sufferer",
+                                     "Jerry-Shing"
+                                 ],
+                     "logBytes":  3394563,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Elder Tangleclaw"
+                                    ],
+                     "uploadedAt":  "2027-01-01T00:08:45",
+                     "fingerprint":  "973b63292bffaa88",
+                     "path":  "data/inbox/CurrySupersaiyan/973b63292bffaa88/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
