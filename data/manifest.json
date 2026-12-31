@@ -2619,6 +2619,30 @@
                      "fingerprint":  "347b310987eaf4f9",
                      "path":  "data/inbox/CurrySupersaiyan/347b310987eaf4f9/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "",
+                     "members":  [
+                                     "Hellos-Udd",
+                                     "Leung-Kaho",
+                                     "Curry-Supersaiyan",
+                                     "Noisaro-Oldeye",
+                                     "Zeta-Zeta",
+                                     "Nick-Hk",
+                                     "Crea-Forever",
+                                     "Cattlefish-Keroppi",
+                                     "Dying-Sufferer",
+                                     "Jerry-Shing"
+                                 ],
+                     "logBytes":  3816044,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Well of Sorrow"
+                                    ],
+                     "uploadedAt":  "2026-12-31T22:26:47",
+                     "fingerprint":  "930cf9256ef4ba61",
+                     "path":  "data/inbox/CurrySupersaiyan/930cf9256ef4ba61/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
