@@ -584,5 +584,214 @@
     ]
    }
   ]
+ },
+ "347b310987eaf4f9": {
+  "title": "Barrow Deeps 31-12（Save 1）— 6 boss kill，深度覆盤（1-1 重算）",
+  "updated": "2027-01-01",
+  "sections": [
+   {
+    "h": "結論",
+    "verdict": "6 隻 boss 全 kill（Chillhowl、Well of Sorrow、Khalith、Amethrax、Elder Tangleclaw、Ravus & Darlissa），13 pulls、總戰鬥 38:58、真死亡 66（Feign Death 已剔除，boss fights only）。贏喺執行修正速度：Khalith dispel 由 14 次加到 kill 場 60 次、Amethrax 由 0:05 滅團拉到 3:12 零死 kill、Ravus 第二 pull 就過。輸嘅位好集中：Khalith 前三 pull 同 Amethrax 中段係全晚死亡大戶，charm bait 仍然唔乾淨（healer 都中過），消耗品全團偏少。Loot 記錄仍然係 0（addon 未記錄到），Curry 今晚攞到 Corrupted Gloves of the Harbinger 同 Deepscar Knucklebreaker 係人手記錄，唔係 log 數字。",
+    "items": [
+     "同 25-12 Save 2 kill 時間對照（團內歷史對照，唔係 parse）：Khalith 4:00（25-12：4:20）、Well of Sorrow 4:06（4:26）、Elder Tangleclaw 4:20（4:35），三隻都快咗，輸出面有進步。",
+     "Peer/parse 說明：今晚冇 Warcraft Logs parse 數據，以下全部係團內排名同自己 log 重算，唔好當全服水平。Well of Sorrow 同 Ravus 嘅總傷害包 Power Overwhelming 脈衝同打 charmed 隊友嘅 friendly fire，scorecard 用 NPC 傷害計 raid DPS，先至唔會谷大。",
+     "全晚 0 次 interrupt 記錄：今晚 boss 冇需要打斷嘅關鍵 cast，唔好當冇人做 interrupt 嚟鬧。",
+     "Buff 覆蓋率只計戰鬥中途 apply 嘅 aura，開波前上嘅 buff log 入面冇起點，數字會低估，唔用嚟批評個人。"
+    ]
+   },
+   {
+    "h": "逐 Boss Scorecard",
+    "table": {
+     "head": [
+      "Boss",
+      "時間",
+      "結果",
+      "Raid DPS（NPC）",
+      "Raid HPS",
+      "死亡",
+      "Sunder",
+      "備註"
+     ],
+     "rows": [
+      [
+       "Chillhowl #1",
+       "2:47",
+       "KILL",
+       "3190",
+       "863",
+       "0",
+       "98%",
+       "—"
+      ],
+      [
+       "Well of Sorrow #1",
+       "4:06",
+       "KILL",
+       "4062",
+       "1677",
+       "4",
+       "97%",
+       "—"
+      ],
+      [
+       "Khalith #1",
+       "1:50",
+       "WIPE",
+       "2353",
+       "673",
+       "9",
+       "75%",
+       "最低 29%"
+      ],
+      [
+       "Khalith #2",
+       "3:58",
+       "WIPE",
+       "2901",
+       "964",
+       "10",
+       "68%",
+       "最低 6%"
+      ],
+      [
+       "Khalith #3",
+       "2:38",
+       "WIPE",
+       "2719",
+       "797",
+       "9",
+       "87%",
+       "最低 36%"
+      ],
+      [
+       "Khalith #4",
+       "4:00",
+       "KILL",
+       "3209",
+       "1008",
+       "0",
+       "90%",
+       "—"
+      ],
+      [
+       "Amethrax #1",
+       "0:05",
+       "WIPE",
+       "1460",
+       "152",
+       "2",
+       "0%",
+       "最低 46%"
+      ],
+      [
+       "Amethrax #2",
+       "1:41",
+       "WIPE",
+       "1415",
+       "354",
+       "9",
+       "44%",
+       "最低 21%"
+      ],
+      [
+       "Amethrax #3",
+       "3:33",
+       "WIPE",
+       "2787",
+       "873",
+       "10",
+       "93%",
+       "最低 0%"
+      ],
+      [
+       "Amethrax #4",
+       "3:12",
+       "KILL",
+       "3561",
+       "868",
+       "0",
+       "92%",
+       "—"
+      ],
+      [
+       "Elder Tangleclaw #1",
+       "4:20",
+       "KILL",
+       "3171",
+       "847",
+       "1",
+       "51%",
+       "—"
+      ],
+      [
+       "Ravus & Darlissa #1",
+       "2:22",
+       "WIPE",
+       "1977",
+       "772",
+       "8",
+       "97%",
+       "—"
+      ],
+      [
+       "Ravus & Darlissa #2",
+       "4:21",
+       "KILL",
+       "2242",
+       "927",
+       "4",
+       "99%",
+       "—"
+      ]
+     ]
+    },
+    "items": [
+     "Chillhowl 2:47 一 pull 零死 kill，Sunder 98%，係全晚最乾淨一場。Blizzard 57k 同 Stalagmite Upheaval 36k 係主要 raid 傷害，healer 輕鬆接得住。",
+     "Well of Sorrow 4:06 kill 死 4 個：Crea 3:20 Merciless Flood、Nick 3:23、Curry 3:57 Hydraulic Press、Cattlefish 4:05（boss 死前一秒）。Power Overwhelming 全團食咗 194k，係最大傷害來源，stack 疊得耐先清池嘅人要留意，唔好貪 DPS 拖到 20 層以上。",
+     "Khalith 四 pull 先過，係全晚最大嘅牆（詳見 wipe 逐 pull）。Kill 場 4:00 零死，Zeta 一個人 dispel 40 次、Dying 20 次，Ruinous Blight 175k 傷害硬食都過到，證明 dispel 分工啱咗就唔使驚。",
+     "Amethrax 四 pull：第一 pull 0:05 就死 healer（開波 aggro/企位事故），第二 pull 1:41 Curry 0:40 先死之後崩，第三 pull 打到 boss 0.3% 先全滅（Geode Pulse 3:13 一下死三個），第四 pull 3:12 零死 kill。Geode Pulse 全晚係 Amethrax 最大殺手，kill 場都食 88k。",
+     "Elder Tangleclaw 4:20 一 pull kill，只死 Hellos 一個（1:13 Flame Nova，Fire Totem 未清就企喺 nova 範圍）。Crushing Waters bubble 中咗 5 次全部救到，totem 處理合格；Sunder 得 51% 係因為 Curry 今場打 Fury、Dying 做 MT，冇專人補 Sunder。",
+     "Ravus & Darlissa 兩 pull 過：wipe 場 1:52 Dying 死 Out With a Bang 之後連鎖崩；kill 場 4:21 死 4 個（Crea 1:22 Passion Nova、Hellos 3:24 Wicked Discharge 池、Curry 4:05 Ravish、Dying 4:19 boss 死前）。Charm 中嘅人 kill 場係 Nick 5 次、Leung 3 次、Zeta 2 次、Cattlefish 同 Hellos 各 1 次——bait 組大致成立，但 healer Cattlefish 都中過一次，企位仲有得收緊。打 charmed 隊友嘅 friendly fire kill 場 68k，係必要成本，唔計入 DPS 排名。"
+    ]
+   },
+   {
+    "h": "Wipe 逐 Pull 原因",
+    "items": [
+     "Khalith #1（1:50，boss 最低 29%）：dispel 得 14 次（Zeta 7 + Dying 7），Ruinous Blight 疊到 Leung 1:06 先死，之後 40 秒內死 9 個。死因唔係 DPS，係 dispel 人手未分配好。",
+     "Khalith #2（3:58，boss 最低 6.5%）：dispel 加到 41 次，打到 6.5% 先崩，Zeta 3:20 先死、Dying 3:33 跟住，tank 一死全團 25 秒內死晒。差少少，係續航/尾段 dispel 壓力問題。",
+     "Khalith #3（2:38，boss 最低 36%）：Dying 2:09 先死（Melee），tank 倒下即崩。呢 pull dispel 33 次唔算少，但 MT 血線守唔住，healer 要預留大治療俾 Dying 嘅 Dreadful Pierce 窗口。",
+     "Amethrax #1（0:05）：開波 3 秒 Cattlefish（healer）就俾 boss melee 打死，Zeta 5 秒跟住。呢個係 pull 事故：tank 未接穩之前 healer/DPS 唔好郁，唔好當正常 wipe 計。",
+     "Amethrax #2（1:41，boss 最低 21%）：Curry 0:40 死 Crystal Breaker，tank 少一個之後 Geode Pulse 加 melee 慢慢蠶食，1:24 Dying 都死埋就完。Crystal Breaker 嗰下要開 defensive 或者換 tank 頂。",
+     "Amethrax #3（3:33，boss 最低 0.3%）：最唔抵一 pull。Hellos 0:45 先死一次（battle res 拉起，3:00 再死），尾段 Geode Pulse 3:13 同一秒殺 Crea、Cattlefish、Zeta 三個，之後 Frost Giant 清場。尾段全團血線低嗰陣 Geode Pulse 要全團開保命/食藥，唔好等 healer。",
+     "Ravus #1（1:52 起崩，2:22 完）：Dying 1:52 死喺 Out With a Bang，tank 一少一隻 boss 就亂打，Nick、Crea、Curry 連續俾 melee 拍死。Tank 中炸彈要即刻同另一 tank 講聲、自己走位唔好帶 boss 入人群，healer 預判 Ravish 加炸彈嘅疊加傷害。"
+    ]
+   },
+   {
+    "h": "逐人分析",
+    "items": [
+     "Leung-Kaho（Rogue，DPS）：全晚團內 DPS 第一，kill 場平均 739 DPS，六隻 kill boss 全部排第一（Well 990、Amethrax 840、Tangleclaw 754）。Death Mark/Hemorrhage/Rupture 輪換完整，消耗品用咗 7 次全團最多，態度同輸出都係標杆。要改善：死咗 6 次，Khalith #1 係全團第一個死（Blight），rogue 血薄，Blight 疊高嗰陣要自己食藥/開保命，唔好等 dispel。",
+     "Hellos-Udd（Mage，DPS）：kill 場 483 DPS 排第二組，Scorch/Pyroblast/Fire Blast 輪換好，spell miss 得 16 次，Hit 明顯夠。但死咗 9 次全團最多，Tangleclaw 唯一死者就係佢（Flame Nova），Ravus kill 場死喺 Wicked Discharge 池。輸出冇問題，生存意識係唯一課題：池同 nova 要即刻郁，唔好貪 cast。",
+     "Nick-Hk（Shaman，DPS）：kill 場 487 DPS，Lightning Bolt 686 次好穩定，Ravus charm 中咗 5 次做 bait 做得稱職。要改善：Lightning Bolt miss 47 次，Hit 未夠；全晚 0 消耗品；Khalith 冇幫手 dispel poison（shaman 本身有得解），下次 Khalith 預先分配佢入 dispel 輪換，Zeta 唔使一個人揹 40 次。",
+     "Noisaro-Oldeye（Hunter，DPS）：kill 場 440 DPS，全晚只死 2 次，生存全團最好，Auto Shot/Serpent Sting/Aimed Shot 節奏穩，miss 極少。Ravus 打 charmed 隊友 26k 係全團最多，救人反應快。要改善：Multi-Shot 得 6 次，多目標場可以再進取少少；消耗品得 1 次。",
+     "Crea-Forever（Mage，DPS）：kill 場 391 DPS，Scorch 輪換完整，但 spell miss 65 次（Scorch 36、Fire Blast 19）係全團最明顯嘅 Hit 缺口，同 Hellos 嘅 16 次差好遠，補 Hit 係最直接嘅 DPS 提升。死咗 8 次，Well 第一個死、Ravus kill 場 1:22 死 Passion Nova，企位要離 boss 30 碼外或者預判 nova 時間。",
+     "Zeta-Zeta（Retribution Paladin，DPS/支援）：kill 場 366 DPS 加 45 HPS，唔係純 DPS 咁簡單——Khalith kill 場 dispel 40 次係全場 MVP 級支援，冇佢嗰場過唔到。Cleanse 全晚 99 次。要改善：DPS 本身仲有空間，Seal/Judgement 節奏可以再密；死咗 7 次，Amethrax #1 開波 5 秒死要避免搶 aggro。",
+     "Curry-Supersaiyan（Warrior，Tank/客串 Fury）：角色全晚最雜——Well、Amethrax、Ravus 做 tank，Khalith 做 Hamstring/Sunder 工具人，Tangleclaw 打 Fury（244 DPS，Bloodthirst 23 次節奏合格）。Tank 場 Sunder 覆蓋 Chillhowl 98%、Well 97%、Ravus 99% 好好；Shield Block/Shield Slam/Revenge 輪換密。要改善：Sunder miss 72 次（約兩成），Hit 唔夠令 Sunder 同 Shield Slam（miss 36 次）成日落空，threat 同 debuff 都受影響；Khalith 三場 wipe DPS 得 17–111，工具人定位可以接受，但 Hamstring 嗰陣要留意自己血線；死咗 8 次，Amethrax Crystal Breaker 同 Ravus Ravish 嗰兩下要預開 Shield Wall/Last Stand，唔好留到死先用。",
+     "Dying-Sufferer（Protection Paladin，Tank）：全晚食傷害最多（767k），Khalith、Tangleclaw、Ravus 都係佢做 MT 頂最痛嗰隻，Holy Shield/Consecration/Judgement 輪換完整，仲幫手 dispel 49 次。要改善：死咗 7 次，Khalith #3 同 Ravus #1 都係佢先死引發崩團，嗰兩個窗口（Dreadful Pierce、Out With a Bang 加 Ravish）要預開保命同出聲叫 healer 預讀；melee miss/parry/dodge 合計好高，Hit/expertise 補返會令 threat 穩好多。",
+     "Cattlefish-Keroppi（Restoration Druid，Healer）：kill 場 581 HPS 全團第一，Rejuvenation 458 次鋪得好密，overheal 18% 合理，Innervate 用咗 10 次、Rebirth 4 次救場意識好。要改善：死咗 6 次，包括 Amethrax #1 開波 3 秒同 Well 最後一秒，healer 企位要再保守少少；Khalith 冇 dispel 記錄（druid 解唔到 poison 係職業限制，唔怪佢，係分配問題）。",
+     "Jerry-Shing（Holy Paladin，Healer）：kill 場 345 HPS，Holy Light/Flash of Light 比例合理，overheal 14% 全團最低，Khalith 幫手 dispel 21 次。要改善：HPS 同 Cattlefish 差一截，尾段大壓力場（Amethrax #3 Geode Pulse）要再進取啲預讀 Holy Light；全晚 0 消耗品，mana 藥要帶；死咗 6 次，Ravus wipe 場死 Ravish 係 tank 倒下之後嘅連鎖，唔算佢錯。"
+    ]
+   },
+   {
+    "h": "下次 Raid 行動清單",
+    "items": [
+     "Khalith dispel 預先分配：Zeta + Dying + Jerry + Nick 四個人輪換，唔好再等 wipe 先加人；第一 pull 就要用 kill 場嘅 60 次標準。",
+     "Amethrax：開波 tank 接穩先郁；Crystal Breaker 預開 defensive；尾段 Geode Pulse 全團食藥/開保命，唔好重演 0.3% 全滅。",
+     "Ravus bait 組固定 2–3 人企最遠、其他人企近過佢哋，healer 唔好企到最遠；tank 中 Out With a Bang 即刻出聲。",
+     "補 Hit：Crea（spell miss 65）、Nick（Lightning Bolt miss 47）、Curry（Sunder miss 72）三個人 Hit 缺口最明顯，補咗即刻見效。",
+     "消耗品：除 Leung（7 次）同 Curry（4 次）之外全團接近零，healing/mana 藥同保命藥下次人人帶齊，尾段唔好慳。",
+     "Loot 記錄仍然係 0：addon 未記錄到任何 loot，Curry 兩件新裝係人手記。下次 rare 以上 drop 留意有冇「Loot recorded」字句，冇就係 addon 版本問題，要跟進。"
+    ]
+   }
+  ]
  }
 }
