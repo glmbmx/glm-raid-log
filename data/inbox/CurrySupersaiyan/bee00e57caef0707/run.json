@@ -1,0 +1,19 @@
+{
+    "zone":  "Dire Maul",
+    "members":  [
+                    "Yagami-Leitox",
+                    "Cat-Qt",
+                    "Curry-Supersaiyan",
+                    "Reiko-Forever",
+                    "Mage-Icien"
+                ],
+    "logBytes":  478821,
+    "lootEntries":  0,
+    "encounters":  [
+                       "Tendris Warpwood"
+                   ],
+    "uploadedAt":  "2027-01-01T02:16:52",
+    "fingerprint":  "bee00e57caef0707",
+    "path":  "data/inbox/CurrySupersaiyan/bee00e57caef0707/WoWCombatLog.txt.gz.b64",
+    "account":  "CurrySupersaiyan"
+}
