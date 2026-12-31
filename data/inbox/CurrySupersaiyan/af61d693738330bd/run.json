@@ -1,0 +1,24 @@
+{
+    "zone":  "",
+    "members":  [
+                    "Hellos-Udd",
+                    "Leung-Kaho",
+                    "Curry-Supersaiyan",
+                    "Noisaro-Oldeye",
+                    "Zeta-Zeta",
+                    "Nick-Hk",
+                    "Crea-Forever",
+                    "Cattlefish-Keroppi",
+                    "Dying-Sufferer",
+                    "Jerry-Shing"
+                ],
+    "logBytes":  3002725,
+    "lootEntries":  0,
+    "encounters":  [
+                       "Khalith the Dreadspinner"
+                   ],
+    "uploadedAt":  "2026-12-31T22:49:10",
+    "fingerprint":  "af61d693738330bd",
+    "path":  "data/inbox/CurrySupersaiyan/af61d693738330bd/WoWCombatLog.txt.gz.b64",
+    "account":  "CurrySupersaiyan"
+}
