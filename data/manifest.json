@@ -2983,6 +2983,25 @@
                      "fingerprint":  "843d5e4f6aea8fe6",
                      "path":  "data/inbox/CurrySupersaiyan/843d5e4f6aea8fe6/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Dire Maul",
+                     "members":  [
+                                     "Yagami-Leitox",
+                                     "Cat-Qt",
+                                     "Curry-Supersaiyan",
+                                     "Reiko-Forever",
+                                     "Mage-Icien"
+                                 ],
+                     "logBytes":  289280,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Prince Tortheldrin"
+                                    ],
+                     "uploadedAt":  "2027-01-01T02:55:03",
+                     "fingerprint":  "d913e7fd5c7eb077",
+                     "path":  "data/inbox/CurrySupersaiyan/d913e7fd5c7eb077/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
