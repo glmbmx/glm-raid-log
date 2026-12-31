@@ -2945,6 +2945,25 @@
                      "fingerprint":  "67e91c3cf9d6bd26",
                      "path":  "data/inbox/CurrySupersaiyan/67e91c3cf9d6bd26/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Dire Maul",
+                     "members":  [
+                                     "Yagami-Leitox",
+                                     "Cat-Qt",
+                                     "Curry-Supersaiyan",
+                                     "Reiko-Forever",
+                                     "Mage-Icien"
+                                 ],
+                     "logBytes":  247022,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Illyanna Ravenoak"
+                                    ],
+                     "uploadedAt":  "2027-01-01T02:35:24",
+                     "fingerprint":  "5e1d3219335e2f0d",
+                     "path":  "data/inbox/CurrySupersaiyan/5e1d3219335e2f0d/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
