@@ -3174,6 +3174,25 @@
                      "fingerprint":  "0b03f25b795b587f",
                      "path":  "data/inbox/CurrySupersaiyan/0b03f25b795b587f/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Blackrock Spire",
+                     "members":  [
+                                     "Curry-Supersaiyan",
+                                     "Myfate-Spirit",
+                                     "Skydawnstar-Gonson",
+                                     "Jerry-Shing",
+                                     "Kev-Fc"
+                                 ],
+                     "logBytes":  302348,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Halycon"
+                                    ],
+                     "uploadedAt":  "2027-01-01T17:09:58",
+                     "fingerprint":  "aaf53d00400abbe8",
+                     "path":  "data/inbox/CurrySupersaiyan/aaf53d00400abbe8/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
