@@ -3026,6 +3026,30 @@
                      "fingerprint":  "6788c6d26bc6ee26",
                      "path":  "data/inbox/CurrySupersaiyan/6788c6d26bc6ee26/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Upper Blackrock Spire",
+                     "members":  [
+                                     "Leung-Kaho",
+                                     "Kss-Gravesoul",
+                                     "Curry-Supersaiyan",
+                                     "Smjwater-Sliverskin",
+                                     "Myfate-Spirit",
+                                     "Derek-San",
+                                     "Skydawnstar-Gonson",
+                                     "Jerry-Shing",
+                                     "Jonuts-Surprise",
+                                     "Kev-Fc"
+                                 ],
+                     "logBytes":  705009,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Warchief Rend Blackhand"
+                                    ],
+                     "uploadedAt":  "2027-01-01T16:21:17",
+                     "fingerprint":  "1c31f3ab46888597",
+                     "path":  "data/inbox/CurrySupersaiyan/1c31f3ab46888597/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
