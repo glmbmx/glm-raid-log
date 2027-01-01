@@ -1,0 +1,24 @@
+{
+    "zone":  "Blackrock Spire",
+    "members":  [
+                    "Hellos-Udd",
+                    "Leung-Kaho",
+                    "Curry-Supersaiyan",
+                    "Zeta-Zeta",
+                    "Meme-Mormor",
+                    "Crea-Forever",
+                    "Curry-Fishball",
+                    "Cattlefish-Keroppi",
+                    "Jerry-Shing",
+                    "Kev-Fc"
+                ],
+    "logBytes":  809185,
+    "lootEntries":  0,
+    "encounters":  [
+                       "The Beast"
+                   ],
+    "uploadedAt":  "2027-01-01T22:37:47",
+    "fingerprint":  "3a527b4477490d2e",
+    "path":  "data/inbox/CurrySupersaiyan/3a527b4477490d2e/WoWCombatLog.txt.gz.b64",
+    "account":  "CurrySupersaiyan"
+}
