@@ -3279,6 +3279,30 @@
                      "fingerprint":  "14f98391ef8fd137",
                      "path":  "data/inbox/CurrySupersaiyan/14f98391ef8fd137/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Blackrock Spire",
+                     "members":  [
+                                     "Alemdalenda-Rld",
+                                     "Ketamine-Slapper",
+                                     "Curry-Supersaiyan",
+                                     "Shiraz-Viognier",
+                                     "Propan-Littleshee",
+                                     "Dying-Sufferer",
+                                     "Necro-Theelia",
+                                     "Soulz-Loneshadowz",
+                                     "Masee-Lawl",
+                                     "Ibraak-Sorrowfall"
+                                 ],
+                     "logBytes":  1166127,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "The Beast"
+                                    ],
+                     "uploadedAt":  "2027-01-01T21:23:31",
+                     "fingerprint":  "34105a0b98d4cd1d",
+                     "path":  "data/inbox/CurrySupersaiyan/34105a0b98d4cd1d/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
