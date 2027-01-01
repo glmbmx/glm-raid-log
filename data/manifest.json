@@ -3808,6 +3808,21 @@
                      "fingerprint":  "2937d7f7f1cdd73a",
                      "path":  "data/inbox/CurrySupersaiyan/2937d7f7f1cdd73a/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Zul\u0027Farrak",
+                     "members":  [
+                                     "Curry-Supersaiyan"
+                                 ],
+                     "logBytes":  127533,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Witch Doctor Zum\u0027rah"
+                                    ],
+                     "uploadedAt":  "2027-01-02T03:01:02",
+                     "fingerprint":  "24ac5042f3419c2c",
+                     "path":  "data/inbox/CurrySupersaiyan/24ac5042f3419c2c/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
