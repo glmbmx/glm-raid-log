@@ -3653,6 +3653,25 @@
                      "fingerprint":  "63977d5968ccc438",
                      "path":  "data/inbox/CurrySupersaiyan/63977d5968ccc438/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Stratholme",
+                     "members":  [
+                                     "Hellos-Udd",
+                                     "Curry-Supersaiyan",
+                                     "Zeta-Zeta",
+                                     "Meme-Mormor",
+                                     "Jerry-Shing"
+                                 ],
+                     "logBytes":  305560,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Baroness Anastari"
+                                    ],
+                     "uploadedAt":  "2027-01-02T00:28:35",
+                     "fingerprint":  "5d77d09946ad1f9a",
+                     "path":  "data/inbox/CurrySupersaiyan/5d77d09946ad1f9a/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
