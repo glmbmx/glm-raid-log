@@ -3793,6 +3793,21 @@
                      "fingerprint":  "5a164d34dca9bfde",
                      "path":  "data/inbox/CurrySupersaiyan/5a164d34dca9bfde/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "",
+                     "members":  [
+                                     "Curry-Supersaiyan"
+                                 ],
+                     "logBytes":  142241,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Antu\u0027sul"
+                                    ],
+                     "uploadedAt":  "2027-01-02T02:52:22",
+                     "fingerprint":  "2937d7f7f1cdd73a",
+                     "path":  "data/inbox/CurrySupersaiyan/2937d7f7f1cdd73a/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
