@@ -3748,6 +3748,21 @@
                      "fingerprint":  "612d617efbe8373e",
                      "path":  "data/inbox/CurrySupersaiyan/612d617efbe8373e/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "",
+                     "members":  [
+                                     "Curry-Supersaiyan"
+                                 ],
+                     "logBytes":  149896,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Theka the Martyr"
+                                    ],
+                     "uploadedAt":  "2027-01-02T02:42:51",
+                     "fingerprint":  "38bdd74ce1a907f2",
+                     "path":  "data/inbox/CurrySupersaiyan/38bdd74ce1a907f2/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
