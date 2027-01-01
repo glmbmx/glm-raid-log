@@ -3591,6 +3591,30 @@
                      "fingerprint":  "458c4c16a6aeb766",
                      "path":  "data/inbox/CurrySupersaiyan/458c4c16a6aeb766/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Upper Blackrock Spire",
+                     "members":  [
+                                     "Hellos-Udd",
+                                     "Leung-Kaho",
+                                     "Heal-Leelomo",
+                                     "Curry-Supersaiyan",
+                                     "Meme-Mormor",
+                                     "Crea-Forever",
+                                     "Arleo-Oo",
+                                     "Curry-Fishball",
+                                     "Cattlefish-Keroppi",
+                                     "Jerry-Shing"
+                                 ],
+                     "logBytes":  1618965,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Lord Valthalak"
+                                    ],
+                     "uploadedAt":  "2027-01-01T23:52:34",
+                     "fingerprint":  "984c86b4c6fad1aa",
+                     "path":  "data/inbox/CurrySupersaiyan/984c86b4c6fad1aa/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
