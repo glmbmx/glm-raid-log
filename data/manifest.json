@@ -3303,6 +3303,30 @@
                      "fingerprint":  "34105a0b98d4cd1d",
                      "path":  "data/inbox/CurrySupersaiyan/34105a0b98d4cd1d/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Upper Blackrock Spire",
+                     "members":  [
+                                     "Alemdalenda-Rld",
+                                     "Ketamine-Slapper",
+                                     "Curry-Supersaiyan",
+                                     "Shiraz-Viognier",
+                                     "Propan-Littleshee",
+                                     "Dying-Sufferer",
+                                     "Necro-Theelia",
+                                     "Soulz-Loneshadowz",
+                                     "Masee-Lawl",
+                                     "Ibraak-Sorrowfall"
+                                 ],
+                     "logBytes":  1624549,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Lord Valthalak"
+                                    ],
+                     "uploadedAt":  "2027-01-01T21:27:34",
+                     "fingerprint":  "3dd8c7b96106bfd2",
+                     "path":  "data/inbox/CurrySupersaiyan/3dd8c7b96106bfd2/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
