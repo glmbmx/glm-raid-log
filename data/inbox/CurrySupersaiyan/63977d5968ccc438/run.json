@@ -1,0 +1,19 @@
+{
+    "zone":  "Stratholme",
+    "members":  [
+                    "Hellos-Udd",
+                    "Curry-Supersaiyan",
+                    "Zeta-Zeta",
+                    "Meme-Mormor",
+                    "Jerry-Shing"
+                ],
+    "logBytes":  146360,
+    "lootEntries":  0,
+    "encounters":  [
+                       "Black Guard Swordsmith"
+                   ],
+    "uploadedAt":  "2027-01-02T00:27:14",
+    "fingerprint":  "63977d5968ccc438",
+    "path":  "data/inbox/CurrySupersaiyan/63977d5968ccc438/WoWCombatLog.txt.gz.b64",
+    "account":  "CurrySupersaiyan"
+}
