@@ -1,0 +1,24 @@
+{
+    "zone":  "Blackrock Spire",
+    "members":  [
+                    "Leung-Kaho",
+                    "Kss-Gravesoul",
+                    "Curry-Supersaiyan",
+                    "Smjwater-Sliverskin",
+                    "Myfate-Spirit",
+                    "Derek-San",
+                    "Skydawnstar-Gonson",
+                    "Jerry-Shing",
+                    "Jonuts-Surprise",
+                    "Kev-Fc"
+                ],
+    "logBytes":  779103,
+    "lootEntries":  0,
+    "encounters":  [
+                       "Pyroguard Emberseer"
+                   ],
+    "uploadedAt":  "2027-01-01T16:00:00",
+    "fingerprint":  "6788c6d26bc6ee26",
+    "path":  "data/inbox/CurrySupersaiyan/6788c6d26bc6ee26/WoWCombatLog.txt.gz.b64",
+    "account":  "CurrySupersaiyan"
+}
