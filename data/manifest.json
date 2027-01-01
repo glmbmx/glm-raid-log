@@ -3691,6 +3691,25 @@
                      "fingerprint":  "a039c5bf23d2c018",
                      "path":  "data/inbox/CurrySupersaiyan/a039c5bf23d2c018/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Stratholme",
+                     "members":  [
+                                     "Hellos-Udd",
+                                     "Curry-Supersaiyan",
+                                     "Zeta-Zeta",
+                                     "Meme-Mormor",
+                                     "Jerry-Shing"
+                                 ],
+                     "logBytes":  330537,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Magistrate Barthilas"
+                                    ],
+                     "uploadedAt":  "2027-01-02T00:42:18",
+                     "fingerprint":  "d1687cefb67301a2",
+                     "path":  "data/inbox/CurrySupersaiyan/d1687cefb67301a2/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
