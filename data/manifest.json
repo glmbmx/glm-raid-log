@@ -3729,6 +3729,25 @@
                      "fingerprint":  "cacb1eb0ca75b5f6",
                      "path":  "data/inbox/CurrySupersaiyan/cacb1eb0ca75b5f6/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Stratholme",
+                     "members":  [
+                                     "Hellos-Udd",
+                                     "Curry-Supersaiyan",
+                                     "Zeta-Zeta",
+                                     "Meme-Mormor",
+                                     "Jerry-Shing"
+                                 ],
+                     "logBytes":  434124,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Baron Rivendare"
+                                    ],
+                     "uploadedAt":  "2027-01-02T00:52:03",
+                     "fingerprint":  "612d617efbe8373e",
+                     "path":  "data/inbox/CurrySupersaiyan/612d617efbe8373e/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
