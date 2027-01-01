@@ -1,0 +1,19 @@
+{
+    "zone":  "Stratholme",
+    "members":  [
+                    "Hellos-Udd",
+                    "Curry-Supersaiyan",
+                    "Zeta-Zeta",
+                    "Meme-Mormor",
+                    "Jerry-Shing"
+                ],
+    "logBytes":  452707,
+    "lootEntries":  0,
+    "encounters":  [
+                       "Nerub\u0027enkan"
+                   ],
+    "uploadedAt":  "2027-01-02T00:20:55",
+    "fingerprint":  "ff27c98d5ceffa5d",
+    "path":  "data/inbox/CurrySupersaiyan/ff27c98d5ceffa5d/WoWCombatLog.txt.gz.b64",
+    "account":  "CurrySupersaiyan"
+}
