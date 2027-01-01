@@ -1,0 +1,24 @@
+{
+    "zone":  "Blackrock Spire",
+    "members":  [
+                    "Alemdalenda-Rld",
+                    "Ketamine-Slapper",
+                    "Curry-Supersaiyan",
+                    "Shiraz-Viognier",
+                    "Propan-Littleshee",
+                    "Dying-Sufferer",
+                    "Necro-Theelia",
+                    "Soulz-Loneshadowz",
+                    "Masee-Lawl",
+                    "Ibraak-Sorrowfall"
+                ],
+    "logBytes":  342330,
+    "lootEntries":  0,
+    "encounters":  [
+                       "Pyroguard Emberseer"
+                   ],
+    "uploadedAt":  "2027-01-01T20:55:42",
+    "fingerprint":  "d2f1491efe00e310",
+    "path":  "data/inbox/CurrySupersaiyan/d2f1491efe00e310/WoWCombatLog.txt.gz.b64",
+    "account":  "CurrySupersaiyan"
+}
