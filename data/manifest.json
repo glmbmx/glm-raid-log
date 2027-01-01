@@ -3136,6 +3136,25 @@
                      "fingerprint":  "58b3a3179bba2d78",
                      "path":  "data/inbox/CurrySupersaiyan/58b3a3179bba2d78/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Blackrock Spire",
+                     "members":  [
+                                     "Curry-Supersaiyan",
+                                     "Myfate-Spirit",
+                                     "Skydawnstar-Gonson",
+                                     "Jerry-Shing",
+                                     "Kev-Fc"
+                                 ],
+                     "logBytes":  365323,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Shadow Hunter Vosh\u0027gajin"
+                                    ],
+                     "uploadedAt":  "2027-01-01T16:56:42",
+                     "fingerprint":  "0787bcc78bc2e625",
+                     "path":  "data/inbox/CurrySupersaiyan/0787bcc78bc2e625/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
