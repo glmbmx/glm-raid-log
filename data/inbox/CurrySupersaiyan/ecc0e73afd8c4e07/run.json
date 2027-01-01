@@ -1,0 +1,19 @@
+{
+    "zone":  "Blackrock Spire",
+    "members":  [
+                    "Curry-Supersaiyan",
+                    "Myfate-Spirit",
+                    "Skydawnstar-Gonson",
+                    "Jerry-Shing",
+                    "Kev-Fc"
+                ],
+    "logBytes":  316340,
+    "lootEntries":  0,
+    "encounters":  [
+                       "Overlord Wyrmthalak"
+                   ],
+    "uploadedAt":  "2027-01-01T17:19:15",
+    "fingerprint":  "ecc0e73afd8c4e07",
+    "path":  "data/inbox/CurrySupersaiyan/ecc0e73afd8c4e07/WoWCombatLog.txt.gz.b64",
+    "account":  "CurrySupersaiyan"
+}
