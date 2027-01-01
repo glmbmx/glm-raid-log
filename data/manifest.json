@@ -3672,6 +3672,25 @@
                      "fingerprint":  "5d77d09946ad1f9a",
                      "path":  "data/inbox/CurrySupersaiyan/5d77d09946ad1f9a/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Stratholme",
+                     "members":  [
+                                     "Hellos-Udd",
+                                     "Curry-Supersaiyan",
+                                     "Zeta-Zeta",
+                                     "Meme-Mormor",
+                                     "Jerry-Shing"
+                                 ],
+                     "logBytes":  341766,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Maleki the Pallid"
+                                    ],
+                     "uploadedAt":  "2027-01-02T00:36:48",
+                     "fingerprint":  "a039c5bf23d2c018",
+                     "path":  "data/inbox/CurrySupersaiyan/a039c5bf23d2c018/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
