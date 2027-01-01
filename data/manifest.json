@@ -3710,6 +3710,25 @@
                      "fingerprint":  "d1687cefb67301a2",
                      "path":  "data/inbox/CurrySupersaiyan/d1687cefb67301a2/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Stratholme",
+                     "members":  [
+                                     "Hellos-Udd",
+                                     "Curry-Supersaiyan",
+                                     "Zeta-Zeta",
+                                     "Meme-Mormor",
+                                     "Jerry-Shing"
+                                 ],
+                     "logBytes":  247843,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Ramstein the Gorger"
+                                    ],
+                     "uploadedAt":  "2027-01-02T00:48:22",
+                     "fingerprint":  "cacb1eb0ca75b5f6",
+                     "path":  "data/inbox/CurrySupersaiyan/cacb1eb0ca75b5f6/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
