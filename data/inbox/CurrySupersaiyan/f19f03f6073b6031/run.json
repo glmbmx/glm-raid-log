@@ -1,0 +1,19 @@
+{
+    "zone":  "Blackmaw Hold",
+    "members":  [
+                    "Leung-Kaho",
+                    "Curry-Supersaiyan",
+                    "Bear-Call",
+                    "So-Gun",
+                    "Archuma-Gie"
+                ],
+    "logBytes":  500526,
+    "lootEntries":  0,
+    "encounters":  [
+                       "Blackmaw Behemoth"
+                   ],
+    "uploadedAt":  "2027-01-02T15:09:44",
+    "fingerprint":  "f19f03f6073b6031",
+    "path":  "data/inbox/CurrySupersaiyan/f19f03f6073b6031/WoWCombatLog.txt.gz.b64",
+    "account":  "CurrySupersaiyan"
+}
