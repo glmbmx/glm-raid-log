@@ -4604,6 +4604,21 @@
                      "fingerprint":  "376476b30b8c0800",
                      "path":  "data/inbox/CurrySupersaiyan/376476b30b8c0800/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "",
+                     "members":  [
+                                     "Curry-Supersaiyan"
+                                 ],
+                     "logBytes":  39740,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Rhahk\u0027Zor"
+                                    ],
+                     "uploadedAt":  "2027-01-02T20:10:04",
+                     "fingerprint":  "d0964d0a9b2032e7",
+                     "path":  "data/inbox/CurrySupersaiyan/d0964d0a9b2032e7/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
