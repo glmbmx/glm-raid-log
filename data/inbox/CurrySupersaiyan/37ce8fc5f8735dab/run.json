@@ -1,0 +1,19 @@
+{
+    "zone":  "",
+    "members":  [
+                    "Leung-Kaho",
+                    "Curry-Supersaiyan",
+                    "Bear-Call",
+                    "So-Gun",
+                    "Archuma-Gie"
+                ],
+    "logBytes":  1056812,
+    "lootEntries":  0,
+    "encounters":  [
+                       "Titanosaur"
+                   ],
+    "uploadedAt":  "2027-01-02T15:41:30",
+    "fingerprint":  "37ce8fc5f8735dab",
+    "path":  "data/inbox/CurrySupersaiyan/37ce8fc5f8735dab/WoWCombatLog.txt.gz.b64",
+    "account":  "CurrySupersaiyan"
+}
