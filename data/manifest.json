@@ -4499,6 +4499,21 @@
                      "fingerprint":  "6dc2210d0eec2f1f",
                      "path":  "data/inbox/CurrySupersaiyan/6dc2210d0eec2f1f/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "",
+                     "members":  [
+                                     "Curry-Supersaiyan"
+                                 ],
+                     "logBytes":  174771,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Gahz\u0027rilla"
+                                    ],
+                     "uploadedAt":  "2027-01-02T19:09:21",
+                     "fingerprint":  "2a286fa79ac95d9d",
+                     "path":  "data/inbox/CurrySupersaiyan/2a286fa79ac95d9d/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
