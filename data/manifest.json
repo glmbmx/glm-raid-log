@@ -4273,6 +4273,21 @@
                      "fingerprint":  "2727d663a7c0116a",
                      "path":  "data/inbox/CurrySupersaiyan/2727d663a7c0116a/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "",
+                     "members":  [
+                                     "Curry-Supersaiyan"
+                                 ],
+                     "logBytes":  274719,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Chief Ukorz Sandscalp"
+                                    ],
+                     "uploadedAt":  "2027-01-02T17:30:46",
+                     "fingerprint":  "f0931179c2add9ab",
+                     "path":  "data/inbox/CurrySupersaiyan/f0931179c2add9ab/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
