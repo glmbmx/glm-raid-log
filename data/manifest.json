@@ -4484,6 +4484,21 @@
                      "fingerprint":  "b03687e21076ae7e",
                      "path":  "data/inbox/CurrySupersaiyan/b03687e21076ae7e/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "",
+                     "members":  [
+                                     "Curry-Supersaiyan"
+                                 ],
+                     "logBytes":  130513,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Hydromancer Velratha"
+                                    ],
+                     "uploadedAt":  "2027-01-02T19:07:16",
+                     "fingerprint":  "6dc2210d0eec2f1f",
+                     "path":  "data/inbox/CurrySupersaiyan/6dc2210d0eec2f1f/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
