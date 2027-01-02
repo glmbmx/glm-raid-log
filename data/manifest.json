@@ -4679,6 +4679,21 @@
                      "fingerprint":  "387b31a1f29043d9",
                      "path":  "data/inbox/CurrySupersaiyan/387b31a1f29043d9/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "",
+                     "members":  [
+                                     "Curry-Supersaiyan"
+                                 ],
+                     "logBytes":  83326,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Edwin VanCleef"
+                                    ],
+                     "uploadedAt":  "2027-01-02T20:21:48",
+                     "fingerprint":  "b3a28ae35d32571f",
+                     "path":  "data/inbox/CurrySupersaiyan/b3a28ae35d32571f/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
