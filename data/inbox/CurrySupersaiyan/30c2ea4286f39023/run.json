@@ -1,0 +1,19 @@
+{
+    "zone":  "",
+    "members":  [
+                    "Leung-Kaho",
+                    "Curry-Supersaiyan",
+                    "Bear-Call",
+                    "So-Gun",
+                    "Archuma-Gie"
+                ],
+    "logBytes":  516500,
+    "lootEntries":  0,
+    "encounters":  [
+                       "Venomridge"
+                   ],
+    "uploadedAt":  "2027-01-02T15:48:05",
+    "fingerprint":  "30c2ea4286f39023",
+    "path":  "data/inbox/CurrySupersaiyan/30c2ea4286f39023/WoWCombatLog.txt.gz.b64",
+    "account":  "CurrySupersaiyan"
+}
