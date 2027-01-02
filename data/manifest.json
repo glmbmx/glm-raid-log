@@ -4069,6 +4069,25 @@
                      "fingerprint":  "30c2ea4286f39023",
                      "path":  "data/inbox/CurrySupersaiyan/30c2ea4286f39023/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "",
+                     "members":  [
+                                     "Leung-Kaho",
+                                     "Curry-Supersaiyan",
+                                     "Bear-Call",
+                                     "So-Gun",
+                                     "Archuma-Gie"
+                                 ],
+                     "logBytes":  585344,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Bolt"
+                                    ],
+                     "uploadedAt":  "2027-01-02T15:49:02",
+                     "fingerprint":  "f94a9e23dd92e029",
+                     "path":  "data/inbox/CurrySupersaiyan/f94a9e23dd92e029/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
