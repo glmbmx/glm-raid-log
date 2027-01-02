@@ -1,0 +1,19 @@
+{
+    "zone":  "",
+    "members":  [
+                    "Leung-Kaho",
+                    "Curry-Supersaiyan",
+                    "Bear-Call",
+                    "So-Gun",
+                    "Archuma-Gie"
+                ],
+    "logBytes":  58928,
+    "lootEntries":  0,
+    "encounters":  [
+                       "Shade of Eranikus"
+                   ],
+    "uploadedAt":  "2027-01-02T14:44:25",
+    "fingerprint":  "23b9f6b5ce714bb3",
+    "path":  "data/inbox/CurrySupersaiyan/23b9f6b5ce714bb3/WoWCombatLog.txt.gz.b64",
+    "account":  "CurrySupersaiyan"
+}
