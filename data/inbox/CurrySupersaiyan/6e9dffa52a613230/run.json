@@ -1,0 +1,19 @@
+{
+    "zone":  "Regrowth Vestibule",
+    "members":  [
+                    "Leung-Kaho",
+                    "Curry-Supersaiyan",
+                    "Bear-Call",
+                    "So-Gun",
+                    "Archuma-Gie"
+                ],
+    "logBytes":  482558,
+    "lootEntries":  0,
+    "encounters":  [
+                       "Vitrix"
+                   ],
+    "uploadedAt":  "2027-01-02T15:56:12",
+    "fingerprint":  "6e9dffa52a613230",
+    "path":  "data/inbox/CurrySupersaiyan/6e9dffa52a613230/WoWCombatLog.txt.gz.b64",
+    "account":  "CurrySupersaiyan"
+}
