@@ -4258,6 +4258,21 @@
                      "fingerprint":  "e18b141415fac684",
                      "path":  "data/inbox/CurrySupersaiyan/e18b141415fac684/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "",
+                     "members":  [
+                                     "Curry-Supersaiyan"
+                                 ],
+                     "logBytes":  125654,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Witch Doctor Zum\u0027rah"
+                                    ],
+                     "uploadedAt":  "2027-01-02T17:23:03",
+                     "fingerprint":  "2727d663a7c0116a",
+                     "path":  "data/inbox/CurrySupersaiyan/2727d663a7c0116a/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
