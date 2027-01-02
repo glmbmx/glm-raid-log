@@ -4145,6 +4145,25 @@
                      "fingerprint":  "7b97ac213b93fb9a",
                      "path":  "data/inbox/CurrySupersaiyan/7b97ac213b93fb9a/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "",
+                     "members":  [
+                                     "Leung-Kaho",
+                                     "Curry-Supersaiyan",
+                                     "Bear-Call",
+                                     "So-Gun",
+                                     "Archuma-Gie"
+                                 ],
+                     "logBytes":  391656,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Nanaya"
+                                    ],
+                     "uploadedAt":  "2027-01-02T15:59:54",
+                     "fingerprint":  "c52ac6daf80874ca",
+                     "path":  "data/inbox/CurrySupersaiyan/c52ac6daf80874ca/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
