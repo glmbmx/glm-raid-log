@@ -1,0 +1,19 @@
+{
+    "zone":  "",
+    "members":  [
+                    "Leung-Kaho",
+                    "Curry-Supersaiyan",
+                    "Bear-Call",
+                    "So-Gun",
+                    "Archuma-Gie"
+                ],
+    "logBytes":  208041,
+    "lootEntries":  0,
+    "encounters":  [
+                       "Varrox Bleakhoof"
+                   ],
+    "uploadedAt":  "2027-01-02T15:10:49",
+    "fingerprint":  "3d95ade2ab7ddc73",
+    "path":  "data/inbox/CurrySupersaiyan/3d95ade2ab7ddc73/WoWCombatLog.txt.gz.b64",
+    "account":  "CurrySupersaiyan"
+}
