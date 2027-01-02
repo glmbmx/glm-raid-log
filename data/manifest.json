@@ -4243,6 +4243,21 @@
                      "fingerprint":  "103ae91beeec7289",
                      "path":  "data/inbox/CurrySupersaiyan/103ae91beeec7289/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "Zul\u0027Farrak",
+                     "members":  [
+                                     "Curry-Supersaiyan"
+                                 ],
+                     "logBytes":  220690,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Antu\u0027sul"
+                                    ],
+                     "uploadedAt":  "2027-01-02T17:14:34",
+                     "fingerprint":  "e18b141415fac684",
+                     "path":  "data/inbox/CurrySupersaiyan/e18b141415fac684/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
