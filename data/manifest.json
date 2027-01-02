@@ -4031,6 +4031,25 @@
                      "fingerprint":  "37ce8fc5f8735dab",
                      "path":  "data/inbox/CurrySupersaiyan/37ce8fc5f8735dab/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "The Hidden Wash",
+                     "members":  [
+                                     "Leung-Kaho",
+                                     "Curry-Supersaiyan",
+                                     "Bear-Call",
+                                     "So-Gun",
+                                     "Archuma-Gie"
+                                 ],
+                     "logBytes":  704100,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Snowtalon"
+                                    ],
+                     "uploadedAt":  "2027-01-02T15:44:43",
+                     "fingerprint":  "fea77b930944c363",
+                     "path":  "data/inbox/CurrySupersaiyan/fea77b930944c363/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
