@@ -4649,6 +4649,21 @@
                      "fingerprint":  "e0461a247523fd28",
                      "path":  "data/inbox/CurrySupersaiyan/e0461a247523fd28/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "",
+                     "members":  [
+                                     "Curry-Supersaiyan"
+                                 ],
+                     "logBytes":  271589,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Mr. Smite"
+                                    ],
+                     "uploadedAt":  "2027-01-02T20:18:04",
+                     "fingerprint":  "a023450a671ec843",
+                     "path":  "data/inbox/CurrySupersaiyan/a023450a671ec843/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
