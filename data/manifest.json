@@ -4634,6 +4634,21 @@
                      "fingerprint":  "d104a9067efadf51",
                      "path":  "data/inbox/CurrySupersaiyan/d104a9067efadf51/WoWCombatLog.txt.gz.b64",
                      "account":  "CurrySupersaiyan"
+                 },
+                 {
+                     "zone":  "",
+                     "members":  [
+                                     "Curry-Supersaiyan"
+                                 ],
+                     "logBytes":  31128,
+                     "lootEntries":  0,
+                     "encounters":  [
+                                        "Gilnid"
+                                    ],
+                     "uploadedAt":  "2027-01-02T20:14:16",
+                     "fingerprint":  "e0461a247523fd28",
+                     "path":  "data/inbox/CurrySupersaiyan/e0461a247523fd28/WoWCombatLog.txt.gz.b64",
+                     "account":  "CurrySupersaiyan"
                  }
              ]
 }
